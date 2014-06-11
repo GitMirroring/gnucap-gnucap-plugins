@@ -28,13 +28,20 @@
 /*-------------------------------------------------------------------*/
 namespace {
 /*-------------------------------------------------------------------*/
+//help string
+static std::string helptext = "Usage: version\n\t\t\t\t\t\t\tver\nversion or ver command tells the version of gnucap installed on the system.\n";
+
 class CMD_VERSION : public CMD {
 public:
-  void do_it(CS&, CARD_LIST*) {itested();
+  void do_it(CS& cmd, CARD_LIST*) {itested();
+	 if(cmd.tail() == "--help"){
+			IO::mstdout << helptext;
+	 }else{
      IO::mstdout <<
-    "Gnucap : The Gnu Circuit Analysis Package\n"
-    "Main version: " PATCHLEVEL "\n"
-    "Core-lib version: " << lib_version() << "\n";  
+     "Gnucap : The Gnu Circuit Analysis Package\n"
+     "Main version: " PATCHLEVEL "\n"
+     "Core-lib version: " << lib_version() << "\n";  
+	 }
   }
 }p;
 DISPATCHER<CMD>::INSTALL d(&command_dispatcher,"version|ver",&p);
