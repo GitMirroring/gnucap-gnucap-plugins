@@ -1,4 +1,4 @@
-/*$Id: c_for.cc,v 26.138 2014/08/07 10:28:00 al Exp $ -*- C++ -*-
+/*$Id: c_while.cc,v 26.138 2014/08/07 10:28:00 al Exp $ -*- C++ -*-
  * Copyright (C) 2014 Rishabh Yadav
  * Author: Rishabh Yadav <rishabh.ece.iitbhu@gmail.com>
  *
@@ -85,7 +85,7 @@ class CMD_WHILE : public CMD {
 public:
   void do_it(CS& cmd, CARD_LIST* Scope) {
 		
-		//Define a variable "condition" which evaluates to either true and false.
+		//Define a variable "condition" which evaluates to either true or false.
 		PARAMETER<double> condition;
 		
 		//If no "condition" is given by the user
