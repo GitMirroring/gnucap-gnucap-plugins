@@ -1,0 +1,51 @@
+load ./d_acnoise.so
+load ./f_temp.so
+
+verilog
+
+module RESISTOR(p n)
+parameter r
+parameter kb=1.3806226e-23
+parameter ampl={4.*kb*temp_k()/r}
+white_noise #(.amplitude(ampl)) w(p n);
+resistor #(.r(r)) r1(p n);
+endmodule
+
+spice
+.options noinsensitive
+
+.subckt VAC (p n)
+.parameter ac
+V1 p n ac ac
+.ends
+
+.verilog
+
+///// example starts here /////
+
+param amplitude .5
+
+RESISTOR #(.r(100k)) r1(1 0);
+RESISTOR #(.r(33k)) r1(2 1);
+VAC #(.ac(amplitude)) v1(2 0);
+
+noise_probe noise1(1);
+
+probe ac v(1) n(noise1)
+
+ac 1 8 * 2
+* alter v1 3 (crash?)
+
+param amplitude 1
+ac 1 8 * 2
+
+options temp=300
+param amplitude 2
+ac 1 8 * 2
+
+options temp=50
+eval temp_k()
+
+ac 1 8 * 2
+
+end

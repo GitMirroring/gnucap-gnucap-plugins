@@ -17,10 +17,14 @@ GNUCAP_PKGLIBDIR = $(GNUCAP_LIBDIR)/gnucap
 GNUCAP_DOCDIR = $(GNUCAP_PREFIX)/share/doc
 
 GNUCAP_CXXFLAGS+= -fPIC -shared
-PLUGIN_FILES = s_sparam.so
+PLUGIN_FILES = \
+	d_acnoise.so \
+	f_temp.so \
+	s_sparam.so
 
 s_sens_SOURCES = s_sens.cc
 s_sparam_SOURCES = s_sparam.cc
+d_acnoise_SOURCES = d_acnoise.cc
 
 CLEANFILES = ${EXEC_FILES} *.so *.o
 
