@@ -3,6 +3,7 @@ GCENV=LD_LIBRARY_PATH=${LD_LIBRARY_PATH:%=%:}${CURDIR}/..
 
 TESTS = \
 	s_sens.1.gc \
+	s_sens.2.gc \
 	d_acnoise.1.gc \
 	s_sparam.2.gc \
 	s_sparam.3.gc

@@ -14,7 +14,7 @@ spice
 *            |
 *            V
 
-I1 ndd nout  1
+I1 ndd nout  2
 Rlo nout 0 2
 
 * i1 0 ndd .5
@@ -22,12 +22,9 @@ v1 ndd 0 2
 
 .print dc i(I1) v(nodes) i(R*)
 .print ac v(nodes) i(R*)
-.print sens rr(R*) i(I1)
+.print sens rr(R*) r(R*) gr(R*) ir(I1)
 
-.dc I1 0.9 1.1 .1
+.dc I1 1.999 2. .001
 
-*.listnodes
-
-*.ac
-.sens v(nout) v(ndd)
+.sens v(nout) v(ndd) i(I1)
 .end

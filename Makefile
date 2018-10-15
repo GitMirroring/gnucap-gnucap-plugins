@@ -24,7 +24,7 @@ PLUGIN_FILES = \
 	s_sparam.so
 
 s_sens_SOURCES = c_prbcmd.cc s__out.cc s__solve.cc s__init.cc \
-					  d_res.cc d_cs.cc
+					  d_res.cc d_cs.cc d_admit.cc
 #s_sens.cc
 
 s_sparam_SOURCES = s_sparam.cc
