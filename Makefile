@@ -20,11 +20,20 @@ GNUCAP_CXXFLAGS+= -fPIC -shared
 PLUGIN_FILES = \
 	d_acnoise.so \
 	f_temp.so \
+	s_sens.so \
 	s_sparam.so
 
-s_sens_SOURCES = s_sens.cc
+s_sens_SOURCES = c_prbcmd.cc s__out.cc s__solve.cc s__init.cc \
+					  d_res.cc d_cs.cc
+#s_sens.cc
+
 s_sparam_SOURCES = s_sparam.cc
 d_acnoise_SOURCES = d_acnoise.cc
+
+OBJS=
+s_sens.so: OBJS=${s_sens_SOURCES:%.cc=%.o}
+
+s_sens.so: ${s_sens_SOURCES:%.cc=%.o}
 
 CLEANFILES = ${EXEC_FILES} *.so *.o
 
@@ -32,8 +41,11 @@ all: $(EXEC_FILES) ${PLUGIN_FILES} ${CHECK_PLUGINS}
 
 SPARAM_LIBS=-lgsl -lblas
 
-%.so: %.cc
-	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ $< ${SPARAM_LIBS}
+%.so: %.o
+	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ $< $(OBJS) ${SPARAM_LIBS}
+
+# %.so: %.cc
+# 	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ $< ${SPARAM_LIBS}
 
 %.o: %.cc
 	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ -c $<

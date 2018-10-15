@@ -19,9 +19,7 @@
  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
  * 02110-1301, USA.
  *------------------------------------------------------------------
- * probe and plot commands
- * set up print and plot (select points, maintain probe lists)
- * command line operations
+ * this is a hack, will be replaced by output rework
  */
 //testing=script,sparse 2006.07.17
 #include "u_sim_data.h"
@@ -52,6 +50,7 @@ void do_probe(CS& cmd, PROBELIST *probes)
   ONE_OF
     || Set(cmd, "tr{ansient}", &simtype, s_TRAN)
     || Set(cmd, "ac",	       &simtype, s_AC)
+    || Set(cmd, "sens",	       &simtype, s_AC)
     || Set(cmd, "dc",	       &simtype, s_DC)
     || Set(cmd, "op",	       &simtype, s_OP)
     || Set(cmd, "fo{urier}",   &simtype, s_FOURIER)

@@ -21,6 +21,8 @@
  * 02110-1301, USA.
  *------------------------------------------------------------------
  * alternative dc analysis
+ *
+ * REQUIRES VOLTAGES STACK IN GNUCAP -- UNDER CONSTRUCTION
  */
 #include "globals.h"
 #include "u_status.h"

@@ -27,8 +27,23 @@
 #include "io_matrix.h"
 #include "e_node.h"
 #include "e_aux.h"
+#include "u_nodemap.h"
+#include "globals.h"
+/*--------------------------------------------------------------------------*/
+COMPLEX *_sens; // use SIM_DATA::_ac?
+bool _senshack;
 /*--------------------------------------------------------------------------*/
 namespace {
+
+inline NODE* node(CARD_LIST& c, std::string s){
+  trace1("CARD_LIST::node", s);
+
+  NODE_MAP* NM = c.nodes();
+  NODE* ret = (*NM)[s];
+  trace1("CARD_LIST::node", ret);
+  return(ret);
+}
+
 /*--------------------------------------------------------------------------*/
 class SENS : public SIM {
 public:
@@ -67,23 +82,41 @@ private:
   enum {ONE_PT, LIN_STEP, LIN_PTS, TIMES, OCTAVE, DECADE} _stepmode;
   bool _dump_matrix; // dump matrix after ac
   struct output_t{
-    string label;
+    std::string label;
     CKT_BASE* brh[2];
   };
   std::vector<output_t> _output;
   std::vector<output_t>::iterator _output_iter;
 };
+
+inline void set_sens_port(const node_t& n1, const node_t& n2)
+{
+  std::fill_n(_sens, 1*CKT_BASE::_sim->_total_nodes+1, 0);
+  if(n1.m_()){ untested();
+  }else{ untested();
+  }
+  _sens[n1.m_()] = 1;
+  if(n2.m_()){ untested();
+    _sens[n2.m_()] = -1;
+  } else { untested();
+    // weird, _sens[0] shouldnt do anything
+  }
+}
 /*--------------------------------------------------------------------------*/
 /*--------------------------------------------------------------------------*/
 void SENS::do_it(CS& Cmd, CARD_LIST* Scope)
 {
   _scope = Scope;
-  _sim->set_command_sens();
+//  _sim->set_command_sens();
+  _sim->set_command_ac();
   reset_timers();
   ::status.ac.reset().start();
 
   _sim->init();
   _sim->alloc_vectors();
+
+  _sens = new COMPLEX[_sim->_total_nodes+1];
+
   _sim->_acx.reallocate();
   _sim->_acx.set_min_pivot(OPT::pivtol);
 
@@ -91,7 +124,7 @@ void SENS::do_it(CS& Cmd, CARD_LIST* Scope)
   ::status.set_up.stop();
   switch (ENV::run_mode) {
   case rPRE_MAIN:	unreachable();	break;
-  case rPIPE:		untested();
+//  case rPIPE:		untested();
   case rBATCH:
   case rINTERACTIVE:
   case rSCRIPT:		sweep();	break;
@@ -133,7 +166,8 @@ void SENS::setup(CS& Cmd)
       Cmd >> output;
       t.label = "v(" + output;
 
-      CKT_NODE* node = dynamic_cast<CKT_NODE*>((*_scope).node(output));
+      assert(_scope);
+      NODE* node=dynamic_cast<NODE*>(::node(*_scope, output));
       if(node)
         t.brh[0] = node;
       else{
@@ -145,7 +179,7 @@ void SENS::setup(CS& Cmd)
         output = Cmd.ctos(")");
         trace1("SENS:skip1b:setup, have2", output);
         t.label += "," + output;
-        node = dynamic_cast<CKT_NODE*>((*_scope).node(output));
+        node = dynamic_cast<NODE*>(::node(*_scope, output));
         if(node)
           t.brh[1] = node;
         else{
@@ -203,7 +237,7 @@ void SENS::setup(CS& Cmd)
       || Get(Cmd, "sta{rt}",	  &_start)
       || Get(Cmd, "sto{p}",	  &_stop)
       || Get(Cmd, "dm",	          &_dump_matrix)
-      || _out.outset(Cmd);
+      || outset(Cmd,&_out)
       ;
   }while (Cmd.more() && !Cmd.stuck(&here));
   Cmd.check(bWARNING, "what's this??");
@@ -259,14 +293,14 @@ void SENS::solve()
   _sim->_acx.fbsub(_sim->_ac);
   ::status.back.stop();
 
-  CKT_NODE* np = dynamic_cast<CKT_NODE*>((*_output_iter).brh[0]);
+  NODE* np = dynamic_cast<NODE*>((*_output_iter).brh[0]);
   assert(np);
-  CKT_NODE* nn = dynamic_cast<CKT_NODE*>((*_output_iter).brh[1]);
+  NODE* nn = dynamic_cast<NODE*>((*_output_iter).brh[1]);
   if(!nn) nn = &ground_node;
 
   trace2("set_sens_port", node_t(np).m_(), node_t(nn).m_());
   for(unsigned i=0; i<_sim->_total_nodes+1;i++){
-    _sim->_sens[i] = 0.;
+    _sens[i] = 0.;
   }
 
   set_sens_port(node_t(np), node_t(nn));
@@ -275,24 +309,25 @@ void SENS::solve()
     _out.setfloatwidth(0,0);
     _out << "sens_in\n";
     for(unsigned i=0; i<_sim->_total_nodes+1;i++){
-      _out << _sim->_sens[i];
+      _out << _sens[i].real() << "+i*" << _sens[i].imag();
     }
     _out << "\n";
   }
   ::status.back.start();
-  CKT_BASE::_sim->_acx.fbsubt(CKT_BASE::_sim->_sens);
+  CKT_BASE::_sim->_acx.fbsubt(/* CKT_BASE::_sim->*/ _sens);
   ::status.back.stop();
 
   if(_dump_matrix){
     _out.setfloatwidth(0,0);
     _out << "sens_out\n";
     for(unsigned i=0; i<_sim->_total_nodes+1;i++){
-      _out << _sim->_sens[i];
+      _out << _sens[i].real() << "+i*" << _sens[i].imag();
     }
     _out << "\n";
   }
 
-  CARD_LIST::card_list.do_sens();
+  // needed for parameter sensitivities...
+//  CARD_LIST::card_list.do_sens();
 }
 /*--------------------------------------------------------------------------*/
 void SENS::sweep()
@@ -302,7 +337,7 @@ void SENS::sweep()
   //sprintf(format, "%%c%%-%u.%us", width, width);
   sprintf(format, "%%c%%-%us", width);
 
-  _out.form(format, '*', "param");
+  _out.form(format, '*', "out\\in");
   sprintf(format, "%%-%us", width);
   head(_start, _stop, "@freq");
   _sim->_jomega = 0; // COMPLEX(0., _sim->_freq * M_TWO_PI);
@@ -317,7 +352,9 @@ void SENS::sweep()
       _sim->_jomega = COMPLEX(0., _sim->_freq * M_TWO_PI);
       solve();
       _out.form(format, (*_output_iter).label.c_str() );
+      _senshack = true;
       outdata(_sim->_freq, ofPRINT);
+      _senshack = false;
     } while (next_output());
   } while (next_freq());
 }
