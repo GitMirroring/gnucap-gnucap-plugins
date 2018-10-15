@@ -1,5 +1,5 @@
-load ./d_acnoise.so
-load ./f_temp.so
+load ../d_acnoise.so
+load ../f_temp.so
 
 verilog
 
