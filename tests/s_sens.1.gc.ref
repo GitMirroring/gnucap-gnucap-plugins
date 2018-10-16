@@ -33,8 +33,7 @@ stashing as vccs:0
 #           i(I1)      v(ndd)     v(nout)    i(Rlo)    
  1.999      1.999      2.         3.998      1.999     
  2.         2.         2.         4.         2.        
-.sens v(nout) v(ndd) i(I1) 
-                     ^ ? what's this??
-*out\in    #@freq      rr(Rlo)    r(Rlo)     gr(Rlo)    ir(I1)    
+#out\in    #@freq      rr(Rlo)    r(Rlo)     gr(Rlo)    ir(I1)    
 v(nout)    0.         2.         2.        -8.         2.        
 v(ndd)     0.         0.         0.         0.        -10.u      
+i(Rlo)     0.         1.         1.        -4.         1.        

@@ -1,0 +1,38 @@
+store: already installed, replacing
+stashing as store:0
+alarm: already installed, replacing
+stashing as alarm:0
+iplot: already installed, replacing
+stashing as iplot:0
+plot: already installed, replacing
+stashing as plot:0
+iprint: already installed, replacing
+stashing as iprint:0
+print: already installed, replacing
+stashing as print:0
+probe: already installed, replacing
+stashing as probe:0
+R: already installed, replacing
+stashing as R:0
+resistor: already installed, replacing
+stashing as resistor:0
+I: already installed, replacing
+stashing as I:0
+csource: already installed, replacing
+stashing as csource:0
+isource: already installed, replacing
+stashing as isource:0
+Y: already installed, replacing
+stashing as Y:0
+admittance: already installed, replacing
+stashing as admittance:0
+G: already installed, replacing
+stashing as G:0
+vccs: already installed, replacing
+stashing as vccs:0
+#           i(R1)     
+ 0.99      -0.99      
+ 1.        -1.        
+#out\in    #@freq      ir(I1)    
+i(R1)      0.        -1.        
+v(nout)    0.         2.        

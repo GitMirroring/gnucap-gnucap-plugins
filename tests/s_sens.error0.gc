@@ -1,0 +1,6 @@
+load ../s_sens.so
+
+print sens error(error)
+
+.sens error(error)
+end

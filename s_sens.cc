@@ -29,6 +29,7 @@
 #include "e_aux.h"
 #include "u_nodemap.h"
 #include "globals.h"
+#include "e_prbelt.h"
 /*--------------------------------------------------------------------------*/
 COMPLEX *_sens; // use SIM_DATA::_ac?
 bool _senshack;
@@ -39,11 +40,66 @@ inline NODE* node(CARD_LIST& c, std::string s){
   trace1("CARD_LIST::node", s);
 
   NODE_MAP* NM = c.nodes();
-  NODE* ret = (*NM)[s];
-  trace1("CARD_LIST::node", ret);
-  return(ret);
+  auto f=NM->find(s);
+  if(f==NM->end()){
+    return NULL;
+  }else{
+    return(f->second);
+  }
 }
 
+/*--------------------------------------------------------------------------*/
+inline void load_sens_port(const node_t& n1, const node_t& n2, COMPLEX* sens)
+{
+  if(n1.m_()){ untested();
+  }else{ untested();
+  }
+  sens[n1.m_()] = 1;
+  if(n2.m_()){ untested();
+    sens[n2.m_()] = -1;
+  } else { untested();
+    // weird, _sens[0] shouldnt do anything
+  }
+}
+/*--------------------------------------------------------------------------*/
+class SENS_NODE : public PROBE_BASE{
+public:
+  explicit SENS_NODE(){ unreachable(); }
+public:
+  SENS_NODE(CKT_BASE* a, CKT_BASE* b) : _a(a), _b(b) {
+    assert(a);
+    std::string label="v(" + a->short_label();
+    if(b){
+     label += "," + b->short_label();
+    }else{
+    }
+    label += ")";
+    set_label(label);
+  }
+
+  void load_sens_(COMPLEX* rhs) const{
+    NODE* np = dynamic_cast<NODE*>(_a);
+    assert(np);
+    NODE* nn = dynamic_cast<NODE*>(_b);
+    if(!nn){
+      nn = &ground_node;
+    }
+
+    trace2("load_sens_port", node_t(np).m_(), node_t(nn).m_());
+
+    load_sens_port(node_t(np), node_t(nn), rhs);
+  }
+  double value()const { unreachable(); return 1; }
+
+  std::string label(){
+    return _label;
+  }
+private:
+  std::string _label;
+  CKT_BASE* _a;
+public: // hack
+  CKT_BASE* _b;
+};
 /*--------------------------------------------------------------------------*/
 class SENS : public SIM {
 public:
@@ -81,27 +137,32 @@ private:
   bool	_prevopppoint;  	// flag: use previous op point
   enum {ONE_PT, LIN_STEP, LIN_PTS, TIMES, OCTAVE, DECADE} _stepmode;
   bool _dump_matrix; // dump matrix after ac
-  struct output_t{
+#if 0
+  class output_t{
+
+  public: // BUG. c++<11
+    output_t(const output_t& o) : probe(o.probe) { }
+  public:
+    output_t() : probe(NULL) {}
+    output_t(std::string l, PROBE_BASE const* p=NULL)
+      :label(l), probe(p){ }
+    ~output_t(){
+      assert(probe);
+      delete probe;
+    }
+
+    void do_sens( COMPLEX* rhs ) const{
+      return probe->do_sens(rhs);
+    }
     std::string label;
-    CKT_BASE* brh[2];
+    // CKT_BASE* brh[2]; // 2 nodes.
+    PROBE_BASE const* probe;
   };
-  std::vector<output_t> _output;
-  std::vector<output_t>::iterator _output_iter;
+#endif
+  std::vector<PROBE_BASE const*> _output;
+  std::vector<PROBE_BASE const*>::iterator _output_iter;
 };
 
-inline void set_sens_port(const node_t& n1, const node_t& n2)
-{
-  std::fill_n(_sens, 1*CKT_BASE::_sim->_total_nodes+1, 0);
-  if(n1.m_()){ untested();
-  }else{ untested();
-  }
-  _sens[n1.m_()] = 1;
-  if(n2.m_()){ untested();
-    _sens[n2.m_()] = -1;
-  } else { untested();
-    // weird, _sens[0] shouldnt do anything
-  }
-}
 /*--------------------------------------------------------------------------*/
 /*--------------------------------------------------------------------------*/
 void SENS::do_it(CS& Cmd, CARD_LIST* Scope)
@@ -153,36 +214,39 @@ void SENS::setup(CS& Cmd)
 //
   std::string output;
   bool newprobes = true;
+  PROBE_BASE const* p=NULL;
 
   unsigned here = Cmd.cursor();
   do{
     // FIXME: can we use the probe parser?!
     if( Cmd >> "v" ){
-      output_t t;
-      t.brh[1] = 0;
+      //t.brh[1] = 0;
       trace1("SENS::setup, have v", Cmd.tail());
 
       int paren = Cmd.skip1b('(');
       Cmd >> output;
-      t.label = "v(" + output;
 
       assert(_scope);
+      trace1("mk node", output);
       NODE* node=dynamic_cast<NODE*>(::node(*_scope, output));
-      if(node)
-        t.brh[0] = node;
-      else{
-        continue;
+      SENS_NODE* n = NULL;
+      if(node){ untested();
+        n = new SENS_NODE(node, 0);
+        p = n;
+      }else{ untested();
+        Cmd.warn(bWARNING, "did not work.");
       }
+      // output_t t("v("+output, p);
 
       trace2("SENS::setup, have", output, Cmd.tail());
       if(!Cmd.match1(')')){
         output = Cmd.ctos(")");
         trace1("SENS:skip1b:setup, have2", output);
-        t.label += "," + output;
+        // t.label += "," + output;
         node = dynamic_cast<NODE*>(::node(*_scope, output));
-        if(node)
-          t.brh[1] = node;
-        else{
+        if(node){
+          n->_b = node;
+        }else{
           Cmd.warn(bWARNING, "probelist: what's this?");
         }
 
@@ -198,12 +262,6 @@ void SENS::setup(CS& Cmd)
       }else{
       }
 
-      t.label+=")";
-      if (newprobes){
-        _output.clear();
-        newprobes = false;
-      }
-      _output.push_back(t);
     }else if (Cmd.match1("'\"({") || Cmd.is_float()) { untested();
       Cmd >> _start;
       trace1("got start", _start);
@@ -217,8 +275,41 @@ void SENS::setup(CS& Cmd)
         Cmd >> _step_in;
       }else{
       }
+    }else{ // some probe
+      std::string name;
+      Cmd >> name;
+      int paren = Cmd.skip1b('(');
+      trace1("findbranch", Cmd.tail());
+      CARD_LIST::fat_iterator ci=findbranch(Cmd, &CARD_LIST::card_list);
+      if (ci.is_end()) {
+        incomplete();
+      }else if(PRB_ELT const* pe=dynamic_cast<PRB_ELT const*>(*ci)){
+        trace1("fetching", name);
+        p = pe->new_probe(name);
+        if(p){
+        }else{
+          Cmd.warn(bWARNING, "did not work");
+        }
+      }else{ untested();
+        Cmd.check(bWARNING, "not suitable");
+      }
+      paren -= Cmd.skip1b(')');
+      if (paren != 0) {itested();
+        Cmd.warn(bWARNING, "need )");
+      }else{
+      }
+    }
+
+    if (p&&newprobes){
+      _output.clear();
+      newprobes = false;
     }else{
-      incomplete();
+    }
+
+    if(p){ untested();
+      trace2("got1", Cmd.tail(), _output.size());
+      _output.push_back(p);
+    }else{
     }
     //try{
     //  _output.add_list(Cmd);
@@ -264,54 +355,34 @@ void SENS::setup(CS& Cmd)
   initio(_out);
 
   if(!_output.size()){
-    throw(Exception("no output specified"));
+//    throw(Exception("no output specified"));
+    error(bWARNING, "no output specified\n");
+  }else{
   }
   trace2("eval done", _start, _stop);
 }
 /*--------------------------------------------------------------------------*/
 void SENS::solve()
 {
-  _sim->_acx.zero();
-  std::fill_n(_sim->_ac, _sim->_total_nodes+1, 0.);
-
-  ::status.load.start();
-  _sim->count_iterations(iTOTAL);
-  CARD_LIST::card_list.do_ac();
-  CARD_LIST::card_list.ac_load();
-  ::status.load.stop();
-
   if (_dump_matrix){
     _out.setfloatwidth(0,0);
     _out << _sim->_acx << "\n" ;
-  }
-  ::status.lud.start();
-  _sim->_acx.lu_decomp();
-  ::status.lud.stop();
-
-  // is this necessary?
-  ::status.back.start();
-  _sim->_acx.fbsub(_sim->_ac);
-  ::status.back.stop();
-
-  NODE* np = dynamic_cast<NODE*>((*_output_iter).brh[0]);
-  assert(np);
-  NODE* nn = dynamic_cast<NODE*>((*_output_iter).brh[1]);
-  if(!nn) nn = &ground_node;
-
-  trace2("set_sens_port", node_t(np).m_(), node_t(nn).m_());
-  for(unsigned i=0; i<_sim->_total_nodes+1;i++){
-    _sens[i] = 0.;
+  }else{ untested();
   }
 
-  set_sens_port(node_t(np), node_t(nn));
+  assert(*_output_iter);
+  trace0("do sens call");
+  std::fill_n(_sens, 1*CKT_BASE::_sim->_total_nodes+1, 0);
+  (*_output_iter)->load_sens_(_sens);
 
   if(_dump_matrix){
     _out.setfloatwidth(0,0);
     _out << "sens_in\n";
-    for(unsigned i=0; i<_sim->_total_nodes+1;i++){
+    for(int i=0; i<_sim->_total_nodes+1;i++){
       _out << _sens[i].real() << "+i*" << _sens[i].imag();
     }
     _out << "\n";
+  }else{ untested();
   }
   ::status.back.start();
   CKT_BASE::_sim->_acx.fbsubt(/* CKT_BASE::_sim->*/ _sens);
@@ -320,7 +391,7 @@ void SENS::solve()
   if(_dump_matrix){
     _out.setfloatwidth(0,0);
     _out << "sens_out\n";
-    for(unsigned i=0; i<_sim->_total_nodes+1;i++){
+    for(int i=0; i<_sim->_total_nodes+1;i++){
       _out << _sens[i].real() << "+i*" << _sens[i].imag();
     }
     _out << "\n";
@@ -335,11 +406,15 @@ void SENS::sweep()
   int width = std::min(OPT::numdgt+5, BIGBUFLEN-10);
   char format[20];
   //sprintf(format, "%%c%%-%u.%us", width, width);
-  sprintf(format, "%%c%%-%us", width);
 
-  _out.form(format, '*', "out\\in");
+  if(true /*ac*/){
+    sprintf(format, "%%c%%-%us", width);
+    _out.form(format, '#', "out\\in");
+    head(_start, _stop, "@freq");
+  }else{
+    head(_start, _stop, "out\\in");
+  }
   sprintf(format, "%%-%us", width);
-  head(_start, _stop, "@freq");
   _sim->_jomega = 0; // COMPLEX(0., _sim->_freq * M_TWO_PI);
 //  _sim->_jomega = COMPLEX(0., M_TWO_PI);
 //
@@ -348,10 +423,36 @@ void SENS::sweep()
   CARD_LIST::card_list.ac_begin();
 
   do { untested();
-    do { untested();
-      _sim->_jomega = COMPLEX(0., _sim->_freq * M_TWO_PI);
+    _sim->_jomega = COMPLEX(0., _sim->_freq * M_TWO_PI);
+    _sim->_acx.zero();
+    std::fill_n(_sim->_ac, _sim->_total_nodes+1, 0.);
+
+    ::status.load.start();
+    _sim->count_iterations(iTOTAL);
+    CARD_LIST::card_list.do_ac();
+    CARD_LIST::card_list.ac_load();
+    ::status.load.stop();
+
+      ::status.lud.start();
+        // TODO: possibly use fbsubt to cover rhs outputs?
+      _sim->_acx.lu_decomp(); // BUG: only need once per frequency
+      ::status.lud.stop();
+
+      // some components use _sim->ac to know the operating point
+      ::status.back.start();
+      _sim->_acx.fbsub(_sim->_ac);
+      ::status.back.stop();
+
+    // load matrix
+    // for (i:  output_iter){
+    //    brh->load_sens(what);
+    //    keep i->vector=_rhs...
+    // }
+    // lu_decomp
+
+    if(_output.size()) do { untested();
       solve();
-      _out.form(format, (*_output_iter).label.c_str() );
+      _out.form(format, (*_output_iter)->label().c_str() );
       _senshack = true;
       outdata(_sim->_freq, ofPRINT);
       _senshack = false;
@@ -362,12 +463,12 @@ void SENS::sweep()
 void SENS::first()
 {
   _sim->_freq = _start;
-  assert(_output.size());
+  trace1("output", _output.size());
   _output_iter = _output.begin();
 }
 /*--------------------------------------------------------------------------*/
 bool SENS::next_output()
-{
+{ untested();
   _output_iter++;
   return _output_iter != _output.end();
 }

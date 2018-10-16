@@ -1,0 +1,23 @@
+load ../s_sens.so
+
+spice
+
+*            o---------------------------o nout
+*            |                           |
+*            |                           |
+*           [ ] Rlo                     (|) I
+*            |                           |
+*            V                           V
+
+I1 0 nout 1
+R1 0 nout 2
+
+.print dc i(R1)
+.dc I1 0.99 1 0.01
+
+* hmm, these are probes. but possibly should be parameters
+.print sens ir(I1)
+
+.sens i(R1) v(nout)
+
+.end
