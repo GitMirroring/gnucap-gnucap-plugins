@@ -21,7 +21,9 @@ PLUGIN_FILES = \
 	d_acnoise.so \
 	f_temp.so \
 	s_sens.so \
-	s_sparam.so
+	s_sparam.so \
+	s_tr_umf.so
+
 
 s_sens_SOURCES = c_prbcmd.cc s__out.cc s__solve.cc s__init.cc \
 					  d_res.cc d_cs.cc d_admit.cc
@@ -30,6 +32,10 @@ s_sens_SOURCES = c_prbcmd.cc s__out.cc s__solve.cc s__init.cc \
 s_sparam_SOURCES = s_sparam.cc
 d_acnoise_SOURCES = d_acnoise.cc
 
+all: $(EXEC_FILES) ${PLUGIN_FILES} ${CHECK_PLUGINS}
+s_tr_umf.o: s_tr.cc s__solve_umf.cc
+
+
 OBJS=
 s_sens.so: OBJS=${s_sens_SOURCES:%.cc=%.o}
 
@@ -37,13 +43,13 @@ s_sens.so: ${s_sens_SOURCES:%.cc=%.o}
 
 CLEANFILES = ${EXEC_FILES} *.so *.o
 
-all: $(EXEC_FILES) ${PLUGIN_FILES} ${CHECK_PLUGINS}
-
 SPARAM_LIBS=-lgsl -lblas
+TR_UMF_LIBS=-lumfpack
 
 %.so: %.o
-	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ $< $(OBJS) ${SPARAM_LIBS}
+	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ $< $(OBJS) ${SPARAM_LIBS} ${LIBS}
 
+s_tr_umf.so: LIBS=${TR_UMF_LIBS}
 # %.so: %.cc
 # 	$(CXX) $(CXXFLAGS) $(GNUCAP_CXXFLAGS) $(CPPFLAGS) $(GNUCAP_CPPFLAGS) -o $@ $< ${SPARAM_LIBS}
 
