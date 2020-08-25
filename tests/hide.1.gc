@@ -17,7 +17,7 @@ test t2(0 1);
 
 list
 
-vsource #(.dc(1)) (2, 0)
+vsource #(.dc(1)) vs(2, 0)
 print dc v(nodes)
 dc
 
