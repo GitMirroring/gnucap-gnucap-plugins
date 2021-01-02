@@ -32,7 +32,7 @@ AS_IF([ test x$program_suffix = xNONE ],,[_program_suffix=$program_suffix])
 # Checks for libraries.
 
 # Checks for header files.
-GC_CPPFLAGS+=$(gnucap-conf$_program_suffix --cppflags)
+GC_CPPFLAGS+=" $(gnucap-conf$_program_suffix --cppflags)"
 OLD_CPPFLAGS="$CPPFLAGS"
 CPPFLAGS+=" $GC_CPPFLAGS"
 AC_CHECK_HEADER([l_dispatcher.h],,[AC_MSG_ERROR([cannot find gnucap headers])])
@@ -81,7 +81,7 @@ AC_CHECK_HEADERS([boost/assign.hpp],
                  ])
 
 old_CPPFLAGS=${CPPFLAGS}
-CPPFLAGS+=${GEDA_CFLAGS}
+CPPFLAGS+=" ${GEDA_CFLAGS}"
 AC_CHECK_HEADERS([libgeda/libgeda.h],
                  [ AC_DEFINE([HAVE_GEDA], [1], [geda present]) ],
 					  AC_MSG_ERROR([libgeda.h not available]), )

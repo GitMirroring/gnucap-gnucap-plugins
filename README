@@ -1,3 +1,5 @@
+# gnucap-geda
+
 lang_geda aims to add the functionality of parsing, writing and simulating geda
 schematics.
 
@@ -13,17 +15,18 @@ lang_geda.cc implements two commands
 d_{net,port,rail,place,gedasckt}.cc implement various geda related devices.
 these express extra semantics of instances found in geda schematics.
 
-------------
-install, then load as follows
--------------
+## prerequisites
+
+apt install libgeda-dev geda-symbols gnucap
+
+## basic use
+
 gnucap>load lang_geda.so
 -------------
 
 this package now provides (some) component implementations for (some) geda symbols.
 e.g. if you use "analog" symbols from geda, use "`gedalib analog.v" to load the
 implementations. (this is slightly in flux/under construction).
-
-this gnucap-module package works best with unstable gnucap (or gnucap-uf).
 
 --------
 note on default connections. (not to be confused with global nets. global nets

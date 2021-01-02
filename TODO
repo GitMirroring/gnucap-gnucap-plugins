@@ -11,9 +11,6 @@ For lang_geda (gEDA plugin)
 - replace extranet by multiport net (requires better node-contraction?)
 - handle parameters from symbol files better
 
-**gnucap issues (0.36), (*)=fixed/hacked/worked\ around for gnucap-uf
-- precalc_first is 'printing parameter <basename> has no value' (*)
-
 **optional/later/unimportant
 - supplement more gEDA symbols (include/*.v)
 - more nets/ports (node numbering && behaviour)
