@@ -349,7 +349,7 @@ std::vector<std::string*> LANG_GEDA::parse_symbol_file(CARD* x,
 			}
 		}else if(c && linetype != "" ){
 			sym_cmd >> linetype;
-			unsigned here = sym_cmd.cursor();
+			size_t here = sym_cmd.cursor();
 			sym_cmd >> "=";
 			if(!sym_cmd.stuck(&here))
 				try {
@@ -1286,7 +1286,7 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 	error(bTRACE, ">ftis>" + cmd.fullstring() + "\n");
 	trace5("LANG_GEDA::find_type_in_string", cmd.tail(), (_C),
 			_placeq.size(), _netq.size(), _mode);
-	unsigned here = cmd.cursor(); //store cursor position to reset back later
+	size_t here = cmd.cursor(); //store cursor position to reset back later
 	bool reset=true;
 	std::string type;   //stores type : should check device attribute..
 	//graphical=["v","L","G","B","V","A","H","T"]
@@ -1838,7 +1838,7 @@ class CMD_GEDA : public CMD { //
 			std::string source="";
 			std::string defconn="";
 			trace1("args", cmd.tail());
-			unsigned here = cmd.cursor();
+			size_t here = cmd.cursor();
 			do{
 				ONE_OF
 					|| Get(cmd, "module", &module)

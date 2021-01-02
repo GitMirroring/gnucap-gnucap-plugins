@@ -180,7 +180,7 @@ class GEDA_SYMBOL { //
 					}
 					{
 						std::string pname = cmd.ctos("=","","");
-						unsigned here = cmd.cursor();
+						size_t here = cmd.cursor();
 						std::string pvalue;
 						cmd >> "=";
 						if(!cmd.stuck(&here)){
@@ -269,7 +269,7 @@ GEDA_PIN::GEDA_PIN( CS& cmd )
 				} else {
 					std::string pname = cmd.ctos("=","","");
 					std::string value;
-					unsigned here = cmd.cursor();
+					size_t here = cmd.cursor();
 					cmd >> "=";
 					if(!cmd.stuck(&here)){
 						cmd >> value;
