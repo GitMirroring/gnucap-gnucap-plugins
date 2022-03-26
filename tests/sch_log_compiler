@@ -12,4 +12,4 @@ ref=$srcdir/ref/$out
 make $out
 # diff $out $ref
 cat $out < $ref | diff -up - $ref --label $ref || exit 1
-rm $out
+# rm $out

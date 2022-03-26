@@ -100,11 +100,11 @@ GC_TESTS = \
 	verilog.gc \
 	verilog_place.gc
 
-CUSTOM_TESTS = nets.sh bogus.sh
+SH_TESTS = nets.sh bogus.sh
 TESTS = $(EG_TESTS) \
         $(ER_TESTS) \
         $(GC_TESTS) \
-        $(CUSTOM_TESTS)
+        $(SH_TESTS)
 
 # each of these induce a test.
 SCHEMATICS = \
@@ -135,35 +135,34 @@ SCHEMATICS = \
 	short.sch \
 	testbench.sch
 
-$(SCHEMATICS:%.sch=%.out): %.out: $(PWD)/%.sch
+$(SCHEMATICS:%.sch=%.gc.out): %.gc.out: $(PWD)/%.sch
 
 # FIXME: these include extra files, find them where they are.
-inv_tr.out: $(PWD)/CMOS_Inverter.sch
-nesting.out: $(PWD)/nesting.sch
-spice.out: $(PWD)/spice_foo.sp
-testbench.out: $(PWD)/dut.sch
-divide_by_two.out dlatch_tr.out: $(PWD)/D_Latch.sch
-invtb.out divide_by_two.out inv_tr.out: $(PWD)/CMOS_Inverter.sch
-divide_by_two.out: $(PWD)/divide_by_two.sch
-invtb.out: $(PWD)/invtb.sch
-switch.1.out: $(PWD)/switch.1.sch
+nesting.gc.out: $(PWD)/nesting.sch
+spice.gc.out: $(PWD)/spice_foo.sp
+testbench.gc.out: $(PWD)/dut.sch
+divide_by_two.gc.out dlatch_tr.out: $(PWD)/D_Latch.sch
+invtb.gc.out divide_by_two.gc.out inv_tr.gc.out: $(PWD)/CMOS_Inverter.sch
+divide_by_two.gc.out: $(PWD)/divide_by_two.sch
+invtb.gc.out: $(PWD)/invtb.sch
+switch.1.gc.out: $(PWD)/switch.1.sch
 
-auto_top.1.out: $(PWD)/auto_dut.1.sch
-auto_top.1.out: $(PWD)/auto_top.1.sch
+auto_top.1.gc.out: $(PWD)/auto_dut.1.sch
+auto_top.1.gc.out: $(PWD)/auto_top.1.sch
 
-auto_dut.1s.out: $(PWD)/auto_dut.1s.sch
-auto_top.1s.out: $(PWD)/auto_top.1s.sch
+auto_dut.1s.gc.out: $(PWD)/auto_dut.1s.sch
+auto_top.1s.gc.out: $(PWD)/auto_top.1s.sch
 
-auto_top.2.out: $(PWD)/auto_dut.2.sch
-auto_top.3.out: $(PWD)/auto_dut.3.sch
-auto_top.3a.out: $(PWD)/auto_dut.3a.sch
-auto_top.3b.out: $(PWD)/auto_dut.3b.sch
-auto_top.4.out: $(PWD)/auto_dut.3.sch
+auto_top.2.gc.out: $(PWD)/auto_dut.2.sch
+auto_top.3.gc.out: $(PWD)/auto_dut.3.sch
+auto_top.3a.gc.out: $(PWD)/auto_dut.3a.sch
+auto_top.3b.gc.out: $(PWD)/auto_dut.3b.sch
+auto_top.4.gc.out: $(PWD)/auto_dut.3.sch
 
-auto_top.1ge.out: $(PWD)/auto_dut.3a.sch
-auto_top.1s.out: $(PWD)/auto_dut.3a.sch
+auto_top.1ge.gc.out: $(PWD)/auto_dut.3a.sch
+auto_top.1s.gc.out: $(PWD)/auto_dut.3a.sch
 
-$(ER_TESTS) $(CUSTOM_TESTS): %.sh: ref/%.out
+$(ER_TESTS) $(SH_TESTS): %.sh: ref/%.out
 	@echo "#!/bin/sh" > $@
 	@echo "set -e" >> $@
 	@echo "exec 2>&9" >> $@
@@ -207,7 +206,7 @@ nets.sch.out: nets.sch
 
 $(ER_TESTS:%.sh=%.log): %.log: %.out
 # $(EG_TESTS:%.sch=%.log): %.log: %.sch.out
-$(CUSTOM_TESTS:%.sh=%.log): %.log: %.out
+# $(SH_TESTS:%.sh=%.log): %.log: %.out
 
 bogus.sch.out: .P
 bogus.sch.out: $(PWD)/bogus.sch
@@ -225,10 +224,10 @@ $(PWD)/%.sp: $(abs_srcdir)/%.sp
 %.test: %.gc
 	$(GNUCAP) -a ../src/.libs/lang_geda.so < $< | grep '^[a-zA-Z0-9]*=' > $@
 
-res_net.out testbench.out: GC_INCLUDES+=-i $(abs_top_srcdir)/include/analog.v
-convert.out: $(PWD)/res_net.sch
+res_net.gc.out testbench.gc.out: GC_INCLUDES+=-i $(abs_top_srcdir)/include/analog.v
+convert.sch.out: $(PWD)/res_net.sch
 
-auto_top.1.out: GC_INCLUDES+=-i $(abs_top_srcdir)/include/analog.v
+auto_top.1.gc.out: GC_INCLUDES+=-i $(abs_top_srcdir)/include/analog.v
 
 EXTRA_SED_ARG =
 EXTRA_DIFF_ARG =
@@ -239,54 +238,54 @@ $(EG_TESTS:%.sch=%_recon.out): %_recon.out: %.out
 
 $(ER_TESTS:%.sh=%.log): %.log: %.out
 
-$(GC_TESTS:%.gc=%.out): %.out: %.gc
+$(GC_TESTS:%=%.out): %.out: %
 	echo gctest...
 	$(GNUCAP_ENV) $(GNUCAP) $(GC_ATTACH) $(GC_INCLUDES) < $< | \
 		sed -e '/^default plugins/d'  -e '/^lang_geda/d' | \
 		sed -e '/^parameter /d' $(EXTRA_SED_ARG)| \
 		grep -v ^@ > $@
 
-testbench.out: EXTRA_SED_ARG=-e '/^parameter /d'
+testbench.gc.out: EXTRA_SED_ARG=-e '/^parameter /d'
 # $(GC_TESTS:%.gc=%.out): EXTRA_SED_ARG=-e '1,/^\/\/v /d'
-$(GC_TESTS:%.gc=%.out): EXTRA_SED_ARG=-e '1,/^stashing as/d'
-$(GC_TESTS:%.gc=%.out): EXTRA_SED_ARG+=-e '/^\/\/v /d'
-spice.out: EXTRA_SED_ARG=-e '1,/^core-lib version/d' -e 's/499999.*$$/5/'
-res_net.out: EXTRA_SED_ARG += -e 's/4999.*$$/5/'
-verilog.out: EXTRA_SED_ARG=-e '1,/^stashing as/d'
-verilog_place.out: EXTRA_SED_ARG=-e '1,/^stashing as/d'
-notfound.out: EXTRA_SED_ARG=-e '1,/^core-lib version/d'
-bogus.out: EXTRA_SED_ARG=
-rc.2.out: EXTRA_SED_ARG += -e 's/675.*$$/675/'
-rc.out: EXTRA_SED_ARG += -e '/vn2/s\#0\.11.*$$\#0.11\#'
-rc.out: EXTRA_SED_ARG += -e '/vn2/s\#0\.67.*$$\#0.67\#'
+$(GC_TESTS:%=%.out): EXTRA_SED_ARG=-e '1,/^stashing as/d'
+$(GC_TESTS:%=%.out): EXTRA_SED_ARG+=-e '/^\/\/v /d'
+spice.gc.out: EXTRA_SED_ARG=-e '1,/^core-lib version/d' -e 's/499999.*$$/5/'
+res_net.gc.out: EXTRA_SED_ARG += -e 's/4999.*$$/5/'
+verilog.gc.out: EXTRA_SED_ARG=-e '1,/^stashing as/d'
+verilog_place.gc.out: EXTRA_SED_ARG=-e '1,/^stashing as/d'
+notfound.gc.out: EXTRA_SED_ARG=-e '1,/^core-lib version/d'
+bogus.gc.out: EXTRA_SED_ARG=
+rc.2.gc.out: EXTRA_SED_ARG += -e 's/675.*$$/675/'
+rc.gc.out: EXTRA_SED_ARG += -e '/vn2/s\#0\.11.*$$\#0.11\#'
+rc.gc.out: EXTRA_SED_ARG += -e '/vn2/s\#0\.67.*$$\#0.67\#'
 
 # $(ER_TESTS:%.sh=%.out): GC_INCLUDES+=-i $(abs_top_srcdir)/include/analog.v
 # $(EG_TESTS:%.sch=%.out): GC_INCLUDES+=-i $(abs_top_srcdir)/include/analog.v
 
-rc.out rc.2.out: GC_INCLUDES+=-i $(abs_top_srcdir)/include/analog.v
-switch.1.out: GC_INCLUDES+=-i $(abs_top_srcdir)/include/switch.v
-switch.1.out: GC_ATTACH+=-a $(abs_top_builddir)/src/.libs/f_is.so
+rc.gc.out rc.2.gc.out: GC_INCLUDES+=-i $(abs_top_srcdir)/include/analog.v
+switch.1.gc.out: GC_INCLUDES+=-i $(abs_top_srcdir)/include/switch.v
+switch.1.gc.out: GC_ATTACH+=-a $(abs_top_builddir)/src/.libs/f_is.so
 
 D_Latch.sch.out D_latch_recon.out: VLIB_FILES+= analog.v
-eg15.sch.out eg15_recon.out: VLIB_FILES+= analog.v
-eg1a.sch.out eg1a_recon.out: VLIB_FILES+= analog.v
-eg1.sch.out eg1_recon.out: VLIB_FILES+= analog.v
-eg25.sch.out eg25_recon.out: VLIB_FILES = 74.v linear.v analog.v
-eg26.sch.out eg26_recon.out: VLIB_FILES = connector.v analog.v
-eg2b.sch.out eg2b_recon.out: VLIB_FILES+= analog.v diode.v
-eg2.sch.out eg2_recon.out: VLIB_FILES+= analog.v
-eg34.sch.out eg34_recon.out: VLIB_FILES = analog.v
-eg3.sch.out eg3_recon.out: VLIB_FILES += transistor.v 74.v
-eg42.sch.out eg42_recon.out: VLIB_FILES = transistor.v linear.v switcap.v diode.v analog.v
-eg43.sch.out eg43_recon.out: VLIB_FILES += asic.v
-eg4.sch.out eg4_recon.out: VLIB_FILES += analog.v
-eg5.sch.out eg5_recon.out: VLIB_FILES += analog.v transistor.v connector.v
+eg15.sch.out eg15_recon.gc.out: VLIB_FILES+= analog.v
+eg1a.sch.out eg1a_recon.gc.out: VLIB_FILES+= analog.v
+eg1.sch.out eg1_recon.gc.out: VLIB_FILES+= analog.v
+eg25.sch.out eg25_recon.gc.out: VLIB_FILES = 74.v linear.v analog.v
+eg26.sch.out eg26_recon.gc.out: VLIB_FILES = connector.v analog.v
+eg2b.sch.out eg2b_recon.gc.out: VLIB_FILES+= analog.v diode.v
+eg2.sch.out eg2_recon.gc.out: VLIB_FILES+= analog.v
+eg34.sch.out eg34_recon.gc.out: VLIB_FILES = analog.v
+eg3.sch.out eg3_recon.gc.out: VLIB_FILES += transistor.v 74.v
+eg42.sch.out eg42_recon.gc.out: VLIB_FILES = transistor.v linear.v switcap.v diode.v analog.v
+eg43.sch.out eg43_recon.gc.out: VLIB_FILES += asic.v
+eg4.sch.out eg4_recon.gc.out: VLIB_FILES += analog.v
+eg5.sch.out eg5_recon.gc.out: VLIB_FILES += analog.v transistor.v connector.v
 
 # vile hack. maybe should not wrap comments...?
-$(ER_TESTS:%.sh=%.out): EXTRA_SED_ARGS=-e '1,/^stashing /d' -e 's%^//v %v %' -e '/^\/\/.*/d'
+$(ER_TESTS:%.sh=%.gc.out): EXTRA_SED_ARGS=-e '1,/^stashing /d' -e 's%^//v %v %' -e '/^\/\/.*/d'
 
 #$(EG_TESTS:%.sch=%.out)
-$(ER_TESTS:%.sh=%.out): %.out: %.gc
+$(ER_TESTS:%.sh=%.gc.out): %.gc.out: %.gc
 	-@echo "$(GNUCAP) $<"; $(GNUCAP_ENV) $(GNUCAP) $(GC_ATTACH) $(GC_INCLUDES) \
 		$(VLIB_FILES:%=-i $(abs_top_srcdir)/include/%) < $< | \
 		sed -e '/^default plugins/d' \
@@ -300,10 +299,10 @@ er_tests: $(ER_TESTS:%.sh=%.log)
 gc_tests: $(GC_TESTS:%.gc=%.log)
 
 OUTFILES = \
-	$(CUSTOM_TESTS:%.sh=%.out) \
+	$(SH_TESTS:%.sh=%.sch.out) \
 	$(EG_TESTS:%=%.out) \
-	$(ER_TESTS:%.sh=%.out) \
-	$(GC_TESTS:%.gc=%.out)
+	$(ER_TESTS:%.sh=%.gc.out) \
+	$(GC_TESTS:%=%.out)
 
 LOGFILES = $(OUTFILES:%.out:%.log)
 
@@ -311,7 +310,7 @@ CLEANFILES = $(TESTS:%.gc:%.out) \
 	$(OUTFILES)
 
 $(GC_TESTS:%.gc=%.log): .P
-$(GC_TESTS:%.gc=%.out): .P
+$(GC_TESTS:%=%.out): .P
 
 .PHONY:
 	
@@ -331,14 +330,16 @@ $(OUTFILES) $(LOGFILES): .P
 .PHONY: %.reg clean-examples .P
 
 EXTRA_DIST = \
+	${OUTFILES:%=ref/%} \
 	CMOS_Inverter.sch \
 	divide_by_two.sch \
 	invtb.sch \
+	switch.1.sch \
 	D_Latch.sch \
 	D_Latch.sym \
 	gc_log_compiler \
 	sch_log_compiler \
-	nets.sch nets.ref \
+	nets.sch \
 	spice_foo.sp \
 	dut.sch \
 	auto_dut.1.sch \
@@ -349,13 +350,8 @@ EXTRA_DIST = \
 	auto_top.3.sch \
 	auto_dut.3a.sch \
 	auto_dut.3b.sch \
-	bogus.sch bogus.ref \
+	bogus.sch \
 	gafrc \
-	$(EG_TESTS:%.sch=%.ref) \
-	$(ER_TESTS:%.sh=%.ref) \
 	$(EG_TESTS) \
-	$(ER_TESTS:%.sh=%.ref) \
-	$(CUSTOM_TESTS:%.sh=%.ref) \
 	$(GC_TESTS) \
-	$(GC_TESTS:%.gc=%.ref) \
 	$(SCHEMATICS)

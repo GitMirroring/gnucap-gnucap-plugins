@@ -4,7 +4,7 @@
 
 base=`basename $1`
 srcdir=`dirname $0` # HACK
-out=${base%%gc}out
+out=${base}.out
 
 ref=$srcdir/ref/$out
 
@@ -12,5 +12,5 @@ ref=$srcdir/ref/$out
 
 make $out
 # diff $out $ref
-cat $out < $ref | diff -w -up - $ref --label $ref || exit 1
-rm $out
+diff -w -up $ref $out || exit 1
+# rm $out
