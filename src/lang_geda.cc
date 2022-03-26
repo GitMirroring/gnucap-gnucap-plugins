@@ -411,9 +411,9 @@ const place::DEV_PLACE* LANG_GEDA::find_place(
 const place::DEV_PLACE* LANG_GEDA::find_place(const CARD* x, int xco, int yco)const
 {
 	const CARD_LIST* scope;
- 	if(x->owner()){ untested();
+	if(x->owner()){
 		scope = x->owner()->scope();
-	}else{ untested();
+	}else{
 		scope = x->scope();
 	}
 	for (CARD_LIST::const_iterator ci = scope->begin(); ci != scope->end(); ++ci) {
@@ -1310,7 +1310,7 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 
 		if (D->pincount()){ untested();
 			// nets and devices.. see below
-		}else if (!D->has_key("device") ){ untested();
+		}else if (!D->has_key("device") ){
 			trace2("have no pins", _C->pincount(), (*D)["basename"]);
 //			delete _C;
 //			_C = 0;
@@ -1373,7 +1373,7 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 			}
 		} else if (D->has_key("net")) { untested();
 			trace2("found rail", (*D)["net"], cmd.fullstring() );
-			if (CARD* c = device_dispatcher["rail"]){ untested();
+			if (CARD* c = device_dispatcher["rail"]){
 				COMPONENT* d = prechecked_cast<COMPONENT*>(c);
 				if(unsigned(d->max_nodes()) >= D->pincount()
 						&& unsigned(d->min_nodes()) <= D->pincount()){ untested();
@@ -1419,7 +1419,7 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 		}
 	}else if(cmd >> "N "){ untested();
 		return "net";
-	}else if(cmd >> "U "){ untested();
+	}else if(cmd >> "U "){
 		type = "bus";
 		reset = true;
 	}else if(cmd >> "P "){ untested();
@@ -1440,7 +1440,7 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 	//trace2("find_type_in_string", cmd.fullstring(),type);
 	if(reset){ untested();
 		cmd.reset(here);
-	}else{ untested();
+	}else{
 	}
 	return type;    // returns the type of the std::string
 }
@@ -1469,9 +1469,9 @@ void LANG_GEDA::parse_item_(CS& cmd, CARD* owner, CARD_LIST* scope)const
 	}else if(_C){
 	}else if(!_gotline && !_placeq.size() && !_netq.size()){ untested();
 		cmd.get_line("gnucap-geda>");
-	}else if(!_placeq.size() && !_netq.size()){ untested();
+	}else if(!_placeq.size() && !_netq.size()){
 		_gotline = 0;
-	}else{ untested();
+	}else{
 	}
 
 	//problem: if new__instance interprets as command, Scope is lost.
@@ -1479,7 +1479,7 @@ void LANG_GEDA::parse_item_(CS& cmd, CARD* owner, CARD_LIST* scope)const
 	CARD_LIST* s;
 	if (owner){ untested();
 	  s = owner->subckt();
-	}else{ untested();
+	}else{
 	  s =	scope;
 	}
 	assert(!cmd.match1("{"));
