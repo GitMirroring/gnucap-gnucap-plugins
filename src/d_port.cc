@@ -223,9 +223,10 @@ void DEV_PORT::set_port_by_index(uint_t i, std::string& name)
 				}
 				trace2("port", _default_value, default_value);
 				o->set_port_by_index(portpos, portname, default_value);
-			}else{ untested();
+			}else if(o){ untested();
 			incomplete(); //??
 				o->set_port_by_index(portpos, portname);
+			}else{ untested();
 			}
 
 		}

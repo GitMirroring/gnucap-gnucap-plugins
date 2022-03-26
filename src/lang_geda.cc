@@ -704,7 +704,7 @@ void LANG_GEDA::parse_net(CS& cmd, COMPONENT* x)const
 					}else{
 						try{
 							x->set_param_by_name(paramname, paramvalue);
-						}catch(Exception_No_Match){
+						}catch(Exception_No_Match const&){
 						}
 					}
 				}
@@ -780,7 +780,7 @@ void LANG_GEDA::parse_component(CS& cmd, COMPONENT* x)
 
 	try{
 		x->set_param_by_name("basename", basename);
-	}catch(Exception_No_Match){untested();
+	}catch(Exception_No_Match const&){untested();
 	}
 	// set parameters
 
@@ -795,7 +795,7 @@ void LANG_GEDA::parse_component(CS& cmd, COMPONENT* x)
 			try{
 				trace2("p", i->first, i->second);
 				x->set_param_by_name(i->first, i->second);
-			}catch(Exception_No_Match){
+			}catch(Exception_No_Match const&){
 			}
 		}
 	}
@@ -834,11 +834,11 @@ void LANG_GEDA::parse_component(CS& cmd, COMPONENT* x)
 			trace3("LANG_GEDA::parse_component setting port", p, portname, (x));
 			x->set_port_by_name(p, portname); // bug? nonconst portname...
 			assert(p==i->label());
-		}catch(Exception_No_Match){
+		}catch(Exception_No_Match const&){
 			try{
 				trace2("LANG_GEDA::parse_component by index", i->pinseq(), portname);
 				x->set_port_by_index(i->pinseq()-1, portname);
-			}catch(Exception_Too_Many){ untested();
+			}catch(Exception_Too_Many const&){ untested();
 				// we have checked for pincount!
 				unreachable();
 			}
@@ -1088,7 +1088,7 @@ MODEL_SUBCKT* LANG_GEDA::parse_module(CS& cmd, MODEL_SUBCKT* x)
 		const CARD* modelcard;
 		try{
 			modelcard = *find_nondevice( (*_C)["device"], x->subckt());
-		} catch(Exception_Cant_Find){ untested();
+		} catch(Exception_Cant_Find const&){ untested();
 			error(bDANGER,"spice-sdb compat: no %s in %s\n",
 					(*_C)["device"].c_str(), (*_C)["file"].c_str());
 			modelcard = NULL;
@@ -1152,7 +1152,7 @@ COMPONENT* LANG_GEDA::parse_componmod(CS& cmd, COMPONENT* x)
 		x->set_param_by_name("y", to_string(c_y));
 		x->set_param_by_name("mirror", to_string(mirror));
 		x->set_param_by_name("angle", to_string(angle));
-	}catch(Exception_No_Match){ untested();
+	}catch(Exception_No_Match const&){ untested();
 	}
 
 	cmd.reset();
@@ -1332,7 +1332,7 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 			try { untested();
 				modelcard = *find_nondevice(dev);
 				trace1("found nondevice", dev);
-			} catch (Exception_Cant_Find){ untested();
+			} catch (Exception_Cant_Find const&){ untested();
 				modelcard = NULL;
 				trace1("no nondevice", dev);
 			}
@@ -1610,7 +1610,7 @@ std::string* LANG_GEDA::find_place_string(const CARD* x, std::string name)const
 		a[0] = to_string(b.first);
 		a[1] = to_string(b.second);
 		return a;
-	}catch(Exception_Cant_Find){
+	}catch(Exception_Cant_Find const&){
 		return NULL;
 	}
 }
@@ -2007,7 +2007,7 @@ class CMD_C : public CMD { //
 			try{
 				LANG_GEDA::find_nondevice(new_compon->short_label(), Scope);
 				delete clone;
-			}catch(Exception_Cant_Find){
+			}catch(Exception_Cant_Find const&){
 				CARD_LIST::card_list.push_back(new_compon);
 			}
 

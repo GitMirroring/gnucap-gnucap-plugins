@@ -513,7 +513,7 @@ void DEV_GEDA_SUBCKT::expand()
 
 	try{
 		map_subckt_nodes(_parent);
-	}catch(Exception){
+	}catch(Exception const&){
 		incomplete();
 		error(bDEBUG, "something went wrong in map_sckt_nodes %s\n", long_label().c_str());
 //		delete[] _subckt;
