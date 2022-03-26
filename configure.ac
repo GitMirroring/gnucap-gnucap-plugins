@@ -1,8 +1,8 @@
 #                                               -*- Autoconf -*-
 # Process this file with autoconf to produce a configure script.
 
-AC_PREREQ([2.67])
-AC_INIT([gnucap-geda], [0.0.3-rc5], [felix@salfelder.org])
+AC_PREREQ([2.71])
+AC_INIT([gnucap-geda],[0.0.3-rc5],[felix@salfelder.org])
 # AC_CONFIG_SRCDIR([lang_geda.cc])
 AC_CONFIG_HEADERS([config.h])
 
@@ -25,7 +25,7 @@ LT_INIT()
 AC_PROG_CC
 AC_PROG_MAKE_SET
 AC_PROG_CXX
-AC_PROG_LIBTOOL
+LT_INIT
 AC_LANG(C++)
 
 AS_IF([ test x$program_suffix = xNONE ],,[_program_suffix=$program_suffix])
