@@ -13,4 +13,7 @@ install-data-local:
 			$(INSTALL_DATA) $(srcdir)/$$dir/* $(DESTDIR)$(docdir)/examples/$$dir; \
 		done
 
+uninstall-local:
+	   rm -rf "$(DESTDIR)$(docdir)/examples"
+
 CLEANFILES = */*.out */*~
