@@ -32,9 +32,9 @@ AS_IF([ test x$program_suffix = xNONE ],,[_program_suffix=$program_suffix])
 # Checks for libraries.
 
 # Checks for header files.
-GC_CPPFLAGS+=" $(gnucap-conf$_program_suffix --cppflags)"
+GC_CPPFLAGS="$GC_CPPFLAGS $(gnucap-conf$_program_suffix --cppflags)"
 OLD_CPPFLAGS="$CPPFLAGS"
-CPPFLAGS+=" $GC_CPPFLAGS"
+CPPFLAGS="$CPPFLAGS $GC_CPPFLAGS"
 AC_CHECK_HEADER([l_dispatcher.h],,[AC_MSG_ERROR([cannot find gnucap headers])])
 CPPFLAGS="$OLD_CPPFLAGS"
 AC_SUBST([GC_CPPFLAGS])
@@ -62,7 +62,7 @@ PKG_CHECK_MODULES(GEDA, [libgeda >= 20100214],
 				[geda], [s_path_sys_data],
 				[
 				 geda=yes
-				 LIBS+=-lgeda
+				 LIBS="$LIBS -lgeda"
 				],
 				[ AC_MSG_ERROR([gEDA package found but header broken]) ],
 				[-lgeda])
@@ -81,12 +81,12 @@ AC_CHECK_HEADERS([boost/assign.hpp],
                  ])
 
 old_CPPFLAGS=${CPPFLAGS}
-CPPFLAGS+=" ${GEDA_CFLAGS}"
+CPPFLAGS="${CPPFLAGS} ${GEDA_CFLAGS}"
 AC_CHECK_HEADERS([libgeda/libgeda.h],
                  [ AC_DEFINE([HAVE_GEDA], [1], [geda present]) ],
 					  AC_MSG_ERROR([libgeda.h not available]), )
 CPPFLAGS=${old_CPPFLAGS}
-CXXFLAGS+=" -Wall -pedantic"
+CXXFLAGS="${CXXFLAGS} -Wall -pedantic"
 
 gnucap=$(which gnucap)
 AC_SUBST([gnucap])
