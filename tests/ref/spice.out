@@ -22,7 +22,6 @@ net1 ( x_cn_1 x_nn_3 )  net
 b ( x_nn_3 b )  port  basename=io-1.sym net=b
 a ( x_nn_2 a )  port  basename=io-1.sym net=a
 .ends spice.sch
-#           v(1)       v(2)       r(Xfoo.foo0.Xfoo.Rfoo)
- 0.         5.         2.5        1.K       
+#            v(1)        v(2)        r(Xfoo.foo0.Xfoo.Rfoo)
+ 0.          5.          2.5         1.K        
 v2= 2.5
-no match: v(2)
