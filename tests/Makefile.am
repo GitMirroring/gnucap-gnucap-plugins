@@ -45,6 +45,9 @@ EG_TESTS = \
 	eg43.sch \
 	eg5.sch
 
+BROKEN_EG_TESTS = \
+	eg32.sch
+
 ER_TESTS = eg1_recon.sh \
            eg15_recon.sh \
            eg2_recon.sh \
@@ -60,7 +63,7 @@ ER_TESTS = eg1_recon.sh \
 
 DISTCLEANFILES = $(EG_TESTS:%.sch=%.gc) $(ER_TESTS:%.sh=%.gc) *.out
 
-XFAIL_TESTS =
+XFAIL_TESTS = ${CUSTOM_XFAIL_TESTS}
 
 # empty line in comment, breaks counter.
 XFAIL_TESTS += comment.1.sch
@@ -160,7 +163,7 @@ auto_top.4.out: $(PWD)/auto_dut.3.sch
 auto_top.1ge.out: $(PWD)/auto_dut.3a.sch
 auto_top.1s.out: $(PWD)/auto_dut.3a.sch
 
-$(ER_TESTS) $(CUSTOM_TESTS): %.sh: %.ref
+$(ER_TESTS) $(CUSTOM_TESTS): %.sh: ref/%.out
 	@echo "#!/bin/sh" > $@
 	@echo "set -e" >> $@
 	@echo "exec 2>&9" >> $@
@@ -189,7 +192,7 @@ $(EG_TESTS:%=%.out): %.sch.out: %.sch
 $(ER_TESTS:%.sh=%.gc): %_recon.gc: %.out
 	@echo creating $@
 	@echo verilog > $@
-	@echo include $(srcdir)/$*.ref >> $@
+	@echo include $(srcdir)/ref/$*.sch.out >> $@
 	@echo gschem >> $@
 	@echo list >> $@
 	@echo end >> $@

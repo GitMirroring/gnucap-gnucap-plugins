@@ -6,7 +6,7 @@ base=`basename $1`
 srcdir=`dirname $0` # HACK
 out=${base%%gc}out
 
-ref=$srcdir/${base%%gc}ref
+ref=$srcdir/ref/$out
 
 [ -f ${base%%gc}ref ] && ref=${base%%gc}ref
 

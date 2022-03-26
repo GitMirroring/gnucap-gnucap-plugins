@@ -5,9 +5,9 @@
 base=`basename $1`
 out=${base}.out
 
-ref=$srcdir/${base%%sch}ref
+ref=$srcdir/ref/$out
 
-[ -f ${base%%sch}ref ] && ref=${base%%sch}ref
+# [ -f ${base%%sch}ref ] && ref=${base%%sch}ref
 
 make $out
 # diff $out $ref
