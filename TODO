@@ -2,9 +2,10 @@ For lang_geda (gEDA plugin)
 
 **TODO (In the order of preference)
 - move to $xposition $yposition
+- refactor symbols [1]
 - better/more error messages and exceptions
 - read submodules during expand, not parse.
-- factor in gafrc, particularly to find files (ask libgeda where they are?)
+- find files without libgeda (no longer maintained.)
 - rearrange !_-prefixed declarations
 - gEDA style commands?
 - Create augmented verilog netlist from a verilog netlist
@@ -15,3 +16,5 @@ For lang_geda (gEDA plugin)
 - supplement more gEDA symbols (include/*.v)
 - more nets/ports (node numbering && behaviour)
 - Hack a button/option into gschem to get a netlist in verilog from gnucap
+
+[1] https://lists.gnu.org/archive/html/gnucap-devel/2022-04/msg00008.html
