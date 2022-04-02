@@ -329,6 +329,10 @@ $(OUTFILES) $(LOGFILES): .P
 
 .PHONY: %.reg clean-examples .P
 
+dist-hook:
+	mkdir -p $(distdir)/symbols
+	cp $(abs_srcdir)/symbols/*.sym $(distdir)/symbols
+
 EXTRA_DIST = \
 	${OUTFILES:%=ref/%} \
 	CMOS_Inverter.sch \
@@ -336,7 +340,6 @@ EXTRA_DIST = \
 	invtb.sch \
 	switch.1.sch \
 	D_Latch.sch \
-	D_Latch.sym \
 	gc_log_compiler \
 	sch_log_compiler \
 	nets.sch \
