@@ -12,7 +12,7 @@ Xfoo ( 1 2 )  foo
 .subckt spice.sch ( b a )
 *v 20110115 2 
 *comment (incomplete) title-B.sym
-foo0 ( x_cn_0 x_cn_1 )  foo  basename=resistor-1.sym class=DISCRETE file=spice_foo.sp pins=2
+foo0 ( x_cn_0 x_cn_1 )  foo  basename=resistor-1.sym class=DISCRETE file=spice_foo.sp footprint=ACY500.fp pins=2 symversion=0.1 value=1k
 45800:46400 ( x_cn_0 )  place  x=45800 y=46400
 46700:46400 ( x_cn_1 )  place  x=46700 y=46400
 net0 ( x_cn_0 x_nn_2 )  net 

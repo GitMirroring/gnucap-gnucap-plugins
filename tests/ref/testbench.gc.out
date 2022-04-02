@@ -11,7 +11,7 @@ endmodule // BC547
 net #() net0 (.p(x_nn_0),.n(x_nn_1));
 place #(.x(46100),.y(45200)) 46100:45200 (.port(x_nn_0));
 place #(.x(46100),.y(46300)) 46100:46300 (.port(x_nn_1));
-VOLTAGE_SOURCE #(.basename(voltage-3.sym),.value(1)) V1 (.1(x_cn_2),.2(x_cn_3));
+VOLTAGE_SOURCE #(.basename(voltage-3.sym),.symversion(0.1),.value(1)) V1 (.1(x_cn_2),.2(x_cn_3));
 place #(.x(43900),.y(46900)) 43900:46900 (.port(x_cn_2));
 place #(.x(43900),.y(46000)) 43900:46000 (.port(x_cn_3));
 net #() net1 (.p(x_nn_4),.n(x_cn_3));
@@ -36,14 +36,14 @@ port #(.basename(spice-subcircuit-IO-1.sym),.pinseq(1),.pinlabel(1)) P1 (.int(x_
 place #(.x(45900),.y(46800)) 45900:46800 (.port(x_cn_9));
 port #(.basename(spice-subcircuit-IO-1.sym),.pinseq(2),.pinlabel(2)) P2 (.int(x_cn_10),.ext(2));
 place #(.x(47900),.y(46800)) 47900:46800 (.port(x_cn_10));
-RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.pins(2),.value(1k)) R1 (.1(x_cn_11),.2(x_cn_12));
+RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(1k)) R1 (.1(x_cn_11),.2(x_cn_12));
 place #(.x(46400),.y(46800)) 46400:46800 (.port(x_cn_11));
 place #(.x(47300),.y(46800)) 47300:46800 (.port(x_cn_12));
 net #() net6 (.p(x_cn_11),.n(x_cn_9));
 net #() net7 (.p(x_cn_12),.n(x_cn_10));
 endmodule // DUT
 
-DUT #(.basename(resistor-2.sym),.source(dut.sch)) dut0 (.1(x_nn_1),.2(x_nn_8));
+DUT #(.basename(resistor-2.sym),.footprint(ACY500.fp),.source(dut.sch),.symversion(0.1),.value(1k)) dut0 (.1(x_nn_1),.2(x_nn_8));
 //T 50000 40700 9 10 1 0 0 0 1 
 //Testbench 
 //T 53900 40100 9 10 1 0 0 0 1 
@@ -56,7 +56,7 @@ net #() net10 (.p(x_nn_15),.n(x_nn_16));
 place #(.x(48800),.y(45200)) 48800:45200 (.port(x_nn_15));
 place #(.x(48800),.y(46300)) 48800:46300 (.port(x_nn_16));
 rail #(.basename(gnd-1.sym),.net(0)) 0 (.pin(x_nn_15),.rail(0));
-DUT #(.basename(resistor-2.sym),.source(dut.sch)) dut1 (.1(x_nn_16),.2(x_nn_14));
+DUT #(.basename(resistor-2.sym),.footprint(ACY500.fp),.source(dut.sch),.symversion(0.1),.value(1k)) dut1 (.1(x_nn_16),.2(x_nn_14));
 port #(.basename(spice-subcircuit-IO-1.sym),.pinlabel(a)) a (.int(x_nn_6));
 #           v(a)       i(V1.v)   
  0.         1.        -0.002     

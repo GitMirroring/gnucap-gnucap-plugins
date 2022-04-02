@@ -3,13 +3,13 @@
 module !_voltage-3.sym (1,2);
 endmodule // !_voltage-3.sym
 
-DOESNOTEXIST #(.basename(voltage-3.sym),.value(10)) Vin (.1(x_cn_0),.2(x_cn_1));
+DOESNOTEXIST #(.basename(voltage-3.sym),.symversion(0.1),.value(10)) Vin (.1(x_cn_0),.2(x_cn_1));
 place #(.x(43800),.y(49000)) 43800:49000 (.port(x_cn_0));
 place #(.x(43800),.y(48100)) 43800:48100 (.port(x_cn_1));
-RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.pins(2),.value(2k)) R1 (.1(x_cn_2),.2(x_cn_3));
+RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(2k)) R1 (.1(x_cn_2),.2(x_cn_3));
 place #(.x(44100),.y(49000)) 44100:49000 (.port(x_cn_2));
 place #(.x(45000),.y(49000)) 45000:49000 (.port(x_cn_3));
-RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.pins(2),.value(1k)) R2 (.1(x_cn_4),.2(x_cn_5));
+RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(1k)) R2 (.1(x_cn_4),.2(x_cn_5));
 place #(.x(45200),.y(48100)) 45200:48100 (.port(x_cn_4));
 place #(.x(45200),.y(49000)) 45200:49000 (.port(x_cn_5));
 net #() net0 (.p(x_cn_1),.n(x_cn_4));

@@ -37,7 +37,7 @@ reading file auto_top.3.sch
 >inst>} 
 >ftis>} 
 >dev>VOLTAGE_SOURCE
->ftis>v 20031231 1 
+>ftis>v 20210407 2 
 >ftis>P 900 200 700 200 1 0 0 
 >ftis>P 900 200 700 200 1 0 0 
 >ftis>P 0 200 200 200 1 0 0 
@@ -52,6 +52,10 @@ reading file auto_top.3.sch
 >ftis>T 325 225 9 10 1 0 0 4 1  
 >ftis>T 575 225 9 10 1 0 0 4 1 
 >ftis>- 
+>ftis>T 600 500 8 10 1 1 0 0 1 
+>ftis>value=1V 
+>ftis>T 200 900 8 10 0 0 0 0 1 
+>ftis>symversion=0.1 
 >pi>} 
 >pi2>} 
 >ftis>} 
@@ -245,7 +249,7 @@ reading file auto_dut.3.sch
 >inst>} 
 >ftis>} 
 >dev>RESISTOR
->ftis>v 20031231 1 
+>ftis>v 20210407 2 
 >ftis>L 600 200 500 0 3 0 0 0 -1 -1 
 >ftis>L 500 0 400 200 3 0 0 0 -1 -1 
 >ftis>L 400 200 300 0 3 0 0 0 -1 -1 
@@ -265,6 +269,12 @@ reading file auto_dut.3.sch
 >ftis>pins=2 
 >ftis>T 0 0 8 10 0 1 0 0 1 
 >ftis>class=DISCRETE 
+>ftis>T 500 300 8 10 1 1 0 0 1 
+>ftis>value=1k 
+>ftis>T 200 500 8 10 1 1 0 0 1 
+>ftis>footprint=ACY500.fp 
+>ftis>T 200 700 8 10 0 0 0 0 1 
+>ftis>symversion=0.1 
 >pi>} 
 >pi2>} 
 >ftis>} 
@@ -326,7 +336,7 @@ reading file auto_dut.3.sch
 >inst>} 
 >ftis>} 
 >dev>RESISTOR
->ftis>v 20031231 1 
+>ftis>v 20210407 2 
 >ftis>L 600 200 500 0 3 0 0 0 -1 -1 
 >ftis>L 500 0 400 200 3 0 0 0 -1 -1 
 >ftis>L 400 200 300 0 3 0 0 0 -1 -1 
@@ -346,6 +356,12 @@ reading file auto_dut.3.sch
 >ftis>pins=2 
 >ftis>T 0 0 8 10 0 1 0 0 1 
 >ftis>class=DISCRETE 
+>ftis>T 500 300 8 10 1 1 0 0 1 
+>ftis>value=1k 
+>ftis>T 200 500 8 10 1 1 0 0 1 
+>ftis>footprint=ACY500.fp 
+>ftis>T 200 700 8 10 0 0 0 0 1 
+>ftis>symversion=0.1 
 >pi>} 
 >pi2>} 
 >ftis>} 
@@ -400,7 +416,7 @@ reading file auto_dut.3.sch
 >inst>} 
 >ftis>} 
 >dev>DUT
->ftis>v 20081221 2 
+>ftis>v 20210407 2 
 >ftis>P 900 100 750 100 1 0 0 
 >ftis>P 900 100 750 100 1 0 0 
 >ftis>P 0 100 150 100 1 0 0 
@@ -410,6 +426,12 @@ reading file auto_dut.3.sch
 >ftis>device=RESISTOR 
 >ftis>T 200 300 8 10 1 1 0 0 1 
 >ftis>refdes=R? 
+>ftis>T 200 500 8 10 1 1 0 0 1 
+>ftis>footprint=ACY500.fp 
+>ftis>T 500 300 8 10 1 1 0 0 1 
+>ftis>value=1k 
+>ftis>T 200 700 8 10 0 0 0 0 1 
+>ftis>symversion=0.1 
 >pi>} 
 >pi2>} 
 >ftis>} 

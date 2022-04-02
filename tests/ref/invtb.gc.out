@@ -107,7 +107,7 @@ place #(.x(45500),.y(45500)) 45500:45500 (.port(x_cn_10));
 net #() net6 (.p(x_nn_11),.n(x_cn_10));
 place #(.x(45500),.y(46100)) 45500:46100 (.port(x_nn_11));
 //comment (incomplete) spice-directive-1.sym
-VOLTAGE_SOURCE #(.basename(voltage-3.sym),.value(5)) VDD (.1(x_nn_0),.2(x_cn_12));
+VOLTAGE_SOURCE #(.basename(voltage-3.sym),.symversion(0.1),.value(5)) VDD (.1(x_nn_0),.2(x_cn_12));
 place #(.x(47700),.y(45900)) 47700:45900 (.port(x_cn_12));
 net #() net7 (.p(x_cn_5),.n(x_cn_12));
 net #() net8 (.p(x_nn_13),.n(x_nn_14));
@@ -129,7 +129,7 @@ port #(.basename(spice-subcircuit-IO-1.sym)) P? (.int(x_cn_40),.ext(P?));
 place #(.x(48600),.y(45700)) 48600:45700 (.port(x_cn_40));
 net #() net33 (.p(x_cn_40),.n(x_nn_38));
 net #() extranet34 (.p(x_nn_38),.n(x_cn_5));
-RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.pins(2),.value(100k)) R? (.1(x_nn_7),.2(x_cn_41));
+RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(100k)) R? (.1(x_nn_7),.2(x_cn_41));
 place #(.x(54000),.y(49800)) 54000:49800 (.port(x_cn_41));
 rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_cn_42),.rail(GND:1));
 place #(.x(54700),.y(49300)) 54700:49300 (.port(x_cn_42));

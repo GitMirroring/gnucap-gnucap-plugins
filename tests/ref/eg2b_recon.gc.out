@@ -89,7 +89,13 @@ refdes=R?
 T 42100 48900 5 10 0 1 0 0 1
 class=DISCRETE
 T 42100 48900 5 10 0 1 0 0 1
+footprint=ACY500.fp
+T 42100 48900 5 10 0 1 0 0 1
 pins=2
+T 42100 48900 5 10 0 1 0 0 1
+symversion=0.1
+T 42100 48900 5 10 0 1 0 0 1
+value=1k
 }
 C 44700 48700 1 90 0 resistor-1.sym
 {
@@ -100,7 +106,13 @@ refdes=R?
 T 44700 48700 5 10 0 1 0 0 1
 class=DISCRETE
 T 44700 48700 5 10 0 1 0 0 1
+footprint=ACY500.fp
+T 44700 48700 5 10 0 1 0 0 1
 pins=2
+T 44700 48700 5 10 0 1 0 0 1
+symversion=0.1
+T 44700 48700 5 10 0 1 0 0 1
+value=1k
 }
 C 50500 48900 1 0 1 resistor-1.sym
 {
@@ -111,7 +123,13 @@ refdes=R?
 T 50500 48900 5 10 0 1 0 0 1
 class=DISCRETE
 T 50500 48900 5 10 0 1 0 0 1
+footprint=ACY500.fp
+T 50500 48900 5 10 0 1 0 0 1
 pins=2
+T 50500 48900 5 10 0 1 0 0 1
+symversion=0.1
+T 50500 48900 5 10 0 1 0 0 1
+value=1k
 }
 C 48100 48700 1 90 0 resistor-1.sym
 {
@@ -122,7 +140,13 @@ refdes=R?
 T 48100 48700 5 10 0 1 0 0 1
 class=DISCRETE
 T 48100 48700 5 10 0 1 0 0 1
+footprint=ACY500.fp
+T 48100 48700 5 10 0 1 0 0 1
 pins=2
+T 48100 48700 5 10 0 1 0 0 1
+symversion=0.1
+T 48100 48700 5 10 0 1 0 0 1
+value=1k
 }
 C 42100 47800 1 0 0 diode-1.sym
 {

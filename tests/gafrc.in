@@ -1,2 +1,4 @@
-(component-library "@srcdir@")
-(source-library "@srcdir@")
+(reset-component-library)
+(reset-source-library)
+(component-library "@srcdir@/symbols")
+(source-library "@srcdir@/symbols")

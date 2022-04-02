@@ -43,7 +43,7 @@ reading file d_gedasckt.3.sch
 >inst>} 
 >ftis>} 
 >dev>VOLTAGE_SOURCE
->ftis>v 20031231 1 
+>ftis>v 20210407 2 
 >ftis>P 900 200 700 200 1 0 0 
 >ftis>P 900 200 700 200 1 0 0 
 >ftis>P 0 200 200 200 1 0 0 
@@ -58,6 +58,10 @@ reading file d_gedasckt.3.sch
 >ftis>T 325 225 9 10 1 0 0 4 1  
 >ftis>T 575 225 9 10 1 0 0 4 1 
 >ftis>- 
+>ftis>T 600 500 8 10 1 1 0 0 1 
+>ftis>value=1V 
+>ftis>T 200 900 8 10 0 0 0 0 1 
+>ftis>symversion=0.1 
 >pi>} 
 >pi2>} 
 >ftis>} 
@@ -143,7 +147,7 @@ module amp (gnd2);
 net #() net0 (.p(x_nn_0),.n(x_nn_1));
 place #(.x(45400),.y(46200)) 45400:46200 (.port(x_nn_0));
 place #(.x(45400),.y(46000)) 45400:46000 (.port(x_nn_1));
-VOLTAGE_SOURCE #(.basename(voltage-3.sym),.value(vdd)) Vlow (.1(x_cn_2),.2(x_cn_3));
+VOLTAGE_SOURCE #(.basename(voltage-3.sym),.symversion(0.1),.value(vdd)) Vlow (.1(x_cn_2),.2(x_cn_3));
 place #(.x(43100),.y(46800)) 43100:46800 (.port(x_cn_2));
 place #(.x(43100),.y(45900)) 43100:45900 (.port(x_cn_3));
 rail #(.basename(5V-minus-1.sym),.net(-5V:1)) lowrail (.pin(x_cn_3),.rail(-5V:1));

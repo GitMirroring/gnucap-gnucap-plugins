@@ -1,15 +1,15 @@
 //v 20110115 2
 //comment (incomplete) title-B.sym
-RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.pins(2),.value(150)) Re1 (.1(x_cn_0),.2(x_cn_1));
+RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(150)) Re1 (.1(x_cn_0),.2(x_cn_1));
 place #(.x(46400),.y(44500)) 46400:44500 (.port(x_cn_0));
 place #(.x(47300),.y(44500)) 47300:44500 (.port(x_cn_1));
-RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.pins(2),.value(150)) Re2 (.1(x_cn_2),.2(x_cn_3));
+RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(150)) Re2 (.1(x_cn_2),.2(x_cn_3));
 place #(.x(47700),.y(44500)) 47700:44500 (.port(x_cn_2));
 place #(.x(48600),.y(44500)) 48600:44500 (.port(x_cn_3));
-RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.pins(2),.value(20k)) Rc (.1(x_cn_4),.2(x_cn_5));
+RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(20k)) Rc (.1(x_cn_4),.2(x_cn_5));
 place #(.x(48700),.y(46900)) 48700:46900 (.port(x_cn_4));
 place #(.x(48700),.y(47800)) 48700:47800 (.port(x_cn_5));
-CURRENT_SOURCE #(.basename(current-1.sym),.value(0.5mA)) Ic (.1(x_cn_6),.2(x_cn_7));
+CURRENT_SOURCE #(.basename(current-1.sym),.symversion(0.1),.value(0.5mA)) Ic (.1(x_cn_6),.2(x_cn_7));
 place #(.x(47500),.y(44200)) 47500:44200 (.port(x_cn_6));
 place #(.x(47500),.y(43300)) 47500:43300 (.port(x_cn_7));
 BC547 #(.basename(BC547-1.sym),.footprint(TO92)) Q1 (.1(x_cn_8),.2(x_cn_9),.3(x_cn_10));

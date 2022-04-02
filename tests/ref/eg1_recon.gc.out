@@ -6,6 +6,8 @@ device=VOLTAGE_SOURCE
 T 44000 49000 5 10 0 1 0 0 1
 refdes=Vin
 T 44000 49000 5 10 0 1 0 0 1
+symversion=0.1
+T 44000 49000 5 10 0 1 0 0 1
 value=10
 }
 C 44100 48900 1 0 0 resistor-1.sym
@@ -17,7 +19,11 @@ refdes=R1
 T 44100 48900 5 10 0 1 0 0 1
 class=DISCRETE
 T 44100 48900 5 10 0 1 0 0 1
+footprint=ACY500.fp
+T 44100 48900 5 10 0 1 0 0 1
 pins=2
+T 44100 48900 5 10 0 1 0 0 1
+symversion=0.1
 T 44100 48900 5 10 0 1 0 0 1
 value=2k
 }
@@ -30,7 +36,11 @@ refdes=R2
 T 45300 48100 5 10 0 1 0 0 1
 class=DISCRETE
 T 45300 48100 5 10 0 1 0 0 1
+footprint=ACY500.fp
+T 45300 48100 5 10 0 1 0 0 1
 pins=2
+T 45300 48100 5 10 0 1 0 0 1
+symversion=0.1
 T 45300 48100 5 10 0 1 0 0 1
 value=1k
 }

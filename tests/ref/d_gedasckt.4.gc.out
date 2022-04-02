@@ -33,7 +33,7 @@ reading file d_gedasckt.4.sch
 >inst>} 
 >ftis>} 
 >dev>NMOS_TRANSISTOR
->ftis>v 20050820 1 
+>ftis>v 20210407 2 
 >ftis>L 300 600 300 200 3 0 0 0 -1 -1 
 >ftis>T 700 800 5 10 0 0 0 0 1 
 >ftis>device=NMOS_TRANSISTOR 
@@ -58,7 +58,11 @@ reading file d_gedasckt.4.sch
 >ftis>T 700 1200 5 10 0 0 0 0 1 
 >ftis>numslots=0 
 >ftis>T 700 1000 5 10 0 0 0 0 1 
->ftis>symversion=0.1 
+>ftis>symversion=0.2 
+>ftis>T 700 195 8 10 1 1 0 0 1 
+>ftis>value=2N7000 
+>ftis>T 700 0 8 10 1 1 0 0 1 
+>ftis>footprint=TO92.fp 
 >pi>} 
 >pi2>} 
 >ftis>} 
@@ -92,7 +96,7 @@ reading file d_gedasckt.4.sch
 >inst>} 
 >ftis>} 
 >dev>VOLTAGE_SOURCE
->ftis>v 20031231 1 
+>ftis>v 20210407 2 
 >ftis>P 900 200 700 200 1 0 0 
 >ftis>P 900 200 700 200 1 0 0 
 >ftis>P 0 200 200 200 1 0 0 
@@ -107,6 +111,10 @@ reading file d_gedasckt.4.sch
 >ftis>T 325 225 9 10 1 0 0 4 1  
 >ftis>T 575 225 9 10 1 0 0 4 1 
 >ftis>- 
+>ftis>T 600 500 8 10 1 1 0 0 1 
+>ftis>value=1V 
+>ftis>T 200 900 8 10 0 0 0 0 1 
+>ftis>symversion=0.1 
 >pi>} 
 >pi2>} 
 >ftis>} 
@@ -223,12 +231,12 @@ endmodule // PMOS_TRANSISTOR
 
 module amp (pasv,nin);
 //comment (incomplete) title-B.sym
-NMOS_TRANSISTOR #(.basename(nmos-1.sym),.description(NMOS),.numslots(0),.symversion(0.1)) N2 (.D(x_cn_1),.G(x_cn_2),.S(x_cn_3),.B(x_cn_0));
+NMOS_TRANSISTOR #(.basename(nmos-1.sym),.description(NMOS),.footprint(TO92.fp),.numslots(0),.symversion(0.1),.value(2N7000)) N2 (.D(x_cn_1),.G(x_cn_2),.S(x_cn_3),.B(x_cn_0));
 place #(.x(47600),.y(44400)) 47600:44400 (.port(x_cn_0));
 place #(.x(47400),.y(44800)) 47400:44800 (.port(x_cn_1));
 place #(.x(46900),.y(44400)) 46900:44400 (.port(x_cn_2));
 place #(.x(47400),.y(44000)) 47400:44000 (.port(x_cn_3));
-VOLTAGE_SOURCE #(.basename(voltage-3.sym),.value(vdd)) Vlow (.1(x_cn_4),.2(x_cn_5));
+VOLTAGE_SOURCE #(.basename(voltage-3.sym),.symversion(0.1),.value(vdd)) Vlow (.1(x_cn_4),.2(x_cn_5));
 place #(.x(41300),.y(44100)) 41300:44100 (.port(x_cn_4));
 place #(.x(41300),.y(43200)) 41300:43200 (.port(x_cn_5));
 rail #(.basename(5V-minus-1.sym),.net(-5V:1)) lowrail (.pin(x_cn_5),.rail(-5V:1));

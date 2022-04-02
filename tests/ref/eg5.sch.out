@@ -4,13 +4,13 @@
 //Ganzbot 2008
 //T 54100 40200 9 20 1 0 0 0 1
 //Jeremy Gillick
-RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.pins(2)) 270 (.1(x_cn_0),.2(x_cn_1));
+RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(1k)) 270 (.1(x_cn_0),.2(x_cn_1));
 place #(.x(53500),.y(45200)) 53500:45200 (.port(x_cn_0));
 place #(.x(54400),.y(45200)) 54400:45200 (.port(x_cn_1));
-RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.pins(2)) 270 (.1(x_cn_2),.2(x_cn_3));
+RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(1k)) 270 (.1(x_cn_2),.2(x_cn_3));
 place #(.x(53500),.y(43700)) 53500:43700 (.port(x_cn_2));
 place #(.x(54400),.y(43700)) 54400:43700 (.port(x_cn_3));
-RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.pins(2)) 270 (.1(x_cn_4),.2(x_cn_5));
+RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(1k)) 270 (.1(x_cn_4),.2(x_cn_5));
 place #(.x(53500),.y(42200)) 53500:42200 (.port(x_cn_4));
 place #(.x(54400),.y(42200)) 54400:42200 (.port(x_cn_5));
 port #(.basename(in-1.sym)) Pin_6 (.int(x_cn_6));
@@ -57,7 +57,7 @@ net #() net6 (.p(x_cn_23),.n(x_nn_28));
 place #(.x(47000),.y(44700)) 47000:44700 (.port(x_nn_28));
 net #() net7 (.p(x_nn_28),.n(x_nn_29));
 place #(.x(47000),.y(45200)) 47000:45200 (.port(x_nn_29));
-RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.pins(2)) 270 (.1(x_cn_30),.2(x_cn_31));
+RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(1k)) 270 (.1(x_cn_30),.2(x_cn_31));
 place #(.x(45900),.y(45200)) 45900:45200 (.port(x_cn_30));
 place #(.x(46800),.y(45200)) 46800:45200 (.port(x_cn_31));
 port #(.basename(in-1.sym)) Ground (.int(x_cn_32));
@@ -164,13 +164,13 @@ net #() net52 (.p(x_nn_74),.n(x_nn_67));
 //Right Servo
 //T 53400 48200 9 10 1 0 0 0 1
 //Left Servo
-RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.pins(2)) 270 (.1(x_nn_55),.2(x_cn_75));
+RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(1k)) 270 (.1(x_nn_55),.2(x_cn_75));
 place #(.x(54400),.y(46000)) 54400:46000 (.port(x_cn_75));
-RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.pins(2)) 270 (.1(x_nn_58),.2(x_cn_76));
+RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(1k)) 270 (.1(x_nn_58),.2(x_cn_76));
 place #(.x(54400),.y(47300)) 54400:47300 (.port(x_cn_76));
 net #() net53 (.p(x_cn_76),.n(x_nn_57));
 net #() net54 (.p(x_cn_75),.n(x_nn_54));
-RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.pins(2)) 270 (.1(x_nn_44),.2(x_cn_77));
+RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(1k)) 270 (.1(x_nn_44),.2(x_cn_77));
 place #(.x(47900),.y(47200)) 47900:47200 (.port(x_cn_77));
 net #() net55 (.p(x_cn_77),.n(x_nn_78));
 place #(.x(48700),.y(47200)) 48700:47200 (.port(x_nn_78));

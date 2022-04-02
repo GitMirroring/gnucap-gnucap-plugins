@@ -16,7 +16,7 @@ port #(.basename(passive-1.sym),.net(a)) a (.int(x_cn_0),.ext(a));
 place #(.x(49000),.y(44600)) 49000:44600 (.port(x_cn_0));
 port #(.basename(passive-1.sym),.net(b)) b (.int(x_cn_1),.ext(b));
 place #(.x(48100),.y(44600)) 48100:44600 (.port(x_cn_1));
-RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.pins(2),.value(1)) R_1 (.n(x_cn_1),.p(x_cn_0));
+RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(1)) R_1 (.n(x_cn_1),.p(x_cn_0));
 endmodule // res.sch
 
 res.sch #() s1 (.a(n1),.b(n2));

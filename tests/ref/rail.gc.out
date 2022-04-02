@@ -18,7 +18,7 @@ place #(.x(52000),.y(44600)) 52000:44600 (.port(x_nn_3));
 net #() net2 (.p(x_nn_3),.n(x_nn_4));
 place #(.x(52000),.y(43900)) 52000:43900 (.port(x_nn_4));
 rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_nn_4),.rail(GND:1));
-RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.pins(2),.value(1)) R1 (.n(x_nn_2),.p(x_cn_5));
+RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(1)) R1 (.n(x_nn_2),.p(x_cn_5));
 place #(.x(49900),.y(44600)) 49900:44600 (.port(x_cn_5));
 rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_cn_6),.rail(GND:1));
 place #(.x(50800),.y(43900)) 50800:43900 (.port(x_cn_6));

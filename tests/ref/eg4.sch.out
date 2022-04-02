@@ -1,5 +1,5 @@
 //v 20031231 1
-PMOS_TRANSISTOR #(.basename(pmos-2.sym)) Q? (.D(x_cn_1),.G(x_cn_2),.S(x_cn_3),.B(x_cn_0));
+PMOS_TRANSISTOR #(.basename(pmos-2.sym),.footprint(SOT23.fp),.symversion(0.1),.value(IRLML9301)) Q? (.D(x_cn_1),.G(x_cn_2),.S(x_cn_3),.B(x_cn_0));
 place #(.x(30500),.y(22300)) 30500:22300 (.port(x_cn_0));
 place #(.x(30300),.y(22700)) 30300:22700 (.port(x_cn_1));
 place #(.x(29800),.y(22300)) 29800:22300 (.port(x_cn_2));
@@ -7,7 +7,7 @@ place #(.x(30300),.y(21900)) 30300:21900 (.port(x_cn_3));
 net #() net0 (.p(x_nn_4),.n(x_nn_5));
 place #(.x(30300),.y(19900)) 30300:19900 (.port(x_nn_4));
 place #(.x(30300),.y(19700)) 30300:19700 (.port(x_nn_5));
-NMOS_TRANSISTOR #(.basename(nmos-2.sym)) Q? (.D(x_cn_7),.G(x_cn_8),.S(x_nn_4),.B(x_cn_6));
+NMOS_TRANSISTOR #(.basename(nmos-2.sym),.footprint(TO92.fp),.symversion(0.1),.value(2N7000)) Q? (.D(x_cn_7),.G(x_cn_8),.S(x_nn_4),.B(x_cn_6));
 place #(.x(30500),.y(20300)) 30500:20300 (.port(x_cn_6));
 place #(.x(30300),.y(20700)) 30300:20700 (.port(x_cn_7));
 place #(.x(29800),.y(20300)) 29800:20300 (.port(x_cn_8));

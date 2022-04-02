@@ -279,7 +279,7 @@ place #(.x(45500),.y(45700)) 45500:45700 (.port(x_cn_113));
 net #() net93 (.p(x_nn_114),.n(x_cn_113));
 place #(.x(45500),.y(46100)) 45500:46100 (.port(x_nn_114));
 //comment (incomplete) spice-directive-1.sym
-VOLTAGE_SOURCE #(.basename(voltage-3.sym),.value(vdd)) VDD (.1(x_nn_100),.2(x_cn_115));
+VOLTAGE_SOURCE #(.basename(voltage-3.sym),.symversion(0.1),.value(vdd)) VDD (.1(x_nn_100),.2(x_cn_115));
 place #(.x(47700),.y(45900)) 47700:45900 (.port(x_cn_115));
 net #() net94 (.p(x_cn_105),.n(x_cn_115));
 net #() net95 (.p(x_cn_99),.n(x_nn_108));

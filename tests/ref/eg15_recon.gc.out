@@ -5,6 +5,12 @@ T 78900 58500 5 10 0 1 0 0 1
 device=NPN_TRANSISTOR
 T 78900 58500 5 10 0 1 0 0 1
 refdes=Q1
+T 78900 58500 5 10 0 1 0 0 1
+footprint=TO92.fp
+T 78900 58500 5 10 0 1 0 0 1
+symversion=0.1
+T 78900 58500 5 10 0 1 0 0 1
+value=BC547
 }
 C 78000 58900 1 0 0 resistor-2.sym
 {
@@ -12,6 +18,12 @@ T 78000 58900 5 10 0 1 0 0 1
 device=RESISTOR
 T 78000 58900 5 10 0 1 0 0 1
 refdes=R1
+T 78000 58900 5 10 0 1 0 0 1
+footprint=ACY500.fp
+T 78000 58900 5 10 0 1 0 0 1
+symversion=0.1
+T 78000 58900 5 10 0 1 0 0 1
+value=1k
 }
 C 79600 57600 1 90 0 resistor-2.sym
 {
@@ -19,6 +31,12 @@ T 79600 57600 5 10 0 1 0 0 1
 device=RESISTOR
 T 79600 57600 5 10 0 1 0 0 1
 refdes=R3
+T 79600 57600 5 10 0 1 0 0 1
+footprint=ACY500.fp
+T 79600 57600 5 10 0 1 0 0 1
+symversion=0.1
+T 79600 57600 5 10 0 1 0 0 1
+value=1k
 }
 C 79000 57600 1 90 0 resistor-2.sym
 {
@@ -26,6 +44,12 @@ T 79000 57600 5 10 0 1 0 0 1
 device=RESISTOR
 T 79000 57600 5 10 0 1 0 0 1
 refdes=R2
+T 79000 57600 5 10 0 1 0 0 1
+footprint=ACY500.fp
+T 79000 57600 5 10 0 1 0 0 1
+symversion=0.1
+T 79000 57600 5 10 0 1 0 0 1
+value=1k
 }
 C 80400 58400 1 0 1 resistor-2.sym
 {
@@ -33,6 +57,12 @@ T 80400 58400 5 10 0 1 0 0 1
 device=RESISTOR
 T 80400 58400 5 10 0 1 0 0 1
 refdes=R4
+T 80400 58400 5 10 0 1 0 0 1
+footprint=ACY500.fp
+T 80400 58400 5 10 0 1 0 0 1
+symversion=0.1
+T 80400 58400 5 10 0 1 0 0 1
+value=1k
 }
 N 78900 58500 78900 59000 4
 N 77600 57600 80800 57600 4

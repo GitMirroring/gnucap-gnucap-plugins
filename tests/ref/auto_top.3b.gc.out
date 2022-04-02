@@ -15,7 +15,7 @@ endmodule // VOLTAGE_SOURCE
 net #() net0 (.p(x_nn_0),.n(x_nn_1));
 place #(.x(46100),.y(45200)) 46100:45200 (.port(x_nn_0));
 place #(.x(46100),.y(46300)) 46100:46300 (.port(x_nn_1));
-VOLTAGE_SOURCE #(.basename(voltage-3.sym),.value(1)) V1 (.1(x_cn_2),.2(x_cn_3));
+VOLTAGE_SOURCE #(.basename(voltage-3.sym),.symversion(0.1),.value(1)) V1 (.1(x_cn_2),.2(x_cn_3));
 place #(.x(43900),.y(46900)) 43900:46900 (.port(x_cn_2));
 place #(.x(43900),.y(46000)) 43900:46000 (.port(x_cn_3));
 net #() net1 (.p(x_nn_4),.n(x_cn_3));
@@ -40,14 +40,14 @@ port #(.basename(spice-subcircuit-IO-1.sym),.pinseq(1),.pinlabel(1)) P1 (.int(x_
 place #(.x(45900),.y(46800)) 45900:46800 (.port(x_cn_9));
 port #(.basename(spice-subcircuit-IO-1.sym),.pinseq(2),.pinlabel(2)) P2 (.int(x_cn_10),.ext(2));
 place #(.x(47900),.y(46800)) 47900:46800 (.port(x_cn_10));
-RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.pins(2),.value(1)) R1 (.1(x_cn_11),.2(x_cn_12));
+RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(1)) R1 (.1(x_cn_11),.2(x_cn_12));
 place #(.x(46400),.y(46800)) 46400:46800 (.port(x_cn_11));
 place #(.x(47300),.y(46800)) 47300:46800 (.port(x_cn_12));
 net #() net6 (.p(x_cn_11),.n(x_cn_9));
 net #() net7 (.p(x_cn_12),.n(x_cn_10));
 port #(.basename(spice-subcircuit-IO-1.sym),.pinseq(3),.pinlabel(3),.default_value(toprail)) P3 (.int(x_cn_13),.ext(3));
 place #(.x(50400),.y(45600)) 50400:45600 (.port(x_cn_13));
-RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.pins(2),.value(1)) R2 (.1(x_cn_14),.2(x_cn_15));
+RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(1)) R2 (.1(x_cn_14),.2(x_cn_15));
 place #(.x(47700),.y(45600)) 47700:45600 (.port(x_cn_14));
 place #(.x(48600),.y(45600)) 48600:45600 (.port(x_cn_15));
 net #() net8 (.p(x_nn_16),.n(x_nn_17));
@@ -58,7 +58,7 @@ net #() net10 (.p(x_cn_15),.n(x_cn_13));
 net #() net11 (.p(x_cn_14),.n(x_nn_17));
 endmodule // DUT
 
-DUT #(.basename(resistor-2.sym),.default_connect(auto),.source(auto_dut.3b.sch)) dut0 (.1(x_nn_1),.2(x_nn_8),.3(toprail));
+DUT #(.basename(resistor-2.sym),.default_connect(auto),.footprint(ACY500.fp),.source(auto_dut.3b.sch),.symversion(0.1),.value(1k)) dut0 (.1(x_nn_1),.2(x_nn_8),.3(toprail));
 //T 50000 40700 9 10 1 0 0 0 1 
 //Testbench 
 //T 53900 40100 9 10 1 0 0 0 1 
@@ -83,7 +83,7 @@ v ( 1 2 )  vsource value
 net0 ( x_nn_0 x_nn_1 )  net 
 46100:45200 ( x_nn_0 )  place  x=46100 y=45200
 46100:46300 ( x_nn_1 )  place  x=46100 y=46300
-V1 ( x_cn_2 x_cn_3 )  VOLTAGE_SOURCE  basename=voltage-3.sym value=1
+V1 ( x_cn_2 x_cn_3 )  VOLTAGE_SOURCE  basename=voltage-3.sym symversion=0.1 value=1
 43900:46900 ( x_cn_2 )  place  x=43900 y=46900
 43900:46000 ( x_cn_3 )  place  x=43900 y=46000
 net1 ( x_nn_4 x_cn_3 )  net 
@@ -109,14 +109,14 @@ P1 ( x_cn_9 1 )  port  basename=spice-subcircuit-IO-1.sym pinseq=1 pinlabel=1
 45900:46800 ( x_cn_9 )  place  x=45900 y=46800
 P2 ( x_cn_10 2 )  port  basename=spice-subcircuit-IO-1.sym pinseq=2 pinlabel=2
 47900:46800 ( x_cn_10 )  place  x=47900 y=46800
-R1 ( x_cn_11 x_cn_12 )  RESISTOR  basename=resistor-1.sym class=DISCRETE pins=2 value=1
+R1 ( x_cn_11 x_cn_12 )  RESISTOR  basename=resistor-1.sym class=DISCRETE footprint=ACY500.fp pins=2 symversion=0.1 value=1
 46400:46800 ( x_cn_11 )  place  x=46400 y=46800
 47300:46800 ( x_cn_12 )  place  x=47300 y=46800
 net6 ( x_cn_11 x_cn_9 )  net 
 net7 ( x_cn_12 x_cn_10 )  net 
 P3 ( x_cn_13 3 )  port  basename=spice-subcircuit-IO-1.sym pinseq=3 pinlabel=3 default_value=toprail
 50400:45600 ( x_cn_13 )  place  x=50400 y=45600
-R2 ( x_cn_14 x_cn_15 )  RESISTOR  basename=resistor-1.sym class=DISCRETE pins=2 value=1
+R2 ( x_cn_14 x_cn_15 )  RESISTOR  basename=resistor-1.sym class=DISCRETE footprint=ACY500.fp pins=2 symversion=0.1 value=1
 47700:45600 ( x_cn_14 )  place  x=47700 y=45600
 48600:45600 ( x_cn_15 )  place  x=48600 y=45600
 net8 ( x_nn_16 x_nn_17 )  net 
@@ -126,7 +126,7 @@ extranet9 ( x_nn_16 x_cn_12 )  net
 net10 ( x_cn_15 x_cn_13 )  net 
 net11 ( x_cn_14 x_nn_17 )  net 
 .ends DUT
-dut0 ( x_nn_1 x_nn_8 toprail )  DUT  basename=resistor-2.sym default_connect=auto source=auto_dut.3b.sch
+dut0 ( x_nn_1 x_nn_8 toprail )  DUT  basename=resistor-2.sym default_connect=auto footprint=ACY500.fp source=auto_dut.3b.sch symversion=0.1 value=1k
 *T 50000 40700 9 10 1 0 0 0 1 
 *Testbench 
 *T 53900 40100 9 10 1 0 0 0 1 

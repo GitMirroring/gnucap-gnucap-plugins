@@ -5,7 +5,7 @@ endmodule // VOLTAGE_SOURCE
 
 module nest (IN);
 //comment (incomplete) title-B.sym
-VOLTAGE_SOURCE #(.basename(voltage-3.sym),.value(1)) v1 (.1(x_cn_0),.2(x_cn_1));
+VOLTAGE_SOURCE #(.basename(voltage-3.sym),.symversion(0.1),.value(1)) v1 (.1(x_cn_0),.2(x_cn_1));
 place #(.x(43900),.y(46900)) 43900:46900 (.port(x_cn_0));
 place #(.x(43900),.y(46000)) 43900:46000 (.port(x_cn_1));
 net #() net0 (.p(x_nn_2),.n(x_cn_1));

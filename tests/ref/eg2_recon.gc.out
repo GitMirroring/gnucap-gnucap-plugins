@@ -10,7 +10,11 @@ refdes=Re1
 T 46400 44400 5 10 0 1 0 0 1
 class=DISCRETE
 T 46400 44400 5 10 0 1 0 0 1
+footprint=ACY500.fp
+T 46400 44400 5 10 0 1 0 0 1
 pins=2
+T 46400 44400 5 10 0 1 0 0 1
+symversion=0.1
 T 46400 44400 5 10 0 1 0 0 1
 value=150
 }
@@ -23,7 +27,11 @@ refdes=Re2
 T 47700 44400 5 10 0 1 0 0 1
 class=DISCRETE
 T 47700 44400 5 10 0 1 0 0 1
+footprint=ACY500.fp
+T 47700 44400 5 10 0 1 0 0 1
 pins=2
+T 47700 44400 5 10 0 1 0 0 1
+symversion=0.1
 T 47700 44400 5 10 0 1 0 0 1
 value=150
 }
@@ -36,7 +44,11 @@ refdes=Rc
 T 48800 46900 5 10 0 1 0 0 1
 class=DISCRETE
 T 48800 46900 5 10 0 1 0 0 1
+footprint=ACY500.fp
+T 48800 46900 5 10 0 1 0 0 1
 pins=2
+T 48800 46900 5 10 0 1 0 0 1
+symversion=0.1
 T 48800 46900 5 10 0 1 0 0 1
 value=20k
 }
@@ -46,6 +58,8 @@ T 47700 44200 5 10 0 1 0 0 1
 device=CURRENT_SOURCE
 T 47700 44200 5 10 0 1 0 0 1
 refdes=Ic
+T 47700 44200 5 10 0 1 0 0 1
+symversion=0.1
 T 47700 44200 5 10 0 1 0 0 1
 value=0.5mA
 }
