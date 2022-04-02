@@ -34,3 +34,7 @@ depcomp
 
 */tests/*.trs
 */tests/*.log
+*/tests/gafrc
+
+compile
+test-driver
