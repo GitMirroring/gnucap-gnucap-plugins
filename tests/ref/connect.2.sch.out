@@ -1,3 +1,4 @@
+module main ();
 //v 20130925 2
 net #() net0 (.p(x_nn_0),.n(x_nn_1));
 place #(.x(19500),.y(72900)) 19500:72900 (.port(x_nn_0));
@@ -6,3 +7,5 @@ net #() net1 (.p(x_nn_2),.n(x_nn_3));
 place #(.x(27600),.y(72900)) 27600:72900 (.port(x_nn_2));
 place #(.x(43100),.y(72900)) 43100:72900 (.port(x_nn_3));
 net #() extranet2 (.p(x_nn_2),.n(x_nn_1));
+endmodule // main
+

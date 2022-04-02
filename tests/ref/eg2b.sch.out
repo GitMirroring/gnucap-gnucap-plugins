@@ -1,3 +1,4 @@
+module main ();
 //v 20130925 2
 //comment (incomplete) title-B.sym
 BC547 #(.basename(BC547-1.sym),.footprint(TO92)) Q? (.1(x_cn_0),.2(x_cn_1),.3(x_cn_2));
@@ -71,3 +72,5 @@ place #(.x(51000),.y(46600)) 51000:46600 (.port(x_cn_47));
 DIODE #(.basename(diode-1.sym)) D? (.1(x_cn_48),.2(x_cn_49));
 place #(.x(48200),.y(47100)) 48200:47100 (.port(x_cn_48));
 place #(.x(48200),.y(46200)) 48200:46200 (.port(x_cn_49));
+endmodule // main
+

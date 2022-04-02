@@ -1,3 +1,4 @@
+module main ();
 //v 20031231 1
 //comment (incomplete) title-C.sym
 7408 #(.basename(7408-1.sym),.description(4),.documentation(http://www-s.ti.com/sc/ds/sn74hc08.pdf),.footprint(DIP14),.net(GND:7),.numslots(4),.slot(1),.slotdef(4:12)) U101 (.A(x_cn_0),.B(x_cn_1),.Y(x_cn_2));
@@ -105,3 +106,5 @@ net #() extranet32 (.p(x_nn_45),.n(x_nn_9));
 net #() X_H (.p(x_cn_3),.n(x_nn_46));
 place #(.x(24700),.y(30300)) 24700:30300 (.port(x_nn_46));
 net #() extranet34 (.p(x_nn_46),.n(x_nn_7));
+endmodule // main
+

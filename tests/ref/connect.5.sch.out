@@ -1,3 +1,4 @@
+module main ();
 //v 20130925 2
 //comment (incomplete) title-B.sym
 net #() net0 (.p(x_nn_0),.n(x_nn_1));
@@ -11,3 +12,5 @@ place #(.x(47000),.y(44000)) 47000:44000 (.port(x_nn_4));
 place #(.x(47000),.y(44500)) 47000:44500 (.port(x_nn_5));
 net #() extranet3 (.p(x_nn_5),.n(x_nn_0));
 net #() extranet4 (.p(x_nn_5),.n(x_nn_2));
+endmodule // main
+

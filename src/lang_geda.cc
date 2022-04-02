@@ -1784,7 +1784,12 @@ void LANG_GEDA::print_module(OMSTREAM& o, const MODEL_SUBCKT* x)
 	assert(x->subckt());
 	if(x->short_label().find(DUMMY_PREFIX)!=std::string::npos){
 		trace0("Got a placeholding model");
-	}else{ incomplete();
+	}else{
+     // a bit of a hack.
+		for (CARD_LIST::const_iterator
+		     ci = x->subckt()->begin(); ci != x->subckt()->end(); ++ci) {
+			print_item(o, *ci);
+		}
 	}
 }
 /*--------------------------------------------------------------------------*/

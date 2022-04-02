@@ -176,9 +176,9 @@ EXTRA_CMD=
 $(EG_TESTS:%=%.out): %.sch.out: %.sch
 	echo -e $(EXTRA_CMD)\\n \
 	gschem\\n \
-	include $(srcdir)/$*.sch\\n \
+	geda $(srcdir)/$*.sch module device=main\\n \
 	verilog\\n \
-	list\\n \
+	list main\\n \
 	end | $(GNUCAP) -a ../src/.libs/lang_geda.so \
 	                $(VLIB_FILES:%=-i $(abs_top_srcdir)/include/%) | \
 	   sed -e '/^default plugins/d' -e '/^lang_geda/d'  $(EXTRA_SED_ARG) | \
@@ -193,7 +193,7 @@ $(ER_TESTS:%.sh=%.gc): %_recon.gc: %.out
 	@echo verilog > $@
 	@echo include $(srcdir)/ref/$*.sch.out >> $@
 	@echo gschem >> $@
-	@echo list >> $@
+	@echo list main >> $@
 	@echo end >> $@
 
 # gnucap-uf warns about pinlable collision.
@@ -292,7 +292,7 @@ $(ER_TESTS:%.sh=%.gc.out): %.gc.out: %.gc
 		    -e '/^lang_geda/d' $(EXTRA_SED_ARGS) | \
 		grep -v ^@ > $@
 
-$(EG_TESTS:%.sch=%.sch.out): EXTRA_SED_ARGS= | sed -n '/^\/\/v /,$$p' | sed -e '/^parameter /d'
+$(EG_TESTS:%.sch=%.sch.out): EXTRA_SED_ARGS= | sed -n '/^module main/,$$p' | sed -e '/^parameter /d'
 
 eg_tests: $(EG_TESTS:%.sch=%.log)
 er_tests: $(ER_TESTS:%.sh=%.log)

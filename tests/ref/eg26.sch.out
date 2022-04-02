@@ -1,3 +1,4 @@
+module main ();
 //v 20081231 1
 //comment (incomplete) title-B.sym
 DB25 #(.basename(DB25-2.sym)) CONN1 (.SLCT(x_cn_24),.2(x_cn_22),.3(x_cn_23),.4(x_cn_21),.5(x_cn_6),.6(x_cn_20),.7(x_cn_0),.8(x_cn_19),.9(x_cn_14),.10(x_cn_18),.11(x_cn_13),.12(x_cn_17),.13(x_cn_12),.14(x_cn_16),.15(x_cn_11),.16(x_cn_15),.17(x_cn_10),.18(x_cn_4),.19(x_cn_9),.20(x_cn_3),.21(x_cn_8),.22(x_cn_2),.23(x_cn_7),.24(x_cn_1),.25(x_cn_5));
@@ -166,3 +167,5 @@ place #(.x(47000),.y(45900)) 47000:45900 (.port(x_nn_86));
 net #() net60 (.p(x_nn_86),.n(x_nn_87));
 place #(.x(47000),.y(48400)) 47000:48400 (.port(x_nn_87));
 net #() net61 (.p(x_nn_87),.n(x_cn_8));
+endmodule // main
+

@@ -1,8 +1,6 @@
+module main ();
 //v 20130925 2
 //comment (incomplete) title-B.sym
-module !_voltage-3.sym (1,2);
-endmodule // !_voltage-3.sym
-
 DOESNOTEXIST #(.basename(voltage-3.sym),.symversion(0.1),.value(10)) Vin (.1(x_cn_0),.2(x_cn_1));
 place #(.x(43800),.y(49000)) 43800:49000 (.port(x_cn_0));
 place #(.x(43800),.y(48100)) 43800:48100 (.port(x_cn_1));
@@ -18,3 +16,5 @@ place #(.x(44300),.y(48100)) 44300:48100 (.port(x_cn_6));
 net #() extranet1 (.p(x_cn_6),.n(x_cn_1));
 net #() net2 (.p(x_cn_0),.n(x_cn_2));
 net #() net3 (.p(x_cn_3),.n(x_cn_5));
+endmodule // main
+

@@ -1,3 +1,4 @@
+module main (Vi,Vo);
 //v 20110115 2
 //comment (incomplete) title-B.sym
 RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(150)) Re1 (.1(x_cn_0),.2(x_cn_1));
@@ -37,9 +38,11 @@ place #(.x(47500),.y(44500)) 47500:44500 (.port(x_nn_18));
 net #() extranet7 (.p(x_nn_18),.n(x_cn_1));
 net #() net8 (.p(x_cn_4),.n(x_cn_11));
 rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_cn_12),.rail(GND:1));
-port #(.basename(input-1.sym),.pinlabel(Vi)) input-1.sym_0 (.int(x_cn_9));
-port #(.basename(output-1.sym),.pinlabel(Vo)) output-1.sym_1 (.int(x_cn_19));
+port #(.basename(input-1.sym),.pinlabel(Vi)) input-1.sym_0 (.int(x_cn_9),.ext(Vi));
+port #(.basename(output-1.sym),.pinlabel(Vo)) output-1.sym_1 (.int(x_cn_19),.ext(Vo));
 place #(.x(48700),.y(46600)) 48700:46600 (.port(x_cn_19));
 net #() extranet9 (.p(x_cn_19),.n(x_cn_4));
 net #() net10 (.p(x_nn_15),.n(x_cn_5));
 net #() extranet11 (.p(x_nn_15),.n(x_cn_14));
+endmodule // main
+

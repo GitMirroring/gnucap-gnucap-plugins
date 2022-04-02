@@ -1,3 +1,4 @@
+module main (pinlabel);
 //v 20031231 1
 PMOS_TRANSISTOR #(.basename(pmos-2.sym),.footprint(SOT23.fp),.symversion(0.1),.value(IRLML9301)) Q? (.D(x_cn_1),.G(x_cn_2),.S(x_cn_3),.B(x_cn_0));
 place #(.x(30500),.y(22300)) 30500:22300 (.port(x_cn_0));
@@ -21,9 +22,9 @@ rail #(.basename(vdd-1.sym),.net(Vdd:1)) Vdd:1 (.pin(x_cn_12),.rail(Vdd:1));
 place #(.x(31000),.y(22900)) 31000:22900 (.port(x_cn_12));
 rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_cn_13),.rail(GND:1));
 place #(.x(31400),.y(19700)) 31400:19700 (.port(x_cn_13));
-port #(.basename(in-1.sym)) pinlabel (.int(x_cn_14));
+port #(.basename(in-1.sym)) pinlabel (.int(x_cn_14),.ext(pinlabel));
 place #(.x(28600),.y(21300)) 28600:21300 (.port(x_cn_14));
-port #(.basename(out-1.sym)) pinlabel (.int(x_cn_15));
+port #(.basename(out-1.sym)) pinlabel (.int(x_cn_15),.ext(pinlabel));
 place #(.x(30900),.y(21300)) 30900:21300 (.port(x_cn_15));
 net #() net4 (.p(x_cn_8),.n(x_nn_16));
 place #(.x(29600),.y(20300)) 29600:20300 (.port(x_nn_16));
@@ -47,3 +48,5 @@ place #(.x(30300),.y(21300)) 30300:21300 (.port(x_nn_21));
 net #() extranet17 (.p(x_nn_21),.n(x_cn_3));
 //T 28900 18900 9 10 1 0 0 0 1
 //DRAWN BY ARNO PETERS
+endmodule // main
+

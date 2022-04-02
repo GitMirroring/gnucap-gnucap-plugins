@@ -1,3 +1,4 @@
+module main ();
 //v 20040111 1
 555timer #(.basename(lm555-1.sym),.footprint(DIL 8 315)) U1 (.1(x_cn_0),.2(x_cn_1),.3(x_cn_2),.4(x_cn_3),.5(x_cn_4),.6(x_cn_5),.7(x_cn_6),.8(x_cn_7));
 place #(.x(64700),.y(52900)) 64700:52900 (.port(x_cn_0));
@@ -92,3 +93,5 @@ net #() extranet26 (.p(x_nn_44),.n(x_cn_11));
 net #() gnd (.p(x_cn_38),.n(x_cn_42));
 net #() vcc (.p(x_cn_20),.n(x_nn_43));
 net #() net29 (.p(x_cn_18),.n(x_cn_41));
+endmodule // main
+

@@ -1,3 +1,4 @@
+module main (D,\_D\_,CLK,\_Q\_,V+,V-,Q);
 //v 20130925 2
 //comment (incomplete) title-B.sym
 PMOS_TRANSISTOR #(.basename(asic-pmos-1.sym),.description(low),.l(11u),.model-name(pmos4),.w(2u)) M4 (.D(x_cn_1),.G(x_cn_2),.S(x_cn_3),.B(x_cn_0));
@@ -77,10 +78,10 @@ place #(.x(45900),.y(44600)) 45900:44600 (.port(x_nn_39));
 net #() extranet29 (.p(x_nn_39),.n(x_cn_34));
 //T 40800 50500 9 10 1 0 0 0 1
 //D LATCH
-port #(.basename(in-1.sym)) D (.int(x_cn_20));
-port #(.basename(in-1.sym)) \_D\_ (.int(x_cn_23));
-port #(.basename(in-1.sym)) CLK (.int(x_cn_33));
-port #(.basename(out-1.sym)) \_Q\_ (.int(x_cn_40));
+port #(.basename(in-1.sym)) D (.int(x_cn_20),.ext(D));
+port #(.basename(in-1.sym)) \_D\_ (.int(x_cn_23),.ext(\_D\_));
+port #(.basename(in-1.sym)) CLK (.int(x_cn_33),.ext(CLK));
+port #(.basename(out-1.sym)) \_Q\_ (.int(x_cn_40),.ext(\_Q\_));
 place #(.x(44400),.y(48000)) 44400:48000 (.port(x_cn_40));
 net #() net30 (.p(x_nn_18),.n(x_nn_12));
 net #() net31 (.p(x_cn_7),.n(x_nn_41));
@@ -92,10 +93,10 @@ net #() net34 (.p(x_nn_42),.n(x_cn_0));
 net #() net35 (.p(x_cn_3),.n(x_nn_43));
 place #(.x(47000),.y(49200)) 47000:49200 (.port(x_nn_43));
 net #() extranet36 (.p(x_nn_43),.n(x_nn_12));
-port #(.basename(in-1.sym)) V+ (.int(x_cn_44));
+port #(.basename(in-1.sym)) V+ (.int(x_cn_44),.ext(V+));
 place #(.x(45900),.y(49400)) 45900:49400 (.port(x_cn_44));
 rail #(.basename(vee-1.sym),.net(Vee:1)) Vee:1 (.pin(x_nn_38),.rail(Vee:1));
-port #(.basename(in-1.sym)) V- (.int(x_cn_45));
+port #(.basename(in-1.sym)) V- (.int(x_cn_45),.ext(V-));
 place #(.x(48400),.y(45600)) 48400:45600 (.port(x_cn_45));
 net #() net37 (.p(x_nn_46),.n(x_cn_45));
 place #(.x(48700),.y(45600)) 48700:45600 (.port(x_nn_46));
@@ -106,9 +107,11 @@ net #() net39 (.p(x_cn_44),.n(x_nn_48));
 place #(.x(45900),.y(49200)) 45900:49200 (.port(x_nn_48));
 net #() extranet40 (.p(x_nn_48),.n(x_nn_12));
 net #() extranet41 (.p(x_nn_48),.n(x_nn_43));
-port #(.basename(out-1.sym)) Q (.int(x_cn_49));
+port #(.basename(out-1.sym)) Q (.int(x_cn_49),.ext(Q));
 place #(.x(47400),.y(47800)) 47400:47800 (.port(x_cn_49));
 net #() net42 (.p(x_cn_49),.n(x_nn_10));
 net #() extranet43 (.p(x_nn_10),.n(x_nn_11));
 net #() net44 (.p(x_nn_14),.n(x_cn_40));
 net #() extranet45 (.p(x_nn_14),.n(x_nn_17));
+endmodule // main
+

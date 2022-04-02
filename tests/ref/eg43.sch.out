@@ -1,3 +1,4 @@
+module main (P1,P4,P2,P3);
 //v 20081231 1
 //comment (incomplete) title-B.sym
 net #() net0 (.p(x_nn_0),.n(x_nn_1));
@@ -22,13 +23,13 @@ place #(.x(48100),.y(47400)) 48100:47400 (.port(x_nn_5));
 //T 54300 40100 9 10 1 0 0 0 1
 //Facundo J Ferrer
 //comment (incomplete) spice-subcircuit-LL-1.sym
-port #(.basename(spice-subcircuit-IO-1.sym)) P1 (.int(x_cn_6));
+port #(.basename(spice-subcircuit-IO-1.sym)) P1 (.int(x_cn_6),.ext(P1));
 place #(.x(49100),.y(46200)) 49100:46200 (.port(x_cn_6));
-port #(.basename(spice-subcircuit-IO-1.sym)) P4 (.int(x_cn_7));
+port #(.basename(spice-subcircuit-IO-1.sym)) P4 (.int(x_cn_7),.ext(P4));
 place #(.x(47500),.y(46300)) 47500:46300 (.port(x_cn_7));
 net #() extranet3 (.p(x_cn_7),.n(x_nn_0));
-port #(.basename(spice-subcircuit-IO-1.sym)) P2 (.int(x_nn_4));
-port #(.basename(spice-subcircuit-IO-1.sym)) P3 (.int(x_cn_8));
+port #(.basename(spice-subcircuit-IO-1.sym)) P2 (.int(x_nn_4),.ext(P2));
+port #(.basename(spice-subcircuit-IO-1.sym)) P3 (.int(x_cn_8),.ext(P3));
 place #(.x(48100),.y(44700)) 48100:44700 (.port(x_cn_8));
 //comment (incomplete) spice-model-1.sym
 //comment (incomplete) spice-model-1.sym
@@ -51,3 +52,5 @@ net #() net10 (.p(x_nn_10),.n(x_nn_16));
 place #(.x(48400),.y(45600)) 48400:45600 (.port(x_nn_16));
 net #() net11 (.p(x_nn_16),.n(x_cn_12));
 net #() net12 (.p(x_cn_8),.n(x_cn_14));
+endmodule // main
+

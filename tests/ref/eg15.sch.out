@@ -1,3 +1,4 @@
+module main (input-1.sym_0,input-1.sym_1,input-1.sym_2,input-1.sym_3,input-1.sym_4,output-1.sym_5,output-1.sym_6);
 //v 20030525
 NPN_TRANSISTOR #(.basename(npn-3.sym),.footprint(TO92.fp),.symversion(0.1),.value(BC547)) Q1 (.C(x_cn_1),.B(x_cn_0),.E(x_cn_2));
 place #(.x(78900),.y(59000)) 78900:59000 (.port(x_cn_0));
@@ -20,15 +21,15 @@ net #() extranet2 (.p(x_nn_8),.n(x_cn_4));
 net #() extranet3 (.p(x_nn_8),.n(x_cn_5));
 net #() net4 (.p(x_cn_1),.n(x_nn_10));
 place #(.x(77600),.y(59500)) 77600:59500 (.port(x_nn_10));
-port #(.basename(input-1.sym)) input-1.sym_0 (.int(x_nn_10));
-port #(.basename(input-1.sym)) input-1.sym_1 (.int(x_nn_10));
-port #(.basename(input-1.sym)) input-1.sym_2 (.int(x_nn_10));
-port #(.basename(input-1.sym)) input-1.sym_3 (.int(x_cn_11));
+port #(.basename(input-1.sym)) input-1.sym_0 (.int(x_nn_10),.ext(input-1.sym_0));
+port #(.basename(input-1.sym)) input-1.sym_1 (.int(x_nn_10),.ext(input-1.sym_1));
+port #(.basename(input-1.sym)) input-1.sym_2 (.int(x_nn_10),.ext(input-1.sym_2));
+port #(.basename(input-1.sym)) input-1.sym_3 (.int(x_cn_11),.ext(input-1.sym_3));
 place #(.x(77600),.y(59000)) 77600:59000 (.port(x_cn_11));
-port #(.basename(input-1.sym)) input-1.sym_4 (.int(x_nn_8));
-port #(.basename(output-1.sym)) output-1.sym_5 (.int(x_cn_12));
+port #(.basename(input-1.sym)) input-1.sym_4 (.int(x_nn_8),.ext(input-1.sym_4));
+port #(.basename(output-1.sym)) output-1.sym_5 (.int(x_cn_12),.ext(output-1.sym_5));
 place #(.x(80800),.y(58500)) 80800:58500 (.port(x_cn_12));
-port #(.basename(output-1.sym)) output-1.sym_6 (.int(x_nn_9));
+port #(.basename(output-1.sym)) output-1.sym_6 (.int(x_nn_9),.ext(output-1.sym_6));
 //T 76200 59400 9 10 1 0 0 1
 //VSync
 //T 76200 58900 9 10 1 0 0 1
@@ -41,3 +42,5 @@ port #(.basename(output-1.sym)) output-1.sym_6 (.int(x_nn_9));
 //CSync
 net #() net5 (.p(x_cn_11),.n(x_cn_3));
 net #() net6 (.p(x_cn_7),.n(x_cn_12));
+endmodule // main
+

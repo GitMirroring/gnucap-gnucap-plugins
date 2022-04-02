@@ -1,3 +1,4 @@
+module main ();
 //v 20040111 1
 TRANSFORMER #(.basename(transformer-5.sym),.comment(The),.numslots(0),.symversion(0.1)) T? (.1(x_cn_0),.2(x_cn_1),.3(x_cn_2),.4(x_cn_3),.5(x_cn_4),.6(x_cn_5),.7(x_cn_6));
 place #(.x(39200),.y(55400)) 39200:55400 (.port(x_cn_0));
@@ -39,3 +40,5 @@ place #(.x(40700),.y(53600)) 40700:53600 (.port(x_cn_6));
 //L 40600 53300 43100 53300 3 0 0 0 -1 -1
 //T 41600 51100 9 10 1 0 0 0 1
 //xTransformer specification
+endmodule // main
+

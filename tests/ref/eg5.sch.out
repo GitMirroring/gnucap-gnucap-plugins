@@ -1,3 +1,4 @@
+module main (Pin_6,Pin_5,Pin_4,Pin_3,Pin_2,+5v,Ground,Pin_7,Pin_9);
 //v 20071231 1
 //comment (incomplete) title-B.sym
 //T 50300 40700 9 20 1 0 0 0 1
@@ -13,15 +14,15 @@ place #(.x(54400),.y(43700)) 54400:43700 (.port(x_cn_3));
 RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(1k)) 270 (.1(x_cn_4),.2(x_cn_5));
 place #(.x(53500),.y(42200)) 53500:42200 (.port(x_cn_4));
 place #(.x(54400),.y(42200)) 54400:42200 (.port(x_cn_5));
-port #(.basename(in-1.sym)) Pin_6 (.int(x_cn_6));
+port #(.basename(in-1.sym)) Pin_6 (.int(x_cn_6),.ext(Pin_6));
 place #(.x(55500),.y(47600)) 55500:47600 (.port(x_cn_6));
-port #(.basename(in-1.sym)) Pin_5 (.int(x_cn_7));
+port #(.basename(in-1.sym)) Pin_5 (.int(x_cn_7),.ext(Pin_5));
 place #(.x(55500),.y(46600)) 55500:46600 (.port(x_cn_7));
-port #(.basename(in-1.sym)) Pin_4 (.int(x_cn_8));
+port #(.basename(in-1.sym)) Pin_4 (.int(x_cn_8),.ext(Pin_4));
 place #(.x(55500),.y(45200)) 55500:45200 (.port(x_cn_8));
-port #(.basename(in-1.sym)) Pin_3 (.int(x_cn_9));
+port #(.basename(in-1.sym)) Pin_3 (.int(x_cn_9),.ext(Pin_3));
 place #(.x(55500),.y(43700)) 55500:43700 (.port(x_cn_9));
-port #(.basename(in-1.sym)) Pin_2 (.int(x_cn_10));
+port #(.basename(in-1.sym)) Pin_2 (.int(x_cn_10),.ext(Pin_2));
 place #(.x(55500),.y(42200)) 55500:42200 (.port(x_cn_10));
 2N2222 #(.basename(2N2222-1.sym)) Q1 (.3(x_cn_13),.1(x_cn_11),.2(x_cn_12));
 place #(.x(50000),.y(45200)) 50000:45200 (.port(x_cn_11));
@@ -37,7 +38,7 @@ place #(.x(49400),.y(41700)) 49400:41700 (.port(x_cn_18));
 place #(.x(49400),.y(42700)) 49400:42700 (.port(x_cn_19));
 net #() net0 (.p(x_nn_20),.n(x_cn_13));
 place #(.x(42000),.y(45700)) 42000:45700 (.port(x_nn_20));
-port #(.basename(in-1.sym)) +5v (.int(x_cn_21));
+port #(.basename(in-1.sym)) +5v (.int(x_cn_21),.ext(+5v));
 place #(.x(41000),.y(50000)) 41000:50000 (.port(x_cn_21));
 LED #(.basename(led-3.sym),.description(Generic),.numslots(0)) D1 (.CATHODE(x_cn_23),.ANODE(x_cn_22));
 place #(.x(48200),.y(44700)) 48200:44700 (.port(x_cn_22));
@@ -60,7 +61,7 @@ place #(.x(47000),.y(45200)) 47000:45200 (.port(x_nn_29));
 RESISTOR #(.basename(resistor-1.sym),.class(DISCRETE),.footprint(ACY500.fp),.pins(2),.symversion(0.1),.value(1k)) 270 (.1(x_cn_30),.2(x_cn_31));
 place #(.x(45900),.y(45200)) 45900:45200 (.port(x_cn_30));
 place #(.x(46800),.y(45200)) 46800:45200 (.port(x_cn_31));
-port #(.basename(in-1.sym)) Ground (.int(x_cn_32));
+port #(.basename(in-1.sym)) Ground (.int(x_cn_32),.ext(Ground));
 place #(.x(41000),.y(49200)) 41000:49200 (.port(x_cn_32));
 net #() net8 (.p(x_nn_33),.n(x_cn_16));
 place #(.x(48600),.y(44200)) 48600:44200 (.port(x_nn_33));
@@ -73,9 +74,9 @@ net #() net12 (.p(x_cn_19),.n(x_nn_34));
 net #() net13 (.p(x_cn_30),.n(x_nn_36));
 place #(.x(41000),.y(45200)) 41000:45200 (.port(x_nn_36));
 net #() net14 (.p(x_nn_36),.n(x_cn_32));
-port #(.basename(in-1.sym)) Pin_7 (.int(x_cn_37));
+port #(.basename(in-1.sym)) Pin_7 (.int(x_cn_37),.ext(Pin_7));
 place #(.x(55500),.y(49200)) 55500:49200 (.port(x_cn_37));
-port #(.basename(in-1.sym)) Pin_9 (.int(x_cn_38));
+port #(.basename(in-1.sym)) Pin_9 (.int(x_cn_38),.ext(Pin_9));
 place #(.x(55500),.y(49900)) 55500:49900 (.port(x_cn_38));
 net #() net15 (.p(x_nn_20),.n(x_nn_39));
 place #(.x(42000),.y(50000)) 42000:50000 (.port(x_nn_39));
@@ -178,3 +179,5 @@ net #() extranet56 (.p(x_nn_78),.n(x_cn_40));
 net #() net57 (.p(x_cn_31),.n(x_nn_29));
 //T 49000 46200 9 10 1 0 0 0 1
 //Eye
+endmodule // main
+
