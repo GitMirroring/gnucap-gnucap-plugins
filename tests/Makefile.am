@@ -3,7 +3,7 @@
 # license: GPLv3+
 
 MODULE = ../src/.libs/lang_geda.so
-GC_ATTACH = -a $(MODULE)
+GNUCAP_FLAGS = -a $(MODULE)
 GNUCAP_ENV = export GUILE_WARN_DEPRECATED=no LD_LIBRARY_PATH=../src/.libs$(LD_LIBRARY_PATH:%=:%);
 GNUCAP = $(shell echo gnucap | sed -e '$(transform)')
 GNUCAP_GEDA = ../gnucap-geda
@@ -98,6 +98,7 @@ GC_TESTS = \
 	notfound.gc \
 	switch.1.gc \
 	symbol.0.gc \
+	symbol.1.gc \
 	verilog.gc \
 	verilog_place.gc
 
@@ -203,7 +204,7 @@ eg26.sch.out: EXTRA_CMD=options nowarn
 
 nets.sch.out: .P
 nets.sch.out: nets.sch
-	$(GNUCAP_ENV) $(GNUCAP_GEDA) $(GC_ATTACH) $< |grep ^net | wc -l > $@
+	$(GNUCAP_ENV) $(GNUCAP_GEDA) $(GNUCAP_FLAGS) $< |grep ^net | wc -l > $@
 
 $(ER_TESTS:%.sh=%.log): %.log: %.out
 # $(EG_TESTS:%.sch=%.log): %.log: %.sch.out
@@ -211,7 +212,7 @@ $(ER_TESTS:%.sh=%.log): %.log: %.out
 
 bogus.sch.out: .P
 bogus.sch.out: $(PWD)/bogus.sch
-	$(GNUCAP_ENV) $(GNUCAP_GEDA) $(GC_ATTACH) $< > $@
+	$(GNUCAP_ENV) $(GNUCAP_GEDA) $(GNUCAP_FLAGS) $< > $@
 
 %.reg: %.test %.ref
 	diff $+
@@ -241,7 +242,7 @@ $(ER_TESTS:%.sh=%.log): %.log: %.out
 
 $(GC_TESTS:%=%.out): %.out: %
 	echo gctest...
-	$(GNUCAP_ENV) $(GNUCAP) $(GC_ATTACH) $(GC_INCLUDES) < $< | \
+	$(GNUCAP_ENV) $(GNUCAP) $(GNUCAP_FLAGS) $(GC_INCLUDES) < $< | \
 		sed -e '/^default plugins/d'  -e '/^lang_geda/d' | \
 		sed -e '/^parameter /d' $(EXTRA_SED_ARG)| \
 		grep -v ^@ > $@
@@ -265,7 +266,8 @@ rc.gc.out: EXTRA_SED_ARG += -e '/vn2/s\#0\.67.*$$\#0.67\#'
 
 rc.gc.out rc.2.gc.out: GC_INCLUDES+=-i $(abs_top_srcdir)/include/analog.v
 switch.1.gc.out: GC_INCLUDES+=-i $(abs_top_srcdir)/include/switch.v
-switch.1.gc.out: GC_ATTACH+=-a $(abs_top_builddir)/src/.libs/f_is.so
+switch.1.gc.out: GNUCAP_FLAGS+=-a $(abs_top_builddir)/src/.libs/f_is.so
+symbol.1.gc.out: GNUCAP_FLAGS+=-c "set_symbolpath $(srcdir)/symbols"
 
 D_Latch.sch.out D_latch_recon.out: VLIB_FILES+= analog.v
 eg15.sch.out eg15_recon.gc.out: VLIB_FILES+= analog.v
@@ -287,7 +289,7 @@ $(ER_TESTS:%.sh=%.gc.out): EXTRA_SED_ARGS=-e '1,/^stashing /d' -e 's%^//v %v %' 
 
 #$(EG_TESTS:%.sch=%.out)
 $(ER_TESTS:%.sh=%.gc.out): %.gc.out: %.gc
-	-@echo "$(GNUCAP) $<"; $(GNUCAP_ENV) $(GNUCAP) $(GC_ATTACH) $(GC_INCLUDES) \
+	-@echo "$(GNUCAP) $<"; $(GNUCAP_ENV) $(GNUCAP) $(GNUCAP_FLAGS) $(GC_INCLUDES) \
 		$(VLIB_FILES:%=-i $(abs_top_srcdir)/include/%) < $< | \
 		sed -e '/^default plugins/d' \
 		    -e '/^lang_geda/d' $(EXTRA_SED_ARGS) | \

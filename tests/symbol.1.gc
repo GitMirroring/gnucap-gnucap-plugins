@@ -1,0 +1,8 @@
+
+
+geda nmos-1.sym symbol
+geda in-1.sym symbol
+
+verilog
+
+list *sym

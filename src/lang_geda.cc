@@ -197,8 +197,7 @@ GEDA_SYMBOL const* LANG_GEDA::find_symbol(std::string const& name) const
 /*----------------------------------------------------------------------*/
 class CMD_GSCHEM : public CMD { //
 public:
-  void do_it(CS&, CARD_LIST* Scope)
-  {
+  void do_it(CS&, CARD_LIST* Scope) {
     command("options lang=gschem", Scope);
   }
 } p9;
@@ -1908,7 +1907,7 @@ class CMD_GEDA : public CMD { //
 				assert(sym->pincount());
 				if(source!=""){
 					(*sym)["source"] = source;
-				}else{untested();
+				}else{
 					(*sym)["source"] = filename;
 				}
 				if((*sym)["source"]==""){untested();
@@ -2067,6 +2066,17 @@ class CMD_C : public CMD { //
 DISPATCHER<CMD>::INSTALL
 d2(&command_dispatcher, "gC", &p2);
 /*----------------------------------------------------------------------*/
+std::string symbolpath = ".";
+/*----------------------------------------------------------------------*/
+class CMD_SYMBOLPATH : public CMD {
+public:
+  void do_it(CS& cmd, CARD_LIST* Scope) {
+    cmd >> symbolpath;
+  }
+}p1;
+DISPATCHER<CMD>::INSTALL d1(&command_dispatcher, "set_symbolpath", &p1);
+/*----------------------------------------------------------------------*/
+/*----------------------------------------------------------------------*/
 } //geda
 /*----------------------------------------------------------------------*/
 // transition..
@@ -2074,12 +2084,18 @@ GEDA_SYMBOL* make_GEDA_SYMBOL(std::string basename)
 {
 	unsigned scope = 0;
 	trace1( "GEDA_SYMBOL::GEDA_SYMBOL", basename);
-	const CLibSymbol* symbol = s_clib_get_symbol_by_name(basename.c_str());
-	if(!symbol){ untested();
-		trace1("error fetching", basename);
-		throw(Exception_Cant_Find("parsing gedanetlist", basename));
+	std::string filename = findfile(basename, geda::symbolpath, R_OK);
+
+	if(filename==""){
+		const CLibSymbol* symbol = s_clib_get_symbol_by_name(basename.c_str());
+		if(!symbol){ untested();
+			trace1("error fetching", basename);
+			throw(Exception_Cant_Find("parsing gedanetlist", basename));
+		}else{
+		}
+		filename = s_clib_symbol_get_filename(symbol);
+	}else{
 	}
-	std::string filename(s_clib_symbol_get_filename(symbol));
 	trace1("...", filename);
 	CS cmd(CS::_INC_FILE, filename);
 	cmd.get_line("");
@@ -2151,6 +2167,5 @@ GEDA_SYMBOL* make_GEDA_SYMBOL(std::string basename)
 	trace2("done parse", basename, s->_pins.size());
 	return s;
 }
-
 /*----------------------------------------------------------------------*/
 /*----------------------------------------------------------------------*/
