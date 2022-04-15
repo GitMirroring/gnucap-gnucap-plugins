@@ -216,10 +216,10 @@ bogus.sch.out: $(PWD)/bogus.sch
 	diff $+
 
 $(PWD)/%.sch: $(abs_srcdir)/%.sch
-	$(LN_S) $< .
+	$(LN_S) $< . || :
 
 $(PWD)/%.sp: $(abs_srcdir)/%.sp
-	$(LN_S) $< .
+	$(LN_S) $< . || :
 
 %.test: %.gc
 	$(GNUCAP) -a ../src/.libs/lang_geda.so < $< | grep '^[a-zA-Z0-9]*=' > $@
