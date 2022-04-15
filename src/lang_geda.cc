@@ -62,7 +62,7 @@ namespace geda{ //
 /*--------------------------------------------------------------------------*/
 std::string int_prefix="x_";
 /*--------------------------------------------------------------------------*/
-class LANG_GEDA : public LANGUAGE { //
+class LANG_GEDA : public LANGUAGE {
 	friend class CMD_GEDA;
 	friend class CMD_C;
 	TOPLEVEL* pr_current;
@@ -156,6 +156,9 @@ private:
 	static CARD_LIST::const_iterator find_nondevice(std::string name, CARD_LIST* Scope=NULL);
 	static CARD_LIST::const_iterator find_card(std::string name, CARD_LIST* Scope=NULL, bool model=0);
 
+public:
+	GEDA_SYMBOL const* find_symbol(std::string const& basename) const;
+
 private:
 	static GEDA_SYMBOL_MAP _symbol;
 	static unsigned _nodenumber;
@@ -166,6 +169,30 @@ private:
 }lang_geda;
 DISPATCHER<LANGUAGE>::INSTALL
 d(&language_dispatcher, lang_geda.name(), &lang_geda);
+/*----------------------------------------------------------------------*/
+GEDA_SYMBOL const* LANG_GEDA::find_symbol(std::string const& name) const
+{
+	CARD* c = device_dispatcher[name];
+	if(auto s = dynamic_cast<GEDA_SYMBOL const*>(c)){ untested();
+		return s;
+	}else{
+	}
+	// CARD* c = symbol_dispatcher[name]; //?
+	CARD_LIST::const_iterator i = CARD_LIST::card_list.find_(name);
+	if(i == CARD_LIST::card_list.end()){
+	}else if(auto s = dynamic_cast<GEDA_SYMBOL const*>(*i)){ untested();
+		return s;
+	}
+
+#if 1
+	// obsolete.
+	return _symbol[name];
+#else
+	GEDA_SYMBOL* s = make_GEDA_SYMBOL(name);
+	CARD_LIST::card_list.push_back(s);
+	return s;
+#endif
+}
 /*----------------------------------------------------------------------*/
 /*----------------------------------------------------------------------*/
 class CMD_GSCHEM : public CMD { //
@@ -893,7 +920,7 @@ DEV_COMMENT* LANG_GEDA::parse_comment(CS& cmd, DEV_COMMENT* x)
 		}
 	}
 	return x;
-	trace1("LANG_GEDA::parse_comment done", x->comment());
+	// trace1("LANG_GEDA::parse_comment done", x->comment());
 }
 /*--------------------------------------------------------------------------*/
 DEV_DOT* LANG_GEDA::parse_symbol_file(DEV_DOT* x, const GEDA_SYMBOL& sym)const
@@ -1046,7 +1073,7 @@ MODEL_SUBCKT* LANG_GEDA::parse_module(CS& cmd, MODEL_SUBCKT* x)
 
 	int c_x=0;
 	int c_y=0;
-	bool mirror;
+	bool mirror = false;
 	angle_t angle=a_invalid;
 	std::string basename;
 	if (!_C) { untested();
@@ -1218,9 +1245,9 @@ GEDA_SYMBOL* LANG_GEDA::parse_C(CS& cmd)const
 	assert( ! ( c_a % 90 ) );
 	assert( -1 < c_a && c_a < 271 );
 	trace1("more1", basename);
-	GEDA_SYMBOL* sym;
+	GEDA_SYMBOL const* sym;
 	try{
-		sym = _symbol[basename];
+		sym = find_symbol(basename);
 	}catch(...){ untested();
 		assert(false);
 	}
@@ -1432,7 +1459,7 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 		type = "place";
 		reset = true;
 	}else{
-		switch(_mode){untested();
+		switch(_mode){
 			case mCOMMENT: return "dev_comment";
 			default : cmd >> type;
 		}
@@ -1528,7 +1555,7 @@ std::pair<int,int> componentposition(int* absxy, int* delxy, int angle, bool mir
 	int newx = absxy[0];
 	int newy = absxy[1];
 	if(!mirror){
-		switch(angle){untested();
+		switch(angle){
 			case 0:
 				newx -= delxy[0]; // -1  0
 				newy -= delxy[1]; //  0 -1
@@ -1547,7 +1574,7 @@ std::pair<int,int> componentposition(int* absxy, int* delxy, int angle, bool mir
 				break;
 		}
 	}else{
-		switch(angle){untested();
+		switch(angle){
 			case 0:
 				newx += delxy[0]; //  1  0
 				newy -= delxy[1]; //  0 -1
@@ -1722,6 +1749,7 @@ void LANG_GEDA::print_component(OMSTREAM& o, const COMPONENT* x)
 	}
 	if(!gottheanglemirror){ unreachable();
 		// could not match symbol pin to places (!?)
+	}else{
 	}
 	o << xy << " " << "1" << " " << _angle << " "
 	  << _mirror << " " << basename<< "\n";
