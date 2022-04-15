@@ -97,6 +97,7 @@ GC_TESTS = \
 	error.1.gc \
 	notfound.gc \
 	switch.1.gc \
+	symbol.0.gc \
 	verilog.gc \
 	verilog_place.gc
 

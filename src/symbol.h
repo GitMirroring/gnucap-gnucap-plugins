@@ -19,16 +19,23 @@
  *
  */
 
+#ifndef GEDA_SYMHOL_H
+#define GEDA_SYMHOL_H
+
 #include <memory>
 #include <gmpxx.h> // to workaround bug in gmp header about __cplusplus
 #define COMPLEX NOCOMPLEX // COMPLEX already came from md.h
 extern "C"{ //
 # include <libgeda/libgeda.h>
+# undef min
+# undef max
 }
 #undef COMPLEX
 #include <io_trace.h>
 #include <ap.h>
 #include <set>
+
+#include "e_subckt.h"
 
 enum angle_t { //
 	a_invalid = -1,
@@ -45,19 +52,33 @@ enum mirror_t { //
 };
 
 // should be std::map<std::string, morethanstring>?
-class GEDA_PIN : public std::map<std::string, std::string>{ //
+class GEDA_PIN : public COMPONENT, public std::map<std::string, std::string>{ //
 	public:
-		GEDA_PIN(){untested();
+		GEDA_PIN() : COMPONENT() {
 			operator[]("pinlabel") = "unknown";
 			operator[]("pinseq") = "0";
 		}
-		GEDA_PIN(CS& cmd);
+		GEDA_PIN(CS& cmd); // BUG
+		CARD* clone()const override{return new GEDA_PIN(*this);}
 		typedef std::map<std::string, std::string> parent;
 		typedef parent::const_iterator const_iterator;
 	private:
 		std::pair<int,int> _xy;
 		unsigned _color;
 		bool _bus; //"type of pin"
+	private: // CARD
+		std::string dev_type()const{
+			return "geda_pin";
+		}
+		std::string value_name()const{untested();
+			return "#";
+		}
+		std::string port_name(int)const{untested();
+			return "incomplete";
+		}
+		bool print_type_in_spice()const{untested();
+			return false;
+		}
 	public:
 		int& x0(){return _xy.first;}
 		int& y0(){return _xy.second;}
@@ -89,21 +110,37 @@ class GEDA_PIN : public std::map<std::string, std::string>{ //
 		}
 };
 /*--------------------------------------------------------------------------*/
-class GEDA_SYMBOL { //
+class GEDA_SYMBOL : public BASE_SUBCKT {
 	std::string _filename;
+public: // BUG
 	std::set<GEDA_PIN> _pins;
 	std::map<std::string, const GEDA_PIN*> _pins_by_name;
 	std::vector<const GEDA_PIN*> _pins_by_seq;
   	std::map<std::string, std::string> _attribs;
+private:
 	// T and stuff?
 
 	public:
 		typedef std::map<std::string, std::string>::iterator iterator;
 		typedef std::map<std::string, std::string>::const_iterator const_iterator;
-		GEDA_SYMBOL() {untested();}
+		GEDA_SYMBOL() : BASE_SUBCKT(),
+		    _pins(),
+		    x(0),
+		    y(0),
+		    _mirror(0),
+		    _angle(a_0) {
+			new_subckt();
+		}
 		~GEDA_SYMBOL(){}
+
+	private: // BASE_SUBCKT
+		bool		makes_own_scope()const  {return true;}
+	public: // bug?
+		CARD_LIST* scope() override {
+			return subckt();
+		}
 	private:
-		GEDA_SYMBOL(const GEDA_SYMBOL& p) :
+		GEDA_SYMBOL(const GEDA_SYMBOL& p) : BASE_SUBCKT(p),
 			_pins(p._pins),
 			_pins_by_name(p._pins_by_name), // hmmm.
 			_pins_by_seq(p._pins_by_seq), // hmmm.
@@ -112,7 +149,9 @@ class GEDA_SYMBOL { //
 			y(p.y),
 			_mirror(p._mirror),
 			_angle(p._angle)
-			{}
+		{
+			new_subckt();
+		}
 //		GEDA_SYMBOL(const GEDA_SYMBOL& x) :
 //			std::map<std::string, std::string>(x),
 //			_filename(x._filename),
@@ -121,83 +160,24 @@ class GEDA_SYMBOL { //
 //			trace1("copying pins", _pins.size());
 //			_pins = x._pins;
 //		}
+	private: // CARD
+		bool is_device()const override{
+			return false;
+		}
+		std::string dev_type()const{untested();
+			return "geda_symbol";
+		}
+		std::string value_name()const{untested();
+			return "#";
+		}
+		std::string port_name(int)const{untested();
+			return "incomplete";
+		}
+		bool print_type_in_spice()const{untested();
+			return false;
+		}
 	public:
 		GEDA_SYMBOL* clone() const{return new GEDA_SYMBOL(*this);}
-		GEDA_SYMBOL(std::string basename) :
-		    _pins(),
-		    x(0),
-		    y(0),
-		    _mirror(0),
-		    _angle(a_0)
-		{
-			unsigned scope = 0;
-			trace1( "GEDA_SYMBOL::GEDA_SYMBOL", basename);
-			const CLibSymbol* symbol = s_clib_get_symbol_by_name(basename.c_str());
-			if(!symbol){ untested();
-				trace1("error fetching", basename);
-				throw(Exception_Cant_Find("parsing gedanetlist", basename));
-			}
-			std::string filename(s_clib_symbol_get_filename(symbol));
-			trace1("...", filename);
-			CS cmd(CS::_INC_FILE, filename);
-			cmd.get_line("");
-			while(true){
-				if (cmd.match1('{')) {untested();
-					scope++;
-				} else if(cmd.match1('}')) {untested();
-					assert(scope);
-					scope--;
-					continue;
-				}
-
-				if (!scope){
-					if (cmd.umatch("P ")){
-						// waah unclever...
-						GEDA_PIN p(cmd);
-						if(!p.has_key("pinseq")) { untested();
-							error(bWARNING, "pin without pinseq in %s\n", basename.c_str());
-							p["pinseq"] = to_string(unsigned(1+_pins.size()));
-						} else {
-						}
-						// _pins.resize(max(p.pinseq(), _pins.size()+1));
-						assert(p.pinseq()); // starts at 1?
-						std::pair<std::set<GEDA_PIN>::const_iterator,bool> f = _pins.insert(p);
-						if(f.second){
-						}else{incomplete();
-							error(bDANGER,"pin collision %d %s\n", p.pinseq(), p.label().c_str());
-							// collision
-						}
-						const GEDA_PIN* P = &(*(f.first));
-						_pins_by_name[p.label()] = P;
-
-						if(p.pinseq()<=_pins_by_seq.size()){
-							// ok
-						}else{
-							_pins_by_seq.resize(p.pinseq());
-						}
-						_pins_by_seq[p.pinseq()-1] = P;
-						continue; // line has been read
-					}
-					{
-						std::string pname = cmd.ctos("=","","");
-						size_t here = cmd.cursor();
-						std::string pvalue;
-						cmd >> "=";
-						if(!cmd.stuck(&here)){
-							cmd >> pvalue;
-							if(pvalue!="")
-								_attribs[pname] = pvalue;
-						}
-					}
-				}
-				try{
-					cmd.get_line("");
-				}catch (Exception_End_Of_Input&){
-					break;
-				}
-			}
-			trace2("done parse", basename, _pins.size());
-		}
 		bool has_key(const std::string key) const{
 			const_iterator it = _attribs.find( key );
 			return (it != _attribs.end());
@@ -231,71 +211,10 @@ class GEDA_SYMBOL { //
 		bool _mirror;
 		angle_t _angle;
 };
+
 /*--------------------------------------------------------------------------*/
 /*--------------------------------------------------------------------------*/
-GEDA_PIN::GEDA_PIN( CS& cmd )
-{
-	x0() = cmd.ctoi();
-	y0() = cmd.ctoi();
-	int x = cmd.ctoi();
-	int y = cmd.ctoi();
-	_bus = cmd.ctob();
-	_color = cmd.ctou();
-	bool swap = cmd.ctob();
-	if (swap){
-		x0() = x;
-		y0() = y;
-	}
-	std::string    _portvalue="_";
-	try{
-		cmd.get_line("");
-	}catch(Exception_End_Of_Input&){untested();
-		return;
-	}
-	if (cmd >> "{"){
-		for(;;){
-			try{
-				cmd.get_line("");
-			}catch(...){ incomplete();
-			}
-			if(cmd>>"}"){
-				try{
-					cmd.get_line("");
-				}catch(...){ incomplete();
-				}
-				break;
-			}else{
-				if (cmd>>"T"){
-				} else {
-					std::string pname = cmd.ctos("=","","");
-					std::string value;
-					size_t here = cmd.cursor();
-					cmd >> "=";
-					if(!cmd.stuck(&here)){
-						cmd >> value;
-						operator[](pname) = value;
-					} else {untested();
-						untested();
-					}
-				}
-			}
-		}
-	}
-	if(find("pinlabel") == end()){
-	}else{
-	}
-}
-/*--------------------------------------------------------------------------*/
-COMPONENT* GEDA_SYMBOL::operator>>(COMPONENT* m) const{
-	for(std::set<GEDA_PIN>::const_iterator i=pinbegin(); i!=pinend(); ++i){
-		trace0("GEDA_SYMBOL::operator>>");
-		std::string l = i->label(); // why std::string&? hmmm
-		trace2("GEDA_SYMBOL::operator>>", i->pinseq(), i->label());
-		assert(i->pinseq());
-		m->set_port_by_index(i->pinseq()-1, l);
-	}
-	return m;
-}
+GEDA_SYMBOL* make_GEDA_SYMBOL(std::string); // TODO
 /*--------------------------------------------------------------------------*/
 // sort of dynamic dispatcher ...
 class GEDA_SYMBOL_MAP{ //
@@ -314,7 +233,7 @@ class GEDA_SYMBOL_MAP{ //
 			GEDA_SYMBOL*& s = _m[key];
 			if ( it == _m.end() ) {
 				trace1("GEDA_SYMBOL_MAP", key);
-				s = new GEDA_SYMBOL(key);
+				s = make_GEDA_SYMBOL(key); // TODO.
 			} else {
 			}
 
@@ -324,3 +243,5 @@ class GEDA_SYMBOL_MAP{ //
 	  	std::map<std::string, GEDA_SYMBOL*> _m;
 };
 /*--------------------------------------------------------------------------*/
+
+#endif // guard

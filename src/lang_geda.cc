@@ -274,6 +274,7 @@ std::vector<std::string*> LANG_GEDA::parse_symbol_file(CARD* x,
 	const CLibSymbol* symbol = s_clib_get_symbol_by_name(basename.c_str());
 	if(!symbol){ untested();
 		throw(Exception_Cant_Find("parsing gedanetlist", basename ));
+	}else{
 	}
 	std::string filename(s_clib_symbol_get_filename(symbol));
 	std::string dump;
@@ -302,6 +303,7 @@ std::vector<std::string*> LANG_GEDA::parse_symbol_file(CARD* x,
 		bool ismodel=false;
 		if (x && x->short_label()==DUMMY_PREFIX+basename){untested();
 			ismodel=true;
+		}else{
 		}
 		if (linetype=="dev_comment"){
 			// nop
@@ -452,8 +454,8 @@ void LANG_GEDA::connect(int x0, int y0, int x1, int y1,
 	assert(x0<=x1);
 	trace4("",x0-n1x,n2y-n1y, y0-n1y,n2x-n1x);
 
-	int Yl = min(y0, y1);
-	int Yh = max(y0, y1);
+	int Yl = std::min(y0, y1);
+	int Yh = std::max(y0, y1);
 
 	if ( x0 == n1x && y0 == n1y) {
 		// stupid. should not be here
@@ -1282,7 +1284,7 @@ GEDA_SYMBOL* LANG_GEDA::parse_C(CS& cmd)const
  * net or bus or pin or component\
  */
 std::string LANG_GEDA::find_type_in_string(CS& cmd)const
-{ untested();
+{
 	error(bTRACE, ">ftis>" + cmd.fullstring() + "\n");
 	trace5("LANG_GEDA::find_type_in_string", cmd.tail(), (_C),
 			_placeq.size(), _netq.size(), _mode);
@@ -1291,61 +1293,61 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 	std::string type;   //stores type : should check device attribute..
 	//graphical=["v","L","G","B","V","A","H","T"]
 	//
-	if (_mode==mCOMMENT){ untested();
+	if (_mode==mCOMMENT){
 		type = "dev_comment";
 		reset = false;
-	}else if (_placeq.size()){ untested();
+	}else if (_placeq.size()){
 		assert(!_C);
 		type = "place";
 		reset = false;
-	} else if (_netq.size()){ untested();
+	} else if (_netq.size()){
 		assert(!_C);
 		type = "net";
 		reset = false;
-	} else if (_C || cmd >> "C "){ untested();
+	} else if (_C || cmd >> "C "){
 		trace2("find_type_in_string C", cmd.fullstring(), _gotline);
 		const GEDA_SYMBOL* D = parse_C(cmd);
 		assert(_C);
 		trace3("find_type_in_string C", (_C), (*D)["device"], (*D)["basename"]);
 
-		if (D->pincount()){ untested();
+		if (D->pincount()){
 			// nets and devices.. see below
 		}else if (!D->has_key("device") ){
 			trace2("have no pins", _C->pincount(), (*D)["basename"]);
 //			delete _C;
 //			_C = 0;
 			return "dev_comment";
-		}else{ untested();
-			if ((*_C)["device"] == "directive"){ untested();
+		}else{
+			if ((*_C)["device"] == "directive"){
 				incomplete();
 				return "dev_comment";
-			}else{ untested();
+			}else{
 				return "dev_comment";
 			}
 		}
 		trace1("have pins", _C->pincount());
 
-		if (D->has_key("device") && (*D)["device"]!=""){ untested();
+		if (D->has_key("device") && (*D)["device"]!=""){
 			std::string dev=(*D)["device"];
 			error(bTRACE, ">dev>" + dev + "\n");
 			const CARD* modelcard;
-			try { untested();
+			try {
 				modelcard = *find_nondevice(dev);
 				trace1("found nondevice", dev);
-			} catch (Exception_Cant_Find const&){ untested();
+			} catch (Exception_Cant_Find const&){
 				modelcard = NULL;
 				trace1("no nondevice", dev);
 			}
-			if (CARD* c = device_dispatcher[dev]){ untested();
+			if (CARD* c = device_dispatcher[dev]){
 				COMPONENT* d = prechecked_cast<COMPONENT*>(c);
 				if ( unsigned(d->max_nodes()) >= (*D).pincount()
-						&& unsigned(d->min_nodes()) <= (*D).pincount()){ untested();
+						&& unsigned(d->min_nodes()) <= (*D).pincount()){
 					type = dev;
 				}
-			}else if (modelcard) { untested();
+			}else if (modelcard) {
 				if (const COMPONENT* d = prechecked_cast<const COMPONENT*>(modelcard)){
 					if(unsigned(d->max_nodes()) >= D->pincount()
-							&& unsigned(d->min_nodes()) <= D->pincount()){ untested();
+							&& unsigned(d->min_nodes()) <= D->pincount()){
 						type = dev;
 					}
 				}else if(const MODEL_SUBCKT* d=
@@ -1359,24 +1361,24 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 					cmd.warn(bDANGER, dev + " Nothing there?");
 					type = dev;
 				}
-			}else{ untested();
+			}else{
 				std::string modulename = DUMMY_PREFIX + (*D)["basename"];
 				trace1("symbolthere?", modulename);
 				CARD_LIST::const_iterator i = CARD_LIST::card_list.find_(modulename);
-				if(i != CARD_LIST::card_list.end()) { untested();
+				if(i != CARD_LIST::card_list.end()) {
 					trace1("instanceofsymbol", (*D)["basename"]);
 					type = modulename;
-				} else { untested();
+				} else {
 					trace0("C -- new subckt?");
 					type = "gC";
 				}
 			}
-		} else if (D->has_key("net")) { untested();
+		} else if (D->has_key("net")) {
 			trace2("found rail", (*D)["net"], cmd.fullstring() );
 			if (CARD* c = device_dispatcher["rail"]){
 				COMPONENT* d = prechecked_cast<COMPONENT*>(c);
 				if(unsigned(d->max_nodes()) >= D->pincount()
-						&& unsigned(d->min_nodes()) <= D->pincount()){ untested();
+						&& unsigned(d->min_nodes()) <= D->pincount()){
 					type = "rail";
 					(*_C)["device"] = type;
 				}
@@ -1386,50 +1388,50 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 		}
 		trace1("find_type_in_string, no reset", type);
 		reset = false;
-	} else if (cmd >> "v "){ untested();
+	} else if (cmd >> "v "){
 		reset = false;
 		type = "dev_comment";
-	} else if (cmd >> "L "){ untested();
+	} else if (cmd >> "L "){
 		reset = false;
 		type = "dev_comment";
 	} else if (cmd >> "G "){ untested();
 		reset = false;
 		type = "dev_comment";
-	} else if (cmd >> "B "){ untested();
+	} else if (cmd >> "B "){
 		reset = false;
 		type = "dev_comment";
-	} else if (cmd >> "V "){ untested();
+	} else if (cmd >> "V "){
 		reset = false;
 		type = "dev_comment";
-	} else if (cmd >> "A "){ untested();
+	} else if (cmd >> "A "){
 		reset = false;
 		type = "dev_comment";
-	} else if (cmd >> "H "){ untested();
+	} else if (cmd >> "H "){
 		reset = false;
 		type = "dev_comment";
-	} else if (cmd >> "T "){ untested();
+	} else if (cmd >> "T "){
 		reset = true;
 		type = "dev_comment";
-	} else if (cmd >> "}"){ untested();
-		try { untested();
+	} else if (cmd >> "}"){
+		try {
 			cmd.get_line("brace-bug>");
 			return find_type_in_string(cmd);
-		} catch(Exception_End_Of_Input&){ untested();
+		} catch(Exception_End_Of_Input&){
 			return "dev_comment";
 		}
-	}else if(cmd >> "N "){ untested();
+	}else if(cmd >> "N "){
 		return "net";
 	}else if(cmd >> "U "){
 		type = "bus";
 		reset = true;
-	}else if(cmd >> "P "){ untested();
+	}else if(cmd >> "P "){
 		type = "pin";
 		reset = true;
 	}else if(cmd >> "place "){untested();
 		// hmmm. ouch
 		type = "place";
 		reset = true;
-	}else{ untested();
+	}else{
 		switch(_mode){untested();
 			case mCOMMENT: return "dev_comment";
 			default : cmd >> type;
@@ -1438,7 +1440,7 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 	trace3("LANG_GEDA::find_type_in_string done", type, reset, _gotline);
 	//Not matched with the type. What now?
 	//trace2("find_type_in_string", cmd.fullstring(),type);
-	if(reset){ untested();
+	if(reset){
 		cmd.reset(here);
 	}else{
 	}
@@ -1463,11 +1465,11 @@ void LANG_GEDA::parse_item_(CS& cmd, CARD* owner, CARD_LIST* scope)const
 	// - component needs to be instanciated after sckt declaration.
 	// - parser found nonbrace when trying to parse body
 	trace4("LANG_GEDA::parse_item_", _gotline, _placeq.size(), _netq.size(), (_C));
-	if(_C && !_gotline){ untested();
+	if(_C && !_gotline){
 		_C = NULL;
 		throw(Exception_CS("something wrong", cmd));
 	}else if(_C){
-	}else if(!_gotline && !_placeq.size() && !_netq.size()){ untested();
+	}else if(!_gotline && !_placeq.size() && !_netq.size()){
 		cmd.get_line("gnucap-geda>");
 	}else if(!_placeq.size() && !_netq.size()){
 		_gotline = 0;
@@ -1477,7 +1479,7 @@ void LANG_GEDA::parse_item_(CS& cmd, CARD* owner, CARD_LIST* scope)const
 	//problem: if new__instance interprets as command, Scope is lost.
 	trace2("LANG_GEDA::parse_item_", cmd.fullstring(), cmd.tail());
 	CARD_LIST* s;
-	if (owner){ untested();
+	if (owner){
 	  s = owner->subckt();
 	}else{
 	  s =	scope;
@@ -1487,7 +1489,7 @@ void LANG_GEDA::parse_item_(CS& cmd, CARD* owner, CARD_LIST* scope)const
 	// nothing if cmd.is_end...
 	error(bTRACE, ">pi2>" + cmd.fullstring() + "\n");
 	lang_geda.new__instance(cmd, dynamic_cast<MODEL_SUBCKT*>(owner), s);
-}
+} // LANG_GEDA::parse_item_
 /*----------------------------------------------------------------------*/
 // Code for Printing schematic follows
 /*----------------------------------------------------------------------*/
@@ -1869,20 +1871,24 @@ class CMD_GEDA : public CMD { //
 			// hmm could take from "subckt" comment block?
 			std::string label = (device=="")? filename : device;
 
-			if(symbol){ untested();
+			if(symbol){
 				// BUG: deduplicate
-				GEDA_SYMBOL* sym = lang_geda._symbol[filename]->clone();
+				//GEDA_SYMBOL* sym = lang_geda._symbol[filename]->clone();
+				GEDA_SYMBOL* sym = make_GEDA_SYMBOL(filename);
+
 				trace3("symbol", sym->pincount(), filename, lang_geda._symbol[filename]->pincount());
 				assert(sym->pincount());
-				if(source!=""){ untested();
+				if(source!=""){
 					(*sym)["source"] = source;
 				}else{untested();
+					(*sym)["source"] = filename;
 				}
 				if((*sym)["source"]==""){untested();
 					OPT::language = oldlang;
 					throw Exception_CS("empty source", cmd);
-				}else{untested();
+				}else{
 				}
+#if 0 // does not make sense...
 				model = new MODEL_GEDA_SUBCKT(); // BUG: ask dispatcher?
 				*sym >> model;
 				delete sym;
@@ -1893,8 +1899,13 @@ class CMD_GEDA : public CMD { //
 					delete (MODEL_GEDA_SUBCKT*) model;
 					throw;
 				}
-				//align(model); // might be needed for gnucap .36
 				Scope->push_back(model);
+#else
+				//align(model); // might be needed for gnucap .36
+				//sym->set_dev_type(filename);
+				sym->set_label(label);
+				Scope->push_back(sym);
+#endif
 			}else if(module) {
 				// BUG: deduplicate
 				trace1("reading module", filename);
@@ -1928,6 +1939,9 @@ class CMD_GEDA : public CMD { //
 		}
 		// void align(MODEL_SUBCKT* s) const;
 } p8;
+DISPATCHER<CMD>::INSTALL
+// FIXME (hoW?): v conflicts with spice vsource
+d8(&command_dispatcher, "geda|v ", &p8);
 /*----------------------------------------------------------------------*/
 // fixme.
 void LANG_GEDA::read_spice(std::string f, CARD_LIST* Scope, MODEL_SUBCKT* owner)
@@ -1972,10 +1986,6 @@ void LANG_GEDA::read_file(std::string f, CARD_LIST* Scope, MODEL_SUBCKT* model)
 	OPT::language = oldlang;
 	///
 }
-/*----------------------------------------------------------------------*/
-DISPATCHER<CMD>::INSTALL
-// FIXME (hoW?): v conflicts with spice vsource
-d8(&command_dispatcher, "geda|v ", &p8);
 /*----------------------------------------------------------------------*/
 class CMD_C : public CMD { //
 	void do_it(CS& cmd, CARD_LIST* Scope)
@@ -2028,8 +2038,91 @@ class CMD_C : public CMD { //
 } p2;
 DISPATCHER<CMD>::INSTALL
 d2(&command_dispatcher, "gC", &p2);
-
 /*----------------------------------------------------------------------*/
+} //geda
+/*----------------------------------------------------------------------*/
+// transition..
+GEDA_SYMBOL* make_GEDA_SYMBOL(std::string basename)
+{
+	unsigned scope = 0;
+	trace1( "GEDA_SYMBOL::GEDA_SYMBOL", basename);
+	const CLibSymbol* symbol = s_clib_get_symbol_by_name(basename.c_str());
+	if(!symbol){ untested();
+		trace1("error fetching", basename);
+		throw(Exception_Cant_Find("parsing gedanetlist", basename));
+	}
+	std::string filename(s_clib_symbol_get_filename(symbol));
+	trace1("...", filename);
+	CS cmd(CS::_INC_FILE, filename);
+	cmd.get_line("");
+	CARD* c = device_dispatcher.clone("geda_symbol");
+	assert(c);
+	GEDA_SYMBOL* s = prechecked_cast<GEDA_SYMBOL*>(c);
+	assert(s);
+	CARD_LIST* cl = s->subckt();
+	assert(cl);
+	while(true){
+		if (cmd.match1('{')) {untested();
+			scope++;
+		} else if(cmd.match1('}')) {untested();
+			assert(scope);
+			scope--;
+			continue;
+		}
+
+		if (!scope){
+			if (cmd.umatch("P ")){
+				// waah unclever...
+				GEDA_PIN p(cmd);
+				if(!p.has_key("pinseq")) { untested();
+					error(bWARNING, "pin without pinseq in %s\n", basename.c_str());
+					p["pinseq"] = to_string(unsigned(1+s->_pins.size()));
+				} else {
+				}
+				// _pins.resize(max(p.pinseq(), _pins.size()+1));
+				assert(p.pinseq()); // starts at 1?
+				std::pair<std::set<GEDA_PIN>::const_iterator,bool> f = s->_pins.insert(p);
+				if(f.second){
+				}else{incomplete();
+					error(bDANGER,"pin collision %d %s\n", p.pinseq(), p.label().c_str());
+					// collision
+				}
+				const GEDA_PIN* P = &(*(f.first));
+				s->_pins_by_name[p.label()] = P;
+
+				if(p.pinseq()<=s->_pins_by_seq.size()){
+					// ok
+				}else{
+					s->_pins_by_seq.resize(p.pinseq());
+				}
+				s->_pins_by_seq[p.pinseq()-1] = P;
+				cl->push_back(p.clone());
+				continue; // line has been read
+			}
+			{
+				std::string pname = cmd.ctos("=","","");
+				size_t here = cmd.cursor();
+				std::string pvalue;
+				cmd >> "=";
+				if(!cmd.stuck(&here)){
+					cmd >> pvalue;
+					if(pvalue!=""){
+						s->_attribs[pname] = pvalue;
+					}else{
+					}
+				}else{
+				}
+			}
+		}
+		try{
+			cmd.get_line("");
+		}catch (Exception_End_Of_Input&){
+			break;
+		}
+	}
+	trace2("done parse", basename, s->_pins.size());
+	return s;
 }
+
 /*----------------------------------------------------------------------*/
 /*----------------------------------------------------------------------*/

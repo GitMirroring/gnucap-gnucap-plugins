@@ -1,0 +1,7 @@
+
+
+geda nmos-1.sym symbol source=nmos-1.sym
+
+verilog
+
+list *sym

@@ -1,0 +1,8 @@
+module nmos-1.sym ();
+geda_pin #()  ();
+geda_pin #()  ();
+geda_pin #()  ();
+geda_pin #()  ();
+endmodule // nmos-1.sym
+
+
