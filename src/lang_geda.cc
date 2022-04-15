@@ -139,7 +139,7 @@ private:
 
 	GEDA_SYMBOL* parse_C(CS& cmd)const;
 	void parse_component(CS& cmd,COMPONENT* x);
-	std::vector<std::string*> parse_symbol_file(CARD* x, std::string basename) const;
+	void parse_symbol_file(CARD* x, std::string basename) const;
 	DEV_DOT* parse_symbol_file(DEV_DOT*, const GEDA_SYMBOL&)const;
 	const std::string connect_place(const CARD* x, int cx, int cy)const;
 	const place::DEV_PLACE* find_place(const CARD* x, int xco, int yco)const;
@@ -288,7 +288,7 @@ std::string* LANG_GEDA::parse_pin(CS& cmd, COMPONENT* x, int index, bool ismodel
 /*--------------------------------------------------------------------------*/
 // FIXME: do symbol_type?
 // BUG: returns coords...
-std::vector<std::string*> LANG_GEDA::parse_symbol_file(CARD* x,
+void LANG_GEDA::parse_symbol_file(CARD* x,
 		std::string basename)const
 {
 	assert(!_C);
@@ -340,14 +340,15 @@ std::vector<std::string*> LANG_GEDA::parse_symbol_file(CARD* x,
 		}else if(linetype=="pin"){untested();
 			// pin. this is a device, but we are in command mode
 			coord.push_back(new std::string("foo"));
-			return coord;
+			return;
 		}else if(linetype=="graphical"){untested();
 			sym_cmd>>"graphical=";
 			std::string value;
 			sym_cmd>>value;
 			if(value=="1"){untested();
 				trace0("graphical");
-				return coord;
+				return;
+			}else{ untested();
 			}
 		}else if(linetype=="file"){untested();
 			trace2("parse_symbol_file", sym_cmd.fullstring(), linetype);
@@ -379,20 +380,22 @@ std::vector<std::string*> LANG_GEDA::parse_symbol_file(CARD* x,
 			sym_cmd >> linetype;
 			size_t here = sym_cmd.cursor();
 			sym_cmd >> "=";
-			if(!sym_cmd.stuck(&here))
+			if(!sym_cmd.stuck(&here)) {
 				try {
 					sym_cmd >> dump;
 					x->set_param_by_name(linetype, dump);
 				} catch (Exception_No_Match&) {
 				} catch (Exception_Too_Many&) { untested();
 				}
+			}else{
+			}
 		} else {untested();
 			sym_cmd>>dump;
 			trace3("pa dump", sym_cmd.fullstring(), linetype, dump);
 		}
 	}
 	trace0("done symbol");
-	return coord;
+	//return coord;
 }
 /*--------------------------------------------------------------------------*/
 //place <nodename> x y
@@ -803,7 +806,9 @@ void LANG_GEDA::parse_component(CS& cmd, COMPONENT* x)
 	//Search for the file name
 	// FIXME: should not need basename (dev instead)
 	// FIXME: reads symbol file twice
-	std::vector<std::string*> coordinates=parse_symbol_file(x,basename);
+	// std::vector<std::string*> coordinates=
+	parse_symbol_file(x,basename);
+	// _symbol[basename];
 	int newx, newy;
 
 	try{
