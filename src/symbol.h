@@ -24,6 +24,8 @@
 
 #include <memory>
 #include <gmpxx.h> // to workaround bug in gmp header about __cplusplus
+
+#ifdef HAVE_LIBGEDA_LIBGEDA_H
 #define COMPLEX NOCOMPLEX // COMPLEX already came from md.h
 extern "C"{ //
 # include <libgeda/libgeda.h>
@@ -31,6 +33,8 @@ extern "C"{ //
 # undef max
 }
 #undef COMPLEX
+#endif
+
 #include <io_trace.h>
 #include <ap.h>
 #include <set>

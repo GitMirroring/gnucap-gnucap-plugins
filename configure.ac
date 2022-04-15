@@ -2,7 +2,7 @@
 # Process this file with autoconf to produce a configure script.
 
 AC_PREREQ([2.71])
-AC_INIT([gnucap-geda],[0.0.3],[felix@salfelder.org])
+AC_INIT([gnucap-geda],[0.0.4-dev],[felix@salfelder.org])
 # AC_CONFIG_SRCDIR([lang_geda.cc])
 AC_CONFIG_HEADERS([config.h])
 
@@ -56,20 +56,6 @@ AC_SUBST([gnucap_pkglibdir])
 
 # Checks for library functions.
 
-PKG_CHECK_MODULES(GEDA, [libgeda >= 20100214],
-		[
-			AC_CHECK_LIB(
-				[geda], [s_path_sys_data],
-				[
-				 geda=yes
-				 LIBS="$LIBS -lgeda"
-				],
-				[ AC_MSG_ERROR([gEDA package found but header broken]) ],
-				[-lgeda])
-		],[
-				AC_MSG_ERROR([gEDA package not found])
-		] )
-
 have_boost_assign=no
 AC_CHECK_HEADERS([boost/assign.hpp],
                  [have_boost_assign=yes
@@ -81,10 +67,28 @@ AC_CHECK_HEADERS([boost/assign.hpp],
                  ])
 
 old_CPPFLAGS=${CPPFLAGS}
-CPPFLAGS="${CPPFLAGS} ${GEDA_CFLAGS}"
-AC_CHECK_HEADERS([libgeda/libgeda.h],
-                 [ AC_DEFINE([HAVE_GEDA], [1], [geda present]) ],
-					  AC_MSG_ERROR([libgeda.h not available]), )
+
+PKG_CHECK_MODULES(GEDA, [libgeda >= 20100214],
+		[
+			AC_CHECK_LIB(
+				[geda], [s_path_sys_data],
+				[
+				 geda=yes
+				 LIBS="$LIBS -lgeda"
+				 CPPFLAGS="${CPPFLAGS} ${GEDA_CFLAGS}"
+				AC_CHECK_HEADERS([libgeda/libgeda.h],
+									  [ AC_DEFINE([HAVE_GEDA], [1], [geda present]) ],
+									  AC_MSG_RESULT([libgeda.h not available]), )
+				],
+				[
+				 geda=no
+				  AC_MSG_RESULT([gEDA package found but header broken]) ],
+				[-lgeda])
+
+		],[
+				AC_MSG_RESULT([gEDA package not found])
+		] )
+
 CPPFLAGS=${old_CPPFLAGS}
 CXXFLAGS="${CXXFLAGS} -Wall -pedantic"
 

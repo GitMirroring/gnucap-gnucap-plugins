@@ -35,11 +35,13 @@
 #include <fts.h>
 #include <gmpxx.h> // to workaround bug in gmp header about __cplusplus
 
+#ifdef HAVE_LIBGEDA_LIBGEDA_H
 #define COMPLEX NOCOMPLEX // COMPLEX already came from md.h
 extern "C"{ //
 # include <libgeda/libgeda.h>
 }
 #undef COMPLEX
+#endif
 
 #include "symbol.h"
 #include "d_net.h"
@@ -65,7 +67,9 @@ std::string int_prefix="x_";
 class LANG_GEDA : public LANGUAGE {
 	friend class CMD_GEDA;
 	friend class CMD_C;
+#ifdef HAVE_LIBGEDA_LIBGEDA_H
 	TOPLEVEL* pr_current;
+#endif
 
 	struct portinfo { //
 		portinfo(std::string n, int a, int b): name(n), x(a), y(b) {}
@@ -84,11 +88,13 @@ class LANG_GEDA : public LANGUAGE {
 public:
 	LANG_GEDA() : LANGUAGE(), _C(NULL){
 		trace0("gedainit");
+#ifdef HAVE_LIBGEDA_LIBGEDA_H
 		scm_init_guile(); // urghs why?
 		libgeda_init();
 		pr_current = s_toplevel_new ();
 		g_rc_parse(pr_current, "gschemrc", NULL, NULL);
 		// i_vars_set (pr_current); // why?
+#endif
 	}
 
 private:
@@ -1316,7 +1322,8 @@ GEDA_SYMBOL* LANG_GEDA::parse_C(CS& cmd)const
 	try{
 		sym = find_symbol(basename);
 	}catch(...){ untested();
-		assert(false);
+		cmd.warn(0, 0, "cannot find " + basename);
+		throw;
 	}
 	trace1("more1b", basename);
 	_C = sym->clone();
@@ -2152,6 +2159,7 @@ GEDA_SYMBOL* make_GEDA_SYMBOL(std::string basename)
 	trace1( "GEDA_SYMBOL::GEDA_SYMBOL", basename);
 	std::string filename = findfile(basename, geda::symbolpath, R_OK);
 
+#ifdef HAVE_LIBGEDA_LIBGEDA_H
 	if(filename==""){
 		const CLibSymbol* symbol = s_clib_get_symbol_by_name(basename.c_str());
 		if(!symbol){ untested();
@@ -2160,6 +2168,14 @@ GEDA_SYMBOL* make_GEDA_SYMBOL(std::string basename)
 		}else{
 		}
 		filename = s_clib_symbol_get_filename(symbol);
+	}else{
+	}
+#else
+	{
+	}
+#endif
+	if(filename==""){ untested();
+		throw(Exception_Cant_Find("parsing gedanetlist", filename));
 	}else{
 	}
 	trace1("...", filename);

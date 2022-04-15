@@ -17,6 +17,7 @@ synopsis: $0 [-s|-v|-g] [-d] [-o outfile] file.sch"
 GUILE_WARN_DEPRECATED=no
 target=verilog
 dot=
+commands=
 printcmd=no
 output="&1"
 module=lang_geda.so
@@ -29,13 +30,16 @@ while [ ! -z $1 ]; do
 		*.sch)
 			if [ $printcmd = "yes" ]; then
 				echo -e "gschem
+$commands
 include $1
 $target
 $dot""list
 $dot""end"
 			else
+				echo "$gnucap -a $module"
 				eval "exec 3>$output"
 				echo -e "
+$commands
 $debugoption
 gschem
 include $1
@@ -46,7 +50,7 @@ $dot""end" | $gnucap -a $module >/dev/null
 				exec 3>&-
 			fi
 			;;
-		-c|--command)
+		--command)
 			printcmd=yes
 			;;
 		-h|--help)
@@ -78,6 +82,11 @@ $dot""end" | $gnucap -a $module >/dev/null
 		-a)
 			shift
 			module="$1"
+			;;
+		-c)
+			shift
+			commands+="$1
+"
 			;;
 		*)
 			echo unknown argument: $1

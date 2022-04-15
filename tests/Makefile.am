@@ -4,6 +4,8 @@
 
 MODULE = ../src/.libs/lang_geda.so
 GNUCAP_FLAGS = -a $(MODULE)
+GNUCAP_FLAGS+=-c "set_symbolpath $(srcdir)/symbols"
+
 GNUCAP_ENV = export GUILE_WARN_DEPRECATED=no LD_LIBRARY_PATH=../src/.libs$(LD_LIBRARY_PATH:%=:%);
 GNUCAP = $(shell echo gnucap | sed -e '$(transform)')
 GNUCAP_GEDA = ../gnucap-geda
@@ -181,7 +183,7 @@ $(EG_TESTS:%=%.out): %.sch.out: %.sch
 	geda $(srcdir)/$*.sch module device=main\\n \
 	verilog\\n \
 	list main\\n \
-	end | $(GNUCAP) -a ../src/.libs/lang_geda.so \
+	end | $(GNUCAP) $(GNUCAP_FLAGS) \
 	                $(VLIB_FILES:%=-i $(abs_top_srcdir)/include/%) | \
 	   sed -e '/^default plugins/d' -e '/^lang_geda/d'  $(EXTRA_SED_ARG) | \
 	   sed -e '/^parameter /d' $(EXTRA_SED_ARG) | \
@@ -267,7 +269,6 @@ rc.gc.out: EXTRA_SED_ARG += -e '/vn2/s\#0\.67.*$$\#0.67\#'
 rc.gc.out rc.2.gc.out: GC_INCLUDES+=-i $(abs_top_srcdir)/include/analog.v
 switch.1.gc.out: GC_INCLUDES+=-i $(abs_top_srcdir)/include/switch.v
 switch.1.gc.out: GNUCAP_FLAGS+=-a $(abs_top_builddir)/src/.libs/f_is.so
-symbol.1.gc.out: GNUCAP_FLAGS+=-c "set_symbolpath $(srcdir)/symbols"
 
 D_Latch.sch.out D_latch_recon.out: VLIB_FILES+= analog.v
 eg15.sch.out eg15_recon.gc.out: VLIB_FILES+= analog.v
