@@ -139,7 +139,9 @@ private:
 
 	GEDA_SYMBOL* parse_C(CS& cmd)const;
 	void parse_component(CS& cmd,COMPONENT* x);
-	void parse_symbol_file(CARD* x, std::string basename) const;
+public: // TODO
+	void parse_symbol_file(CARD* x, CS&) const;
+private:
 	DEV_DOT* parse_symbol_file(DEV_DOT*, const GEDA_SYMBOL&)const;
 	const std::string connect_place(const CARD* x, int cx, int cy)const;
 	const place::DEV_PLACE* find_place(const CARD* x, int xco, int yco)const;
@@ -288,23 +290,17 @@ std::string* LANG_GEDA::parse_pin(CS& cmd, COMPONENT* x, int index, bool ismodel
 /*--------------------------------------------------------------------------*/
 // FIXME: do symbol_type?
 // BUG: returns coords...
-void LANG_GEDA::parse_symbol_file(CARD* x,
-		std::string basename)const
+void LANG_GEDA::parse_symbol_file(CARD* x, CS& cmd) const
 {
 	assert(!_C);
 	assert(!_netq.size());
 	assert(!_placeq.size());
 	_gotline_sym = 0;
-	COMPONENT* c = dynamic_cast<COMPONENT*>(x);
-	MODEL_SUBCKT* m = dynamic_cast<MODEL_SUBCKT*>(x);
-	const CLibSymbol* symbol = s_clib_get_symbol_by_name(basename.c_str());
-	if(!symbol){ untested();
-		throw(Exception_Cant_Find("parsing gedanetlist", basename ));
-	}else{
-	}
-	std::string filename(s_clib_symbol_get_filename(symbol));
-	std::string dump;
-
+//	COMPONENT* c = dynamic_cast<COMPONENT*>(x);
+	GEDA_SYMBOL* s = dynamic_cast<GEDA_SYMBOL*>(x);
+	assert(s);
+	// MODEL_SUBCKT* m = dynamic_cast<MODEL_SUBCKT*>(x);
+//	std::string dump;
 
 	// name of the symbol category (collection name)
 	// const char* sourcename = s_clib_source_get_name (s_clib_symbol_get_source(symbol));
@@ -312,12 +308,75 @@ void LANG_GEDA::parse_symbol_file(CARD* x,
 	// the file contents as string (wtf?!)
 	// char* data = s_clib_symbol_get_data(symbol);
 
-	trace2("LANG_GEDA::parse_symbol_file", basename, filename);
-	/* GEDA_SYMBOL* s = */ _symbol[basename];
-	CS sym_cmd(CS::_INC_FILE, filename);
+	//trace2("LANG_GEDA::parse_symbol_file", basename, filename);
+
+#if 1
+	CARD_LIST* cl = s->subckt();
+	assert(cl);
+	unsigned scope = 0;
+	while(true){
+		if (cmd.match1('{')) {untested();
+			scope++;
+		} else if(cmd.match1('}')) {untested();
+			assert(scope);
+			scope--;
+			continue;
+		}
+
+		if (!scope){
+			if (cmd.umatch("P ")){
+				// waah unclever...
+				GEDA_PIN p(cmd);
+				if(!p.has_key("pinseq")) { untested();
+					std::string basename = "TODO_basename"; // ask sym_cmd?
+					error(bWARNING, "pin without pinseq in %s\n", basename.c_str());
+					p["pinseq"] = to_string(unsigned(1+s->_pins.size()));
+				} else {
+				}
+				// _pins.resize(max(p.pinseq(), _pins.size()+1));
+				assert(p.pinseq()); // starts at 1?
+				std::pair<std::set<GEDA_PIN>::const_iterator,bool> f = s->_pins.insert(p);
+				if(f.second){
+				}else{incomplete();
+					error(bDANGER,"pin collision %d %s\n", p.pinseq(), p.label().c_str());
+					// collision
+				}
+				const GEDA_PIN* P = &(*(f.first));
+				s->_pins_by_name[p.label()] = P;
+
+				if(p.pinseq()<=s->_pins_by_seq.size()){
+					// ok
+				}else{
+					s->_pins_by_seq.resize(p.pinseq());
+				}
+				s->_pins_by_seq[p.pinseq()-1] = P;
+				cl->push_back(p.clone());
+				continue; // line has been read
+			}
+			{
+				std::string pname = cmd.ctos("=","","");
+				size_t here = cmd.cursor();
+				std::string pvalue;
+				cmd >> "=";
+				if(!cmd.stuck(&here)){
+					cmd >> pvalue;
+					if(pvalue!=""){
+						s->_attribs[pname] = pvalue;
+					}else{
+					}
+				}else{
+				}
+			}
+		}
+		try{
+			cmd.get_line("");
+		}catch (Exception_End_Of_Input&){
+			break;
+		}
+	}
+#else
 	//Now parse the sym_cmd which will get lines
 	int index=0;
-	std::vector<std::string*> coord;
 	while(true){
 		try{
 			if (!_gotline_sym) sym_cmd.get_line("");
@@ -327,15 +386,18 @@ void LANG_GEDA::parse_symbol_file(CARD* x,
 		std::string linetype = find_type_in_string(sym_cmd);
 		// trace2("LANG_GEDA::parse_symbol_file", linetype, sym_cmd.fullstring());
 		bool ismodel=false;
+#if 0
 		if (x && x->short_label()==DUMMY_PREFIX+basename){untested();
 			ismodel=true;
 		}else{
 		}
+#endif
 		if (linetype=="dev_comment"){
 			// nop
 		}else if (linetype=="pin" && (c || !x)){
 			// trace2("parse_symbol_file parsing pin", basename, sym_cmd.fullstring());
-			coord.push_back(parse_pin(sym_cmd,c,index++,ismodel));
+			parse_pin(sym_cmd,c,index++,ismodel);
+			// coord.push_back();
 			// trace2("parse_symbol_file pin done", basename, sym_cmd.fullstring());
 		}else if(linetype=="pin"){untested();
 			// pin. this is a device, but we are in command mode
@@ -395,7 +457,7 @@ void LANG_GEDA::parse_symbol_file(CARD* x,
 		}
 	}
 	trace0("done symbol");
-	//return coord;
+#endif
 }
 /*--------------------------------------------------------------------------*/
 //place <nodename> x y
@@ -807,7 +869,7 @@ void LANG_GEDA::parse_component(CS& cmd, COMPONENT* x)
 	// FIXME: should not need basename (dev instead)
 	// FIXME: reads symbol file twice
 	// std::vector<std::string*> coordinates=
-	parse_symbol_file(x,basename);
+	// parse_symbol_file(x,basename);
 	// _symbol[basename];
 	int newx, newy;
 
@@ -961,6 +1023,7 @@ DEV_DOT* LANG_GEDA::parse_command(CS& cmd, DEV_DOT* x)
 	bool graphical = 0;
 	if(basename.length() > 4 && basename.substr(basename.length()-4) == ".sym"){ untested();
 		//std::vector<std::string*> coord = parse_symbol_file( x, basename );
+		incomplete();
 		parse_symbol_file( x, *_C );
 		graphical = !_C->pincount();
 	}else{ untested();
@@ -2086,7 +2149,6 @@ DISPATCHER<CMD>::INSTALL d1(&command_dispatcher, "set_symbolpath", &p1);
 // transition..
 GEDA_SYMBOL* make_GEDA_SYMBOL(std::string basename)
 {
-	unsigned scope = 0;
 	trace1( "GEDA_SYMBOL::GEDA_SYMBOL", basename);
 	std::string filename = findfile(basename, geda::symbolpath, R_OK);
 
@@ -2107,67 +2169,8 @@ GEDA_SYMBOL* make_GEDA_SYMBOL(std::string basename)
 	assert(c);
 	GEDA_SYMBOL* s = prechecked_cast<GEDA_SYMBOL*>(c);
 	assert(s);
-	CARD_LIST* cl = s->subckt();
-	assert(cl);
-	while(true){
-		if (cmd.match1('{')) {untested();
-			scope++;
-		} else if(cmd.match1('}')) {untested();
-			assert(scope);
-			scope--;
-			continue;
-		}
+	geda::lang_geda.parse_symbol_file(s, cmd);
 
-		if (!scope){
-			if (cmd.umatch("P ")){
-				// waah unclever...
-				GEDA_PIN p(cmd);
-				if(!p.has_key("pinseq")) { untested();
-					error(bWARNING, "pin without pinseq in %s\n", basename.c_str());
-					p["pinseq"] = to_string(unsigned(1+s->_pins.size()));
-				} else {
-				}
-				// _pins.resize(max(p.pinseq(), _pins.size()+1));
-				assert(p.pinseq()); // starts at 1?
-				std::pair<std::set<GEDA_PIN>::const_iterator,bool> f = s->_pins.insert(p);
-				if(f.second){
-				}else{incomplete();
-					error(bDANGER,"pin collision %d %s\n", p.pinseq(), p.label().c_str());
-					// collision
-				}
-				const GEDA_PIN* P = &(*(f.first));
-				s->_pins_by_name[p.label()] = P;
-
-				if(p.pinseq()<=s->_pins_by_seq.size()){
-					// ok
-				}else{
-					s->_pins_by_seq.resize(p.pinseq());
-				}
-				s->_pins_by_seq[p.pinseq()-1] = P;
-				cl->push_back(p.clone());
-				continue; // line has been read
-			}
-			{
-				std::string pname = cmd.ctos("=","","");
-				size_t here = cmd.cursor();
-				std::string pvalue;
-				cmd >> "=";
-				if(!cmd.stuck(&here)){
-					cmd >> pvalue;
-					if(pvalue!=""){
-						s->_attribs[pname] = pvalue;
-					}else{
-					}
-				}else{
-				}
-			}
-		}
-		try{
-			cmd.get_line("");
-		}catch (Exception_End_Of_Input&){
-			break;
-		}
-	}
 	trace2("done parse", basename, s->_pins.size());
 	return s;
 }
