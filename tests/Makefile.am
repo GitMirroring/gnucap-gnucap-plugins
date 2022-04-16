@@ -104,9 +104,22 @@ GC_TESTS = \
 	verilog.gc \
 	verilog_place.gc
 
-SH_TESTS = nets.sh bogus.sh
+SH_TESTS = \
+	nets.sh \
+	bogus.sh
+
+EX_TESTS = \
+	comparator.sh \
+	freqdiv.sh \
+	osc.sh \
+	trigger.sh
+
+${SH_TESTS:%.sh=%.log}: .P
+${EX_TESTS:%.sh=%.log}: .P
+
 TESTS = $(EG_TESTS) \
         $(ER_TESTS) \
+        $(EX_TESTS) \
         $(GC_TESTS) \
         $(SH_TESTS)
 
@@ -306,6 +319,7 @@ OUTFILES = \
 	$(SH_TESTS:%.sh=%.sch.out) \
 	$(EG_TESTS:%=%.out) \
 	$(ER_TESTS:%.sh=%.gc.out) \
+	$(EX_TESTS:%.sh=%.out) \
 	$(GC_TESTS:%=%.out)
 
 LOGFILES = $(OUTFILES:%.out:%.log)
@@ -313,11 +327,12 @@ LOGFILES = $(OUTFILES:%.out:%.log)
 CLEANFILES = $(TESTS:%.gc:%.out) \
 	$(OUTFILES)
 
+clean-local:
+	rm -rf ${EX_TESTS:%.sh=%}
+
 $(GC_TESTS:%.gc=%.log): .P
 $(GC_TESTS:%=%.out): .P
 
-.PHONY:
-	
 #	$(OUTFILES) $(LOGFILES)
 $(EG_TESTS:%=%.out) \
 $(EG_TESTS:%.sch=%.out) \
@@ -360,5 +375,6 @@ EXTRA_DIST = \
 	bogus.sch \
 	gafrc \
 	$(EG_TESTS) \
+	$(EX_TESTS) \
 	$(GC_TESTS) \
 	$(SCHEMATICS)

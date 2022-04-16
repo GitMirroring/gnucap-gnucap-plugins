@@ -1,0 +1,2544 @@
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+mydiv.D2.M4.local_cmosp: rsh - rs - rd conflict: using rsh
+mydiv.D2.M4.local_cmosp: is - js conflict
+mydiv.D2.M4.local_cmosp: rsh - rs - rd conflict: using rsh
+mydiv.D2.M4.local_cmosp: is - js conflict
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+mydiv.D2.M3.local_cmosp: rsh - rs - rd conflict: using rsh
+mydiv.D2.M3.local_cmosp: is - js conflict
+mydiv.D2.M3.local_cmosp: rsh - rs - rd conflict: using rsh
+mydiv.D2.M3.local_cmosp: is - js conflict
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+mydiv.inv2.P1.local_cmosp: rsh - rs - rd conflict: using rsh
+mydiv.inv2.P1.local_cmosp: is - js conflict
+mydiv.inv2.P1.local_cmosp: rsh - rs - rd conflict: using rsh
+mydiv.inv2.P1.local_cmosp: is - js conflict
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+mydiv.D1.M4.local_cmosp: rsh - rs - rd conflict: using rsh
+mydiv.D1.M4.local_cmosp: is - js conflict
+mydiv.D1.M4.local_cmosp: rsh - rs - rd conflict: using rsh
+mydiv.D1.M4.local_cmosp: is - js conflict
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+mydiv.D1.M3.local_cmosp: rsh - rs - rd conflict: using rsh
+mydiv.D1.M3.local_cmosp: is - js conflict
+mydiv.D1.M3.local_cmosp: rsh - rs - rd conflict: using rsh
+mydiv.D1.M3.local_cmosp: is - js conflict
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter voltage-3.sym not specified, using default
+parameter voltage-3.sym value is "NOT_INPUT"
+parameter vpulse-1.sym not specified, using default
+parameter vpulse-1.sym value is "NOT_INPUT"
+parameter syntax: not specified, using default
+parameter syntax: value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter none not specified, using default
+parameter none value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+mydiv.inv1.P1.local_cmosp: rsh - rs - rd conflict: using rsh
+mydiv.inv1.P1.local_cmosp: is - js conflict
+mydiv.inv1.P1.local_cmosp: rsh - rs - rd conflict: using rsh
+mydiv.inv1.P1.local_cmosp: is - js conflict
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter voltage-3.sym not specified, using default
+parameter voltage-3.sym value is "NOT_INPUT"
+parameter vpulse-1.sym not specified, using default
+parameter vpulse-1.sym value is "NOT_INPUT"
+parameter syntax: not specified, using default
+parameter syntax: value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter none not specified, using default
+parameter none value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter voltage-3.sym not specified, using default
+parameter voltage-3.sym value is "NOT_INPUT"
+parameter voltage-3.sym not specified, using default
+parameter voltage-3.sym value is "NOT_INPUT"
+parameter vpulse-1.sym not specified, using default
+parameter vpulse-1.sym value is "NOT_INPUT"
+parameter syntax: not specified, using default
+parameter syntax: value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter none not specified, using default
+parameter none value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter vpulse-1.sym not specified, using default
+parameter vpulse-1.sym value is "NOT_INPUT"
+parameter syntax: not specified, using default
+parameter syntax: value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter none not specified, using default
+parameter none value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+#         vb(mydiv.D1.M3.m) vg(mydiv.inv1.P1.m) vb(mydiv.inv1.P1.m) vg(mydiv.inv2.P1.m) v(mydiv.VDD.v) v(mydiv.toprail) v(vdd:1)
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter voltage-3.sym not specified, using default
+parameter voltage-3.sym value is "NOT_INPUT"
+parameter voltage-3.sym not specified, using default
+parameter voltage-3.sym value is "NOT_INPUT"
+parameter vpulse-1.sym not specified, using default
+parameter vpulse-1.sym value is "NOT_INPUT"
+parameter syntax: not specified, using default
+parameter syntax: value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter none not specified, using default
+parameter none value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter vpulse-1.sym not specified, using default
+parameter vpulse-1.sym value is "NOT_INPUT"
+parameter syntax: not specified, using default
+parameter syntax: value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter none not specified, using default
+parameter none value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+open circuit: internal node 8
+open circuit: internal node 12
+open circuit: internal node 13
+open circuit: internal node 14
+ 27.      5.       0.       5.       5.       5.       5.       5.      
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter voltage-3.sym not specified, using default
+parameter voltage-3.sym value is "NOT_INPUT"
+parameter vpulse-1.sym not specified, using default
+parameter vpulse-1.sym value is "NOT_INPUT"
+parameter syntax: not specified, using default
+parameter syntax: value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter none not specified, using default
+parameter none value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter voltage-3.sym not specified, using default
+parameter voltage-3.sym value is "NOT_INPUT"
+parameter vpulse-1.sym not specified, using default
+parameter vpulse-1.sym value is "NOT_INPUT"
+parameter syntax: not specified, using default
+parameter syntax: value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter none not specified, using default
+parameter none value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter D_Latch.sym not specified, using default
+parameter D_Latch.sym value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter D_LATCH not specified, using default
+parameter D_LATCH value is "NOT_INPUT"
+parameter D_Latch.sch not specified, using default
+parameter D_Latch.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter voltage-3.sym not specified, using default
+parameter voltage-3.sym value is "NOT_INPUT"
+parameter voltage-3.sym not specified, using default
+parameter voltage-3.sym value is "NOT_INPUT"
+parameter vpulse-1.sym not specified, using default
+parameter vpulse-1.sym value is "NOT_INPUT"
+parameter syntax: not specified, using default
+parameter syntax: value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter none not specified, using default
+parameter none value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter vpulse-1.sym not specified, using default
+parameter vpulse-1.sym value is "NOT_INPUT"
+parameter syntax: not specified, using default
+parameter syntax: value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter none not specified, using default
+parameter none value is "NOT_INPUT"
+parameter pulse not specified, using default
+parameter pulse value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter IC not specified, using default
+parameter IC value is "NOT_INPUT"
+parameter auto not specified, using default
+parameter auto value is "NOT_INPUT"
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf not specified, using default
+parameter http://www-s.ti.com/sc/ds/sn74hc04.pdf value is "NOT_INPUT"
+parameter DIP14 not specified, using default
+parameter DIP14 value is "NOT_INPUT"
+parameter Vcc:14 not specified, using default
+parameter Vcc:14 value is "NOT_INPUT"
+parameter CMOS_Inverter.sch not specified, using default
+parameter CMOS_Inverter.sch value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-pmos-1.sym not specified, using default
+parameter asic-pmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter pmos4 not specified, using default
+parameter pmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+parameter asic-nmos-1.sym not specified, using default
+parameter asic-nmos-1.sym value is "NOT_INPUT"
+parameter low not specified, using default
+parameter low value is "NOT_INPUT"
+parameter nmos4 not specified, using default
+parameter nmos4 value is "NOT_INPUT"
+open circuit: internal node 8
+open circuit: internal node 12
+open circuit: internal node 13
+open circuit: internal node 14
+#Time     v(mydiv.VCLK.v) v(mydiv.q)
+ 0.       0.       4.2     
+ 500.E-12 5.       3.59    
+ 884.E-12 5.       3.65    
+ 1.27E-9  5.       3.91    
+ 1.4E-9   5.       3.93    
+ 1.41E-9  5.       3.94    
+ 1.44E-9  5.       3.97    
+ 1.45E-9  5.       3.97    
+ 1.45E-9  5.       3.98    
+ 1.46E-9  5.       3.98    
+ 1.46E-9  5.       3.99    
+ 1.46E-9  5.       3.99    
+ 1.47E-9  5.       3.99    
+ 1.47E-9  5.       4.      
+ 1.48E-9  5.       4.      
+ 1.48E-9  5.       4.01    
+ 1.48E-9  5.       4.01    
+ 1.49E-9  5.       4.02    
+ 1.49E-9  5.       4.02    
+ 1.5E-9   5.       4.03    
+ 1.51E-9  5.       4.03    
+ 1.51E-9  5.       4.04    
+ 1.52E-9  5.       4.04    
+ 1.52E-9  5.       4.05    
+ 1.53E-9  5.       4.05    
+ 1.54E-9  5.       4.06    
+ 1.55E-9  5.       4.07    
+ 1.57E-9  5.       4.09    
+ 1.58E-9  5.       4.1     
+ 1.61E-9  5.       4.13    
+ 1.66E-9  5.       4.17    
+ 1.75E-9  5.       4.23    
+ 1.84E-9  5.       4.29    
+ 2.03E-9  5.       4.39    
+ 2.34E-9  5.       4.49    
+ 2.8E-9   5.       4.55    
+ 3.27E-9  5.       4.53    
+ 4.31E-9  5.       4.3     
+ 5.36E-9  5.       3.86    
+ 7.14E-9  5.       3.03    
+ 9.98E-9  5.       2.44    
+ 12.8E-9  5.       2.36    
+ 15.7E-9  5.       2.32    
+ 21.6E-9  5.       2.22    
+ 27.6E-9  5.       2.52    
+ 30.6E-9  5.       3.11    
+ 40.5E-9  5.       3.99    
+ 47.7E-9  5.       3.83    
+ 55.E-9   5.       3.81    
+ 67.4E-9  5.       3.77    
+ 79.9E-9  5.       3.79    
+ 92.3E-9  5.       3.77    
+ 101.E-9  5.       3.78    
+ 101.E-9  2.5      3.81    
+ 101.E-9  1.26E-9  3.53    
+ 101.E-9 -527.E-12 3.42    
+ 101.E-9  790.E-12 3.39    
+ 101.E-9 -540.E-12 3.36    
+ 101.E-9  745.E-12 3.34    
+ 101.E-9 -574.E-12 3.33    
+ 101.E-9  724.E-12 3.32    
+ 101.E-9 -583.E-12 3.31    
+ 101.E-9  707.E-12 3.31    
+ 101.E-9 -591.E-12 3.3     
+ 101.E-9  694.E-12 3.29    
+ 101.E-9 -597.E-12 3.29    
+ 101.E-9  727.E-12 3.28    
+ 101.E-9 -664.E-12 3.27    
+ 101.E-9  744.E-12 3.26    
+ 101.E-9 -637.E-12 3.26    
+ 101.E-9  688.E-12 3.25    
+ 101.E-9 -624.E-12 3.25    
+ 101.E-9  720.E-12 3.24    
+ 101.E-9 -669.E-12 3.24    
+ 101.E-9  782.E-12 3.23    
+ 101.E-9 -761.E-12 3.22    
+ 101.E-9  820.E-12 3.22    
+ 101.E-9 -737.E-12 3.21    
+ 101.E-9  770.E-12 3.21    
+ 101.E-9 -687.E-12 3.19    
+ 101.E-9  745.E-12 3.18    
+ 101.E-9 -700.E-12 3.17    
+ 101.E-9  758.E-12 3.13    
+ 101.E-9 -719.E-12 3.1     
+ 101.E-9  743.E-12 3.05    
+ 101.E-9 -730.E-12 2.95    
+ 101.E-9  738.E-12 2.84    
+ 101.E-9 -731.E-12 2.73    
+ 102.E-9  736.E-12 2.78    
+ 102.E-9 -734.E-12 3.09    
+ 103.E-9  735.E-12 3.36    
+ 103.E-9 -725.E-12 3.36    
+ 103.E-9  717.E-12 3.37    
+ 103.E-9 -699.E-12 3.37    
+ 103.E-9  675.E-12 3.38    
+ 103.E-9 -700.E-12 3.38    
+ 103.E-9  672.E-12 3.39    
+ 103.E-9 -672.E-12 3.39    
+ 103.E-9  654.E-12 3.39    
+ 103.E-9 -666.E-12 3.39    
+ 103.E-9  653.E-12 3.4     
+ 103.E-9 -665.E-12 3.4     
+ 103.E-9  647.E-12 3.4     
+ 103.E-9 -645.E-12 3.41    
+ 103.E-9  642.E-12 3.41    
+ 103.E-9 -647.E-12 3.42    
+ 103.E-9  644.E-12 3.42    
+ 103.E-9 -649.E-12 3.42    
+ 103.E-9  660.E-12 3.43    
+ 103.E-9 -671.E-12 3.43    
+ 103.E-9  678.E-12 3.43    
+ 103.E-9 -690.E-12 3.44    
+ 103.E-9  707.E-12 3.44    
+ 103.E-9 -727.E-12 3.45    
+ 103.E-9  746.E-12 3.45    
+ 103.E-9 -731.E-12 3.45    
+ 103.E-9  735.E-12 3.46    
+ 103.E-9 -723.E-12 3.46    
+ 103.E-9  721.E-12 3.46    
+ 103.E-9 -720.E-12 3.47    
+ 103.E-9  723.E-12 3.48    
+ 103.E-9 -725.E-12 3.49    
+ 103.E-9  729.E-12 3.51    
+ 103.E-9 -733.E-12 3.54    
+ 103.E-9  734.E-12 3.56    
+ 103.E-9 -737.E-12 3.58    
+ 103.E-9  740.E-12 3.6     
+ 103.E-9 -735.E-12 3.62    
+ 103.E-9  742.E-12 3.64    
+ 103.E-9 -742.E-12 3.66    
+ 103.E-9  738.E-12 3.69    
+ 103.E-9 -743.E-12 3.71    
+ 103.E-9  744.E-12 3.74    
+ 103.E-9 -748.E-12 3.77    
+ 103.E-9  744.E-12 3.8     
+ 103.E-9 -743.E-12 3.84    
+ 104.E-9  744.E-12 3.86    
+ 104.E-9 -744.E-12 3.89    
+ 104.E-9  746.E-12 3.92    
+ 104.E-9 -748.E-12 3.96    
+ 104.E-9  747.E-12 4.02    
+ 104.E-9 -746.E-12 4.07    
+ 105.E-9  747.E-12 4.12    
+ 105.E-9 -747.E-12 4.17    
+ 105.E-9  748.E-12 4.24    
+ 106.E-9 -748.E-12 4.31    
+ 107.E-9  747.E-12 4.36    
+ 107.E-9 -748.E-12 4.4     
+ 107.E-9  748.E-12 4.43    
+ 108.E-9 -749.E-12 4.46    
+ 108.E-9  748.E-12 4.49    
+ 109.E-9 -749.E-12 4.51    
+ 109.E-9  749.E-12 4.54    
+ 109.E-9 -749.E-12 4.56    
+ 110.E-9  749.E-12 4.58    
+ 110.E-9 -750.E-12 4.6     
+ 111.E-9  749.E-12 4.62    
+ 111.E-9 -750.E-12 4.64    
+ 112.E-9  751.E-12 4.65    
+ 112.E-9 -750.E-12 4.67    
+ 112.E-9  751.E-12 4.68    
+ 113.E-9 -751.E-12 4.7     
+ 113.E-9  751.E-12 4.71    
+ 114.E-9 -751.E-12 4.72    
+ 114.E-9  752.E-12 4.74    
+ 114.E-9 -751.E-12 4.75    
+ 115.E-9  750.E-12 4.76    
+ 116.E-9 -751.E-12 4.77    
+ 116.E-9  751.E-12 4.79    
+ 118.E-9 -751.E-12 4.82    
+ 119.E-9  751.E-12 4.84    
+ 121.E-9 -752.E-12 4.86    
+ 122.E-9  751.E-12 4.88    
+ 125.E-9 -751.E-12 4.9     
+ 128.E-9  751.E-12 4.92    
+ 130.E-9 -752.E-12 4.94    
+ 133.E-9  751.E-12 4.95    
+ 138.E-9 -752.E-12 4.96    
+ 147.E-9  752.E-12 4.97    
+ 155.E-9 -752.E-12 4.98    
+ 164.E-9  752.E-12 4.98    
+ 173.E-9 -752.E-12 4.99    
+ 187.E-9  752.E-12 4.99    
+ 200.E-9 -752.E-12 4.99    
+ 200.E-9  2.5      4.96    
+ 200.E-9  5.       4.41    
+ 201.E-9  5.       4.22    
+ 201.E-9  5.       4.34    
+ 201.E-9  5.       4.33    
+ 201.E-9  5.       4.33    
+ 201.E-9  5.       4.33    
+ 201.E-9  5.       4.33    
+ 201.E-9  5.       4.33    
+ 201.E-9  5.       4.33    
+ 201.E-9  5.       4.33    
+ 201.E-9  5.       4.34    
+ 201.E-9  5.       4.35    
+ 201.E-9  5.       4.38    
+ 201.E-9  5.       4.4     
+ 201.E-9  5.       4.43    
+ 201.E-9  5.       4.42    
+ 202.E-9  5.       4.38    
+ 202.E-9  5.       4.31    
+ 202.E-9  5.       4.23    
+ 202.E-9  5.       4.13    
+ 202.E-9  5.       3.97    
+ 203.E-9  5.       3.8     
+ 203.E-9  5.       3.46    
+ 204.E-9  5.       3.09    
+ 204.E-9  5.       2.75    
+ 205.E-9  5.       2.45    
+ 205.E-9  5.       2.44    
+ 205.E-9  5.       2.42    
+ 205.E-9  5.       2.41    
+ 205.E-9  5.       2.4     
+ 205.E-9  5.       2.39    
+ 205.E-9  5.       2.37    
+ 205.E-9  5.       2.36    
+ 205.E-9  5.       2.34    
+ 205.E-9  5.       2.33    
+ 205.E-9  5.       2.31    
+ 205.E-9  5.       2.29    
+ 205.E-9  5.       2.27    
+ 205.E-9  5.       2.25    
+ 205.E-9  5.       2.23    
+ 205.E-9  5.       2.2     
+ 206.E-9  5.       2.17    
+ 206.E-9  5.       2.14    
+ 206.E-9  5.       2.11    
+ 206.E-9  5.       2.06    
+ 206.E-9  5.       2.02    
+ 206.E-9  5.       1.98    
+ 206.E-9  5.       1.94    
+ 206.E-9  5.       1.9     
+ 206.E-9  5.       1.87    
+ 206.E-9  5.       1.83    
+ 207.E-9  5.       1.79    
+ 207.E-9  5.       1.76    
+ 207.E-9  5.       1.72    
+ 207.E-9  5.       1.69    
+ 207.E-9  5.       1.65    
+ 207.E-9  5.       1.57    
+ 207.E-9  5.       1.49    
+ 208.E-9  5.       1.33    
+ 208.E-9  5.       1.19    
+ 209.E-9  5.       1.06    
+ 209.E-9  5.       0.894   
+ 210.E-9  5.       0.756   
+ 211.E-9  5.       0.662   
+ 211.E-9  5.       0.578   
+ 212.E-9  5.       0.505   
+ 212.E-9  5.       0.441   
+ 213.E-9  5.       0.386   
+ 213.E-9  5.       0.338   
+ 214.E-9  5.       0.297   
+ 214.E-9  5.       0.262   
+ 215.E-9  5.       0.232   
+ 216.E-9  5.       0.207   
+ 216.E-9  5.       0.186   
+ 217.E-9  5.       0.167   
+ 217.E-9  5.       0.152   
+ 218.E-9  5.       0.139   
+ 218.E-9  5.       0.13    
+ 219.E-9  5.       0.119   
+ 219.E-9  5.       0.113   
+ 220.E-9  5.       0.104   
+ 220.E-9  5.       0.1     
+ 221.E-9  5.       0.0966  
+ 221.E-9  5.       0.0939  
+ 222.E-9  5.       0.0895  
+ 223.E-9  5.       0.088   
+ 223.E-9  5.       0.0853  
+ 224.E-9  5.       0.0818  
+ 224.E-9  5.       0.0802  
+ 225.E-9  5.       0.0788  
+ 227.E-9  5.       0.0765  
+ 228.E-9  5.       0.0754  
+ 229.E-9  5.       0.0745  
+ 231.E-9  5.       0.0745  
+ 232.E-9  5.       0.0738  
+ 233.E-9  5.       0.0738  
+ 234.E-9  5.       0.0739  
+ 236.E-9  5.       0.0755  
+ 238.E-9  5.       0.0749  
+ 240.E-9  5.       0.0756  
+ 242.E-9  5.       0.0761  
+ 244.E-9  5.       0.0772  
+ 247.E-9  5.       0.0784  
+ 251.E-9  5.       0.0796  
+ 254.E-9  5.       0.0803  
+ 259.E-9  5.       0.0822  
+ 269.E-9  5.       0.0836  
+ 285.E-9  5.       0.087   
+ 298.E-9  5.       0.0877  
+ 300.E-9  5.       0.0889  
+ 301.E-9  2.5      0.125   
+ 301.E-9  1.25     0.00475 
+ 301.E-9  700.E-12-0.359   
+ 301.E-9 -860.E-12-0.425   
+ 301.E-9  736.E-12-0.474   
+ 301.E-9 -828.E-12-0.504   
+ 301.E-9  780.E-12-0.532   
+ 301.E-9 -815.E-12-0.571   
+ 301.E-9  810.E-12-0.593   
+ 301.E-9 -808.E-12-0.609   
+ 301.E-9  820.E-12-0.622   
+ 301.E-9 -815.E-12-0.632   
+ 301.E-9  848.E-12-0.643   
+ 301.E-9 -861.E-12-0.651   
+ 301.E-9  923.E-12-0.66    
+ 301.E-9 -987.E-12-0.664   
+ 301.E-9  1.02E-9 -0.67    
+ 301.E-9 -995.E-12-0.673   
+ 301.E-9  979.E-12-0.678   
+ 301.E-9 -943.E-12-0.685   
+ 301.E-9  907.E-12-0.699   
+ 301.E-9 -906.E-12-0.707   
+ 301.E-9  899.E-12-0.718   
+ 301.E-9 -907.E-12-0.724   
+ 301.E-9  906.E-12-0.735   
+ 301.E-9 -914.E-12-0.744   
+ 301.E-9  928.E-12-0.755   
+ 301.E-9 -943.E-12-0.763   
+ 301.E-9  982.E-12-0.784   
+ 301.E-9 -961.E-12-0.82    
+ 301.E-9  989.E-12-0.847   
+ 301.E-9 -982.E-12-0.895   
+ 301.E-9  989.E-12-0.942   
+ 301.E-9 -975.E-12-1.07    
+ 301.E-9  993.E-12-1.17    
+ 301.E-9 -982.E-12-1.36    
+ 302.E-9  988.E-12-1.54    
+ 302.E-9 -984.E-12-1.59    
+ 302.E-9  986.E-12-1.54    
+ 302.E-9 -985.E-12-1.47    
+ 303.E-9  986.E-12-1.41    
+ 303.E-9 -986.E-12-1.35    
+ 303.E-9  987.E-12-1.27    
+ 304.E-9 -987.E-12-1.22    
+ 304.E-9  987.E-12-1.18    
+ 305.E-9 -987.E-12-1.08    
+ 305.E-9  987.E-12-0.864   
+ 305.E-9 -989.E-12-0.854   
+ 305.E-9  990.E-12-0.847   
+ 305.E-9 -994.E-12-0.839   
+ 305.E-9  997.E-12-0.833   
+ 305.E-9 -1.E-9   -0.825   
+ 305.E-9  995.E-12-0.817   
+ 305.E-9 -1.E-9   -0.811   
+ 305.E-9  1.01E-9 -0.803   
+ 305.E-9 -1.E-9   -0.791   
+ 305.E-9  1.01E-9 -0.769   
+ 306.E-9 -1.01E-9 -0.754   
+ 306.E-9  1.E-9   -0.739   
+ 306.E-9 -1.01E-9 -0.711   
+ 306.E-9  1.01E-9 -0.691   
+ 306.E-9 -1.01E-9 -0.668   
+ 306.E-9  1.01E-9 -0.647   
+ 306.E-9 -1.01E-9 -0.625   
+ 306.E-9  1.01E-9 -0.604   
+ 306.E-9 -1.01E-9 -0.567   
+ 306.E-9  1.01E-9 -0.531   
+ 306.E-9 -1.01E-9 -0.496   
+ 306.E-9  1.01E-9 -0.461   
+ 306.E-9 -1.01E-9 -0.404   
+ 307.E-9  1.01E-9 -0.348   
+ 307.E-9 -1.01E-9 -0.244   
+ 307.E-9  1.01E-9 -0.139   
+ 307.E-9 -1.01E-9 -0.0303  
+ 308.E-9  1.01E-9  0.073   
+ 308.E-9 -1.01E-9  0.234   
+ 308.E-9  1.01E-9  0.391   
+ 309.E-9 -1.02E-9  0.549   
+ 309.E-9  1.01E-9  0.776   
+ 310.E-9 -1.02E-9  0.929   
+ 310.E-9  1.01E-9  1.07    
+ 311.E-9 -1.02E-9  1.19    
+ 311.E-9  1.02E-9  1.36    
+ 312.E-9 -1.02E-9  1.52    
+ 313.E-9  1.01E-9  1.65    
+ 314.E-9 -1.02E-9  1.77    
+ 314.E-9  1.02E-9  1.88    
+ 315.E-9 -1.02E-9  1.97    
+ 316.E-9  1.02E-9  2.06    
+ 316.E-9 -1.02E-9  2.14    
+ 317.E-9  1.02E-9  2.21    
+ 318.E-9 -1.02E-9  2.27    
+ 318.E-9  1.02E-9  2.33    
+ 319.E-9 -1.02E-9  2.38    
+ 320.E-9  1.02E-9  2.43    
+ 321.E-9 -1.02E-9  2.47    
+ 321.E-9  1.02E-9  2.51    
+ 323.E-9 -1.02E-9  2.59    
+ 324.E-9  1.02E-9  2.66    
+ 326.E-9 -1.02E-9  2.72    
+ 328.E-9  1.02E-9  2.77    
+ 329.E-9 -1.02E-9  2.81    
+ 332.E-9  1.02E-9  2.86    
+ 336.E-9 -1.02E-9  2.94    
+ 340.E-9  1.02E-9  3.      
+ 345.E-9 -1.02E-9  3.04    
+ 349.E-9  1.02E-9  3.08    
+ 353.E-9 -1.02E-9  3.11    
+ 358.E-9  1.02E-9  3.13    
+ 362.E-9 -1.02E-9  3.15    
+ 366.E-9  1.02E-9  3.17    
+ 371.E-9 -1.02E-9  3.19    
+ 375.E-9  1.02E-9  3.2     
+ 379.E-9 -1.02E-9  3.21    
+ 384.E-9  1.02E-9  3.22    
+ 388.E-9 -1.02E-9  3.23    
+ 392.E-9  1.02E-9  3.24    
+ 397.E-9 -1.02E-9  3.25    
+ 400.E-9  1.02E-9  3.26    
+ 400.E-9  2.5      3.21    
+ 400.E-9  5.       2.5     
+ 401.E-9  5.       2.3     
+ 401.E-9  5.       2.41    
+ 401.E-9  5.       2.41    
+ 401.E-9  5.       2.41    
+ 401.E-9  5.       2.41    
+ 401.E-9  5.       2.41    
+ 401.E-9  5.       2.42    
+ 401.E-9  5.       2.42    
+ 401.E-9  5.       2.42    
+ 401.E-9  5.       2.42    
+ 401.E-9  5.       2.43    
+ 401.E-9  5.       2.44    
+ 401.E-9  5.       2.45    
+ 401.E-9  5.       2.48    
+ 401.E-9  5.       2.54    
+ 401.E-9  5.       2.58    
+ 401.E-9  5.       2.65    
+ 401.E-9  5.       2.71    
+ 402.E-9  5.       2.74    
+ 402.E-9  5.       2.74    
+ 402.E-9  5.       2.73    
+ 402.E-9  5.       2.71    
+ 403.E-9  5.       2.68    
+ 403.E-9  5.       2.7     
+ 404.E-9  5.       2.78    
+ 404.E-9  5.       2.97    
+ 405.E-9  5.       3.25    
+ 405.E-9  5.       3.26    
+ 405.E-9  5.       3.27    
+ 405.E-9  5.       3.28    
+ 405.E-9  5.       3.29    
+ 405.E-9  5.       3.31    
+ 405.E-9  5.       3.33    
+ 405.E-9  5.       3.35    
+ 405.E-9  5.       3.37    
+ 405.E-9  5.       3.39    
+ 405.E-9  5.       3.41    
+ 405.E-9  5.       3.43    
+ 405.E-9  5.       3.45    
+ 405.E-9  5.       3.47    
+ 405.E-9  5.       3.5     
+ 405.E-9  5.       3.54    
+ 405.E-9  5.       3.58    
+ 405.E-9  5.       3.61    
+ 405.E-9  5.       3.67    
+ 406.E-9  5.       3.72    
+ 406.E-9  5.       3.78    
+ 406.E-9  5.       3.87    
+ 406.E-9  5.       3.95    
+ 406.E-9  5.       4.04    
+ 406.E-9  5.       4.2     
+ 407.E-9  5.       4.35    
+ 407.E-9  5.       4.48    
+ 407.E-9  5.       4.59    
+ 408.E-9  5.       4.71    
+ 408.E-9  5.       4.79    
+ 409.E-9  5.       4.85    
+ 409.E-9  5.       4.9     
+ 410.E-9  5.       4.93    
+ 411.E-9  5.       4.95    
+ 412.E-9  5.       4.97    
+ 413.E-9  5.       4.96    
+ 413.E-9  5.       4.96    
+ 414.E-9  5.       4.94    
+ 415.E-9  5.       4.93    
+ 416.E-9  5.       4.92    
+ 417.E-9  5.       4.91    
+ 417.E-9  5.       4.89    
+ 418.E-9  5.       4.88    
+ 419.E-9  5.       4.87    
+ 420.E-9  5.       4.86    
+ 421.E-9  5.       4.84    
+ 421.E-9  5.       4.84    
+ 422.E-9  5.       4.83    
+ 423.E-9  5.       4.82    
+ 424.E-9  5.       4.81    
+ 425.E-9  5.       4.8     
+ 425.E-9  5.       4.79    
+ 426.E-9  5.       4.78    
+ 427.E-9  5.       4.78    
+ 428.E-9  5.       4.77    
+ 429.E-9  5.       4.77    
+ 429.E-9  5.       4.76    
+ 430.E-9  5.       4.76    
+ 431.E-9  5.       4.75    
+ 432.E-9  5.       4.74    
+ 434.E-9  5.       4.74    
+ 435.E-9  5.       4.73    
+ 436.E-9  5.       4.72    
+ 438.E-9  5.       4.72    
+ 439.E-9  5.       4.71    
+ 441.E-9  5.       4.71    
+ 445.E-9  5.       4.69    
+ 449.E-9  5.       4.68    
+ 453.E-9  5.       4.68    
+ 456.E-9  5.       4.67    
+ 463.E-9  5.       4.66    
+ 469.E-9  5.       4.65    
+ 475.E-9  5.       4.65    
+ 481.E-9  5.       4.64    
+ 487.E-9  5.       4.64    
+ 494.E-9  5.       4.63    
+ 500.E-9  5.       4.63    
+ 501.E-9  2.5      4.66    
+ 501.E-9  1.25     4.56    
+ 501.E-9  2.65E-9  4.3     
+ 501.E-9 -2.81E-9  4.25    
+ 501.E-9  2.68E-9  4.22    
+ 501.E-9 -2.78E-9  4.19    
+ 501.E-9  2.72E-9  4.18    
+ 501.E-9 -2.78E-9  4.16    
+ 501.E-9  2.76E-9  4.15    
+ 501.E-9 -2.78E-9  4.13    
+ 501.E-9  2.79E-9  4.12    
+ 501.E-9 -2.8E-9   4.11    
+ 501.E-9  2.85E-9  4.09    
+ 501.E-9 -2.83E-9  4.08    
+ 501.E-9  2.86E-9  4.08    
+ 501.E-9 -2.85E-9  4.07    
+ 501.E-9  2.89E-9  4.06    
+ 501.E-9 -2.9E-9   4.06    
+ 501.E-9  2.96E-9  4.05    
+ 501.E-9 -2.99E-9  4.04    
+ 501.E-9  3.09E-9  4.04    
+ 501.E-9 -3.06E-9  4.03    
+ 501.E-9  3.14E-9  4.03    
+ 501.E-9 -3.08E-9  4.02    
+ 501.E-9  3.13E-9  4.02    
+ 501.E-9 -3.09E-9  4.01    
+ 501.E-9  3.14E-9  4.01    
+ 501.E-9 -3.13E-9  4.      
+ 501.E-9  3.21E-9  3.99    
+ 501.E-9 -3.22E-9  3.99    
+ 501.E-9  3.25E-9  3.98    
+ 501.E-9 -3.22E-9  3.98    
+ 501.E-9  3.23E-9  3.97    
+ 501.E-9 -3.19E-9  3.95    
+ 501.E-9  3.2E-9   3.94    
+ 501.E-9 -3.18E-9  3.92    
+ 501.E-9  3.2E-9   3.88    
+ 501.E-9 -3.19E-9  3.85    
+ 501.E-9  3.21E-9  3.77    
+ 501.E-9 -3.19E-9  3.68    
+ 501.E-9  3.2E-9   3.63    
+ 501.E-9 -3.19E-9  3.63    
+ 502.E-9  3.2E-9   3.73    
+ 502.E-9 -3.2E-9   3.99    
+ 502.E-9  3.2E-9   4.16    
+ 503.E-9 -3.19E-9  4.29    
+ 503.E-9  3.2E-9   4.48    
+ 504.E-9 -3.19E-9  4.55    
+ 504.E-9  3.19E-9  4.59    
+ 504.E-9 -3.19E-9  4.59    
+ 505.E-9  3.19E-9  4.6     
+ 505.E-9 -3.19E-9  4.63    
+ 505.E-9  3.19E-9  4.63    
+ 505.E-9 -3.19E-9  4.62    
+ 505.E-9  3.19E-9  4.62    
+ 505.E-9 -3.18E-9  4.62    
+ 505.E-9  3.19E-9  4.62    
+ 505.E-9 -3.18E-9  4.62    
+ 505.E-9  3.18E-9  4.62    
+ 506.E-9 -3.19E-9  4.62    
+ 506.E-9  3.18E-9  4.62    
+ 506.E-9 -3.18E-9  4.61    
+ 506.E-9  3.18E-9  4.61    
+ 506.E-9 -3.18E-9  4.61    
+ 506.E-9  3.18E-9  4.61    
+ 506.E-9 -3.17E-9  4.6     
+ 506.E-9  3.17E-9  4.6     
+ 506.E-9 -3.17E-9  4.6     
+ 506.E-9  3.17E-9  4.6     
+ 506.E-9 -3.16E-9  4.59    
+ 506.E-9  3.17E-9  4.59    
+ 506.E-9 -3.16E-9  4.59    
+ 506.E-9  3.16E-9  4.59    
+ 506.E-9 -3.17E-9  4.58    
+ 506.E-9  3.16E-9  4.58    
+ 506.E-9 -3.16E-9  4.58    
+ 506.E-9  3.16E-9  4.58    
+ 506.E-9 -3.16E-9  4.57    
+ 506.E-9  3.16E-9  4.57    
+ 506.E-9 -3.16E-9  4.57    
+ 507.E-9  3.16E-9  4.56    
+ 507.E-9 -3.16E-9  4.55    
+ 507.E-9  3.16E-9  4.55    
+ 507.E-9 -3.16E-9  4.54    
+ 507.E-9  3.16E-9  4.53    
+ 507.E-9 -3.16E-9  4.52    
+ 507.E-9  3.16E-9  4.52    
+ 508.E-9 -3.15E-9  4.5     
+ 508.E-9  3.16E-9  4.49    
+ 508.E-9 -3.15E-9  4.49    
+ 508.E-9  3.15E-9  4.48    
+ 508.E-9 -3.15E-9  4.47    
+ 508.E-9  3.15E-9  4.47    
+ 509.E-9 -3.15E-9  4.47    
+ 509.E-9  3.15E-9  4.47    
+ 509.E-9 -3.15E-9  4.46    
+ 509.E-9  3.15E-9  4.46    
+ 509.E-9 -3.15E-9  4.46    
+ 510.E-9  3.15E-9  4.47    
+ 510.E-9 -3.15E-9  4.47    
+ 510.E-9  3.15E-9  4.47    
+ 510.E-9 -3.15E-9  4.47    
+ 510.E-9  3.15E-9  4.48    
+ 511.E-9 -3.15E-9  4.48    
+ 511.E-9  3.15E-9  4.49    
+ 511.E-9 -3.15E-9  4.49    
+ 511.E-9  3.15E-9  4.5     
+ 511.E-9 -3.14E-9  4.5     
+ 511.E-9  3.15E-9  4.51    
+ 512.E-9 -3.15E-9  4.51    
+ 512.E-9  3.15E-9  4.52    
+ 512.E-9 -3.15E-9  4.53    
+ 512.E-9  3.15E-9  4.53    
+ 512.E-9 -3.14E-9  4.54    
+ 513.E-9  3.14E-9  4.55    
+ 513.E-9 -3.14E-9  4.55    
+ 513.E-9  3.14E-9  4.56    
+ 513.E-9 -3.14E-9  4.57    
+ 513.E-9  3.14E-9  4.59    
+ 514.E-9 -3.14E-9  4.6     
+ 514.E-9  3.14E-9  4.61    
+ 514.E-9 -3.14E-9  4.62    
+ 515.E-9  3.14E-9  4.63    
+ 515.E-9 -3.14E-9  4.64    
+ 515.E-9  3.14E-9  4.65    
+ 515.E-9 -3.14E-9  4.66    
+ 516.E-9  3.14E-9  4.67    
+ 516.E-9 -3.14E-9  4.69    
+ 517.E-9  3.14E-9  4.7     
+ 517.E-9 -3.14E-9  4.72    
+ 518.E-9  3.14E-9  4.73    
+ 519.E-9 -3.14E-9  4.75    
+ 519.E-9  3.14E-9  4.77    
+ 521.E-9 -3.14E-9  4.8     
+ 523.E-9  3.14E-9  4.84    
+ 525.E-9 -3.14E-9  4.87    
+ 528.E-9  3.14E-9  4.89    
+ 530.E-9 -3.14E-9  4.91    
+ 532.E-9  3.14E-9  4.93    
+ 535.E-9 -3.14E-9  4.94    
+ 537.E-9  3.14E-9  4.94    
+ 539.E-9 -3.14E-9  4.95    
+ 541.E-9  3.14E-9  4.96    
+ 544.E-9 -3.14E-9  4.96    
+ 546.E-9  3.14E-9  4.96    
+ 548.E-9 -3.14E-9  4.97    
+ 550.E-9  3.14E-9  4.97    
+ 553.E-9 -3.14E-9  4.97    
+ 556.E-9  3.14E-9  4.98    
+ 560.E-9 -3.14E-9  4.98    
+ 563.E-9  3.14E-9  4.98    
+ 567.E-9 -3.14E-9  4.98    
+ 570.E-9  3.14E-9  4.98    
+ 573.E-9 -3.14E-9  4.99    
+ 577.E-9  3.14E-9  4.99    
+ 580.E-9 -3.14E-9  4.99    
+ 584.E-9  3.14E-9  4.99    
+ 589.E-9 -3.14E-9  4.99    
+ 595.E-9  3.14E-9  4.99    
+ 600.E-9 -3.14E-9  4.99    
+ 600.E-9  2.5      4.96    
+ 600.E-9  5.       4.41    
+ 601.E-9  5.       4.22    
+ 601.E-9  5.       4.32    
+ 601.E-9  5.       4.32    
+ 601.E-9  5.       4.32    
+ 601.E-9  5.       4.32    
+ 601.E-9  5.       4.32    
+ 601.E-9  5.       4.32    
+ 601.E-9  5.       4.32    
+ 601.E-9  5.       4.33    
+ 601.E-9  5.       4.33    
+ 601.E-9  5.       4.34    
+ 601.E-9  5.       4.36    
+ 601.E-9  5.       4.39    
+ 601.E-9  5.       4.42    
+ 601.E-9  5.       4.45    
+ 602.E-9  5.       4.4     
+ 602.E-9  5.       4.31    
+ 602.E-9  5.       4.2     
+ 602.E-9  5.       4.08    
+ 603.E-9  5.       3.86    
+ 603.E-9  5.       3.62    
+ 604.E-9  5.       3.37    
+ 604.E-9  5.       2.92    
+ 605.E-9  5.       2.61    
+ 605.E-9  5.       2.59    
+ 605.E-9  5.       2.57    
+ 605.E-9  5.       2.55    
+ 605.E-9  5.       2.53    
+ 605.E-9  5.       2.52    
+ 605.E-9  5.       2.49    
+ 605.E-9  5.       2.46    
+ 605.E-9  5.       2.44    
+ 605.E-9  5.       2.42    
+ 605.E-9  5.       2.39    
+ 605.E-9  5.       2.36    
+ 605.E-9  5.       2.32    
+ 605.E-9  5.       2.29    
+ 605.E-9  5.       2.26    
+ 605.E-9  5.       2.23    
+ 605.E-9  5.       2.2     
+ 606.E-9  5.       2.17    
+ 606.E-9  5.       2.14    
+ 606.E-9  5.       2.11    
+ 606.E-9  5.       2.08    
+ 606.E-9  5.       2.05    
+ 606.E-9  5.       2.03    
+ 606.E-9  5.       2.      
+ 606.E-9  5.       1.98    
+ 606.E-9  5.       1.95    
+ 606.E-9  5.       1.92    
+ 606.E-9  5.       1.9     
+ 606.E-9  5.       1.88    
+ 606.E-9  5.       1.85    
+ 606.E-9  5.       1.83    
+ 606.E-9  5.       1.8     
+ 607.E-9  5.       1.78    
+ 607.E-9  5.       1.76    
+ 607.E-9  5.       1.72    
+ 607.E-9  5.       1.68    
+ 607.E-9  5.       1.64    
+ 607.E-9  5.       1.6     
+ 607.E-9  5.       1.56    
+ 607.E-9  5.       1.52    
+ 608.E-9  5.       1.43    
+ 608.E-9  5.       1.37    
+ 608.E-9  5.       1.3     
+ 608.E-9  5.       1.24    
+ 608.E-9  5.       1.18    
+ 609.E-9  5.       1.12    
+ 609.E-9  5.       1.06    
+ 609.E-9  5.       1.02    
+ 609.E-9  5.       0.973   
+ 609.E-9  5.       0.932   
+ 609.E-9  5.       0.893   
+ 610.E-9  5.       0.854   
+ 610.E-9  5.       0.817   
+ 610.E-9  5.       0.781   
+ 610.E-9  5.       0.746   
+ 610.E-9  5.       0.712   
+ 611.E-9  5.       0.68    
+ 611.E-9  5.       0.648   
+ 611.E-9  5.       0.619   
+ 611.E-9  5.       0.59    
+ 611.E-9  5.       0.564   
+ 612.E-9  5.       0.537   
+ 612.E-9  5.       0.513   
+ 612.E-9  5.       0.489   
+ 612.E-9  5.       0.467   
+ 612.E-9  5.       0.445   
+ 612.E-9  5.       0.425   
+ 613.E-9  5.       0.406   
+ 613.E-9  5.       0.387   
+ 613.E-9  5.       0.37    
+ 613.E-9  5.       0.353   
+ 613.E-9  5.       0.336   
+ 614.E-9  5.       0.3     
+ 614.E-9  5.       0.275   
+ 615.E-9  5.       0.253   
+ 615.E-9  5.       0.218   
+ 616.E-9  5.       0.19    
+ 617.E-9  5.       0.168   
+ 618.E-9  5.       0.131   
+ 619.E-9  5.       0.108   
+ 621.E-9  5.       0.0939  
+ 624.E-9  5.       0.0796  
+ 627.E-9  5.       0.0748  
+ 633.E-9  5.       0.0746  
+ 638.E-9  5.       0.0748  
+ 644.E-9  5.       0.0768  
+ 650.E-9  5.       0.0787  
+ 659.E-9  5.       0.0811  
+ 665.E-9  5.       0.0833  
+ 672.E-9  5.       0.0841  
+ 678.E-9  5.       0.0856  
+ 685.E-9  5.       0.0864  
+ 692.E-9  5.       0.0874  
+ 698.E-9  5.       0.0882  
+ 700.E-9  5.       0.0882  
+ 701.E-9  2.5      0.126   
+ 701.E-9  1.25     0.00505 
+ 701.E-9  4.3E-9  -0.358   
+ 701.E-9 -4.46E-9 -0.41    
+ 701.E-9  4.33E-9 -0.449   
+ 701.E-9 -4.45E-9 -0.475   
+ 701.E-9  4.36E-9 -0.499   
+ 701.E-9 -4.4E-9  -0.54    
+ 701.E-9  4.37E-9 -0.573   
+ 701.E-9 -4.37E-9 -0.595   
+ 701.E-9  4.38E-9 -0.61    
+ 701.E-9 -4.37E-9 -0.624   
+ 701.E-9  4.37E-9 -0.633   
+ 701.E-9 -4.34E-9 -0.644   
+ 701.E-9  4.32E-9 -0.651   
+ 701.E-9 -4.26E-9 -0.662   
+ 701.E-9  4.21E-9 -0.668   
+ 701.E-9 -4.21E-9 -0.675   
+ 701.E-9  4.22E-9 -0.682   
+ 701.E-9 -4.22E-9 -0.689   
+ 701.E-9  4.22E-9 -0.695   
+ 701.E-9 -4.2E-9  -0.702   
+ 701.E-9  4.19E-9 -0.708   
+ 701.E-9 -4.17E-9 -0.716   
+ 701.E-9  4.11E-9 -0.721   
+ 701.E-9 -4.08E-9 -0.725   
+ 701.E-9  4.11E-9 -0.728   
+ 701.E-9 -4.12E-9 -0.732   
+ 701.E-9  4.15E-9 -0.744   
+ 701.E-9 -4.17E-9 -0.757   
+ 701.E-9  4.17E-9 -0.771   
+ 701.E-9 -4.17E-9 -0.786   
+ 701.E-9  4.17E-9 -0.808   
+ 701.E-9 -4.17E-9 -0.846   
+ 701.E-9  4.17E-9 -0.883   
+ 701.E-9 -4.16E-9 -0.957   
+ 701.E-9  4.17E-9 -1.12    
+ 701.E-9 -4.16E-9 -1.25    
+ 701.E-9  4.17E-9 -1.44    
+ 702.E-9 -4.16E-9 -1.57    
+ 702.E-9  4.17E-9 -1.57    
+ 702.E-9 -4.17E-9 -1.51    
+ 702.E-9  4.17E-9 -1.46    
+ 703.E-9 -4.17E-9 -1.4     
+ 703.E-9  4.17E-9 -1.35    
+ 703.E-9 -4.17E-9 -1.26    
+ 704.E-9  4.17E-9 -1.2     
+ 705.E-9 -4.17E-9 -1.08    
+ 705.E-9  4.17E-9 -0.812   
+ 705.E-9 -4.17E-9 -0.804   
+ 705.E-9  4.17E-9 -0.799   
+ 705.E-9 -4.18E-9 -0.796   
+ 705.E-9  4.18E-9 -0.795   
+ 705.E-9 -4.17E-9 -0.79    
+ 705.E-9  4.18E-9 -0.787   
+ 705.E-9 -4.18E-9 -0.784   
+ 705.E-9  4.18E-9 -0.779   
+ 705.E-9 -4.18E-9 -0.775   
+ 705.E-9  4.18E-9 -0.77    
+ 705.E-9 -4.19E-9 -0.763   
+ 705.E-9  4.18E-9 -0.754   
+ 705.E-9 -4.19E-9 -0.742   
+ 706.E-9  4.19E-9 -0.73    
+ 706.E-9 -4.19E-9 -0.716   
+ 706.E-9  4.19E-9 -0.694   
+ 706.E-9 -4.19E-9 -0.673   
+ 706.E-9  4.19E-9 -0.652   
+ 706.E-9 -4.19E-9 -0.611   
+ 706.E-9  4.19E-9 -0.569   
+ 706.E-9 -4.19E-9 -0.528   
+ 706.E-9  4.19E-9 -0.486   
+ 706.E-9 -4.19E-9 -0.388   
+ 707.E-9  4.19E-9 -0.289   
+ 707.E-9 -4.19E-9 -0.19    
+ 707.E-9  4.19E-9  0.0359  
+ 708.E-9 -4.19E-9  0.264   
+ 709.E-9  4.19E-9  0.489   
+ 709.E-9 -4.19E-9  0.707   
+ 710.E-9  4.19E-9  1.05    
+ 711.E-9 -4.19E-9  1.21    
+ 711.E-9  4.19E-9  1.35    
+ 712.E-9 -4.19E-9  1.48    
+ 712.E-9  4.19E-9  1.59    
+ 713.E-9 -4.19E-9  1.7     
+ 714.E-9  4.19E-9  1.79    
+ 714.E-9 -4.19E-9  1.88    
+ 715.E-9  4.19E-9  1.96    
+ 715.E-9 -4.19E-9  2.03    
+ 716.E-9  4.19E-9  2.1     
+ 717.E-9 -4.19E-9  2.16    
+ 717.E-9  4.19E-9  2.22    
+ 718.E-9 -4.19E-9  2.27    
+ 718.E-9  4.19E-9  2.32    
+ 719.E-9 -4.19E-9  2.36    
+ 719.E-9  4.19E-9  2.4     
+ 720.E-9 -4.2E-9   2.46    
+ 721.E-9  4.19E-9  2.51    
+ 723.E-9 -4.19E-9  2.62    
+ 725.E-9  4.19E-9  2.7     
+ 728.E-9 -4.2E-9   2.77    
+ 730.E-9  4.2E-9   2.83    
+ 736.E-9 -4.2E-9   2.94    
+ 740.E-9  4.2E-9   3.      
+ 745.E-9 -4.2E-9   3.04    
+ 749.E-9  4.2E-9   3.08    
+ 754.E-9 -4.2E-9   3.11    
+ 758.E-9  4.2E-9   3.13    
+ 763.E-9 -4.2E-9   3.16    
+ 767.E-9  4.2E-9   3.17    
+ 772.E-9 -4.2E-9   3.19    
+ 776.E-9  4.2E-9   3.2     
+ 780.E-9 -4.19E-9  3.22    
+ 785.E-9  4.2E-9   3.23    
+ 789.E-9 -4.2E-9   3.24    
+ 794.E-9  4.2E-9   3.25    
+ 798.E-9 -4.2E-9   3.25    
+ 800.E-9  4.19E-9  3.26    
+ 800.E-9  2.5      3.21    
+ 800.E-9  5.       2.5     
+ 801.E-9  5.       2.31    
+ 801.E-9  5.       2.5     
+ 801.E-9  5.       2.5     
+ 801.E-9  5.       2.5     
+ 801.E-9  5.       2.51    
+ 801.E-9  5.       2.51    
+ 801.E-9  5.       2.5     
+ 801.E-9  5.       2.51    
+ 801.E-9  5.       2.52    
+ 801.E-9  5.       2.54    
+ 801.E-9  5.       2.56    
+ 801.E-9  5.       2.6     
+ 801.E-9  5.       2.65    
+ 801.E-9  5.       2.69    
+ 801.E-9  5.       2.74    
+ 802.E-9  5.       2.76    
+ 802.E-9  5.       2.77    
+ 802.E-9  5.       2.76    
+ 802.E-9  5.       2.75    
+ 803.E-9  5.       2.72    
+ 803.E-9  5.       2.71    
+ 803.E-9  5.       2.72    
+ 804.E-9  5.       2.8     
+ 804.E-9  5.       3.01    
+ 805.E-9  5.       3.32    
+ 805.E-9  5.       3.33    
+ 805.E-9  5.       3.34    
+ 805.E-9  5.       3.36    
+ 805.E-9  5.       3.37    
+ 805.E-9  5.       3.38    
+ 805.E-9  5.       3.39    
+ 805.E-9  5.       3.41    
+ 805.E-9  5.       3.42    
+ 805.E-9  5.       3.44    
+ 805.E-9  5.       3.46    
+ 805.E-9  5.       3.49    
+ 805.E-9  5.       3.52    
+ 805.E-9  5.       3.55    
+ 805.E-9  5.       3.6     
+ 805.E-9  5.       3.64    
+ 805.E-9  5.       3.68    
+ 805.E-9  5.       3.71    
+ 805.E-9  5.       3.75    
+ 806.E-9  5.       3.78    
+ 806.E-9  5.       3.84    
+ 806.E-9  5.       3.9     
+ 806.E-9  5.       3.99    
+ 806.E-9  5.       4.07    
+ 806.E-9  5.       4.15    
+ 807.E-9  5.       4.27    
+ 807.E-9  5.       4.39    
+ 807.E-9  5.       4.48    
+ 807.E-9  5.       4.57    
+ 808.E-9  5.       4.64    
+ 808.E-9  5.       4.73    
+ 808.E-9  5.       4.79    
+ 809.E-9  5.       4.85    
+ 809.E-9  5.       4.89    
+ 810.E-9  5.       4.94    
+ 811.E-9  5.       4.95    
+ 811.E-9  5.       4.96    
+ 812.E-9  5.       4.97    
+ 812.E-9  5.       4.97    
+ 812.E-9  5.       4.96    
+ 813.E-9  5.       4.96    
+ 813.E-9  5.       4.96    
+ 814.E-9  5.       4.95    
+ 814.E-9  5.       4.94    
+ 815.E-9  5.       4.93    
+ 815.E-9  5.       4.93    
+ 816.E-9  5.       4.92    
+ 816.E-9  5.       4.91    
+ 817.E-9  5.       4.9     
+ 817.E-9  5.       4.9     
+ 818.E-9  5.       4.89    
+ 818.E-9  5.       4.87    
+ 820.E-9  5.       4.86    
+ 821.E-9  5.       4.84    
+ 824.E-9  5.       4.81    
+ 826.E-9  5.       4.78    
+ 828.E-9  5.       4.77    
+ 831.E-9  5.       4.75    
+ 835.E-9  5.       4.73    
+ 839.E-9  5.       4.71    
+ 843.E-9  5.       4.7     
+ 847.E-9  5.       4.69    
+ 851.E-9  5.       4.68    
+ 856.E-9  5.       4.67    
+ 862.E-9  5.       4.66    
+ 868.E-9  5.       4.65    
+ 878.E-9  5.       4.64    
+ 887.E-9  5.       4.64    
+ 896.E-9  5.       4.63    
+ 900.E-9  5.       4.63    
+ 901.E-9  2.5      4.66    
+ 901.E-9  1.25     4.56    
+ 901.E-9 -3.04E-9  4.3     
+ 901.E-9  2.87E-9  4.26    
+ 901.E-9 -3.01E-9  4.23    
+ 901.E-9  2.89E-9  4.21    
+ 901.E-9 -2.99E-9  4.2     
+ 901.E-9  2.93E-9  4.16    
+ 901.E-9 -2.94E-9  4.13    
+ 901.E-9  2.95E-9  4.11    
+ 901.E-9 -2.91E-9  4.1     
+ 901.E-9  2.92E-9  4.09    
+ 901.E-9 -2.87E-9  4.08    
+ 901.E-9  2.86E-9  4.07    
+ 901.E-9 -2.85E-9  4.06    
+ 901.E-9  2.86E-9  4.05    
+ 901.E-9 -2.84E-9  4.04    
+ 901.E-9  2.87E-9  4.03    
+ 901.E-9 -2.86E-9  4.01    
+ 901.E-9  2.92E-9  4.      
+ 901.E-9 -2.94E-9  4.      
+ 901.E-9  2.95E-9  3.99    
+ 901.E-9 -2.93E-9  3.99    
+ 901.E-9  2.94E-9  3.98    
+ 901.E-9 -2.93E-9  3.97    
+ 901.E-9  2.94E-9  3.96    
+ 901.E-9 -2.91E-9  3.94    
+ 901.E-9  2.93E-9  3.9     
+ 901.E-9 -2.91E-9  3.88    
+ 901.E-9  2.93E-9  3.85    
+ 901.E-9 -2.92E-9  3.79    
+ 901.E-9  2.93E-9  3.7     
+ 901.E-9 -2.92E-9  3.62    
+ 901.E-9  2.93E-9  3.63    
+ 902.E-9 -2.92E-9  3.85    
+ 902.E-9  2.92E-9  4.1     
+ 903.E-9 -2.92E-9  4.29    
+ 903.E-9  2.92E-9  4.42    
+ 903.E-9 -2.92E-9  4.51    
+ 904.E-9  2.92E-9  4.58    
+ 904.E-9 -2.92E-9  4.59    
+ 905.E-9  2.92E-9  4.6     
+ 906.E-9 -2.92E-9  4.61    
+ 906.E-9  2.93E-9  4.61    
+ 906.E-9 -2.93E-9  4.61    
+ 906.E-9  2.93E-9  4.61    
+ 906.E-9 -2.93E-9  4.6     
+ 906.E-9  2.93E-9  4.6     
+ 906.E-9 -2.93E-9  4.6     
+ 906.E-9  2.93E-9  4.6     
+ 906.E-9 -2.93E-9  4.6     
+ 906.E-9  2.94E-9  4.59    
+ 906.E-9 -2.93E-9  4.59    
+ 906.E-9  2.94E-9  4.59    
+ 906.E-9 -2.94E-9  4.59    
+ 906.E-9  2.93E-9  4.58    
+ 906.E-9 -2.93E-9  4.58    
+ 906.E-9  2.93E-9  4.57    
+ 907.E-9 -2.93E-9  4.56    
+ 907.E-9  2.93E-9  4.55    
+ 907.E-9 -2.93E-9  4.53    
+ 907.E-9  2.94E-9  4.51    
+ 908.E-9 -2.94E-9  4.49    
+ 908.E-9  2.94E-9  4.48    
+ 908.E-9 -2.94E-9  4.47    
+ 908.E-9  2.94E-9  4.46    
+ 909.E-9 -2.94E-9  4.46    
+ 909.E-9  2.94E-9  4.46    
+ 909.E-9 -2.94E-9  4.46    
+ 910.E-9  2.94E-9  4.46    
+ 910.E-9 -2.94E-9  4.47    
+ 911.E-9  2.94E-9  4.48    
+ 911.E-9 -2.94E-9  4.49    
+ 911.E-9  2.94E-9  4.5     
+ 912.E-9 -2.94E-9  4.52    
+ 912.E-9  2.94E-9  4.54    
+ 913.E-9 -2.94E-9  4.56    
+ 913.E-9  2.94E-9  4.57    
+ 914.E-9 -2.94E-9  4.59    
+ 914.E-9  2.94E-9  4.61    
+ 914.E-9 -2.94E-9  4.62    
+ 915.E-9  2.94E-9  4.64    
+ 915.E-9 -2.94E-9  4.66    
+ 916.E-9  2.94E-9  4.67    
+ 916.E-9 -2.94E-9  4.69    
+ 917.E-9  2.94E-9  4.7     
+ 917.E-9 -2.94E-9  4.71    
+ 918.E-9  2.94E-9  4.72    
+ 918.E-9 -2.94E-9  4.74    
+ 918.E-9  2.94E-9  4.75    
+ 919.E-9 -2.94E-9  4.76    
+ 919.E-9  2.94E-9  4.77    
+ 920.E-9 -2.94E-9  4.78    
+ 920.E-9  2.94E-9  4.79    
+ 921.E-9 -2.94E-9  4.8     
+ 921.E-9  2.94E-9  4.81    
+ 922.E-9 -2.94E-9  4.81    
+ 922.E-9  2.94E-9  4.83    
+ 924.E-9 -2.94E-9  4.85    
+ 925.E-9  2.94E-9  4.86    
+ 925.E-9 -2.94E-9  4.87    
+ 927.E-9  2.94E-9  4.89    
+ 928.E-9 -2.94E-9  4.9     
+ 930.E-9  2.94E-9  4.91    
+ 931.E-9 -2.94E-9  4.92    
+ 933.E-9  2.94E-9  4.93    
+ 934.E-9 -2.94E-9  4.93    
+ 936.E-9  2.94E-9  4.94    
+ 937.E-9 -2.94E-9  4.95    
+ 939.E-9  2.94E-9  4.95    
+ 941.E-9 -2.94E-9  4.95    
+ 943.E-9  2.94E-9  4.96    
+ 948.E-9 -2.94E-9  4.97    
+ 952.E-9  2.94E-9  4.97    
+ 956.E-9 -2.94E-9  4.98    
+ 961.E-9  2.94E-9  4.98    
+ 969.E-9 -2.94E-9  4.98    
+ 984.E-9  2.94E-9  4.99    
+ 992.E-9 -2.94E-9  4.99    
+ 1.E-6    2.94E-9  4.99    

@@ -32,12 +32,21 @@
 /*--------------------------------------------------------------------------*/
 namespace {
 /*--------------------------------------------------------------------------*/
+std::string directory = GNUCAP_GEDA_PKGINCLUDEDIR;
+/*--------------------------------------------------------------------------*/
+class CMD_SYMBOLPATH : public CMD {
+public:
+  void do_it(CS& cmd, CARD_LIST* Scope) { untested();
+    cmd >> directory;
+  }
+}p1;
+DISPATCHER<CMD>::INSTALL d1(&command_dispatcher, "set_includepath", &p1);
+/*--------------------------------------------------------------------------*/
 class CMD_INCLUDE : public CMD {
 public:
   void do_it(CS& cmd, CARD_LIST* Scope)
   { untested();
     unsigned here = cmd.cursor();
-    std::string directory = GNUCAP_GEDA_PKGINCLUDEDIR;
     try { untested();
       std::string file_name;
       cmd >> file_name;

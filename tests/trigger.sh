@@ -1,0 +1,13 @@
+#!/bin/sh -x
+
+what=trigger
+
+export LD_LIBRARY_PATH=${PWD}/../src/.libs:${LD_LIBARY_PATH}
+
+cp -r $srcdir/../examples/$what .
+chmod -R ug+w $what
+cp -r $srcdir/../include/*.v $what
+(cd $what; gnucap -a lang_geda.so -c set_includepath\ . transient.gc) | tail -n +20 > $what.out
+cat $what/tr.out >> $what.out
+
+diff $what.out $srcdir/ref/$what.out

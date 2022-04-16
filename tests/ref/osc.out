@@ -1,0 +1,585 @@
+>>>>>simulator language=verilog 
+>>>>>module CAPACITOR(1 2); 
+>>>>>parameter value=1; 
+>>>>>hidemodule CAPACITOR 
+>>>>>module POLARIZED_CAPACITOR(p n); 
+>>>>>hidemodule POLARIZED_CAPACITOR 
+>>>>>module RESISTOR(1 2); 
+>>>>>parameter value=1; 
+>>>>>hidemodule RESISTOR 
+>>>>>module BATTERY(n p); 
+>>>>>parameter value=1; 
+>>>>>hidemodule BATTERY 
+>>>>>module VOLTAGE_SOURCE(1 2); 
+>>>>>parameter value=1; 
+>>>>>hidemodule VOLTAGE_SOURCE 
+>>>>>module CURRENT_SOURCE(1 2); 
+>>>>>parameter value=1; 
+>>>>>hidemodule CURRENT_SOURCE 
+>>>>>module BC547(1 2 3 4); 
+>>>>>hidemodule BC557 
+>>>>>module TRANSFORMER(1 2 3 4 5 6 7); 
+>>>>>hidemodule TRANSFORMER 
+>>>>>module NMOS_TRANSISTOR(D G S B); 
+>>>>>paramset cmosn_local nmos; 
+>>>>>parameter l 
+>>>>>parameter w 
+>>>>>hidemodule NMOS_TRANSISTOR 
+>>>>>module PMOS_TRANSISTOR(D G S B); 
+>>>>>paramset local_cmosp pmos; 
+>>>>>parameter l 
+>>>>>parameter w 
+>>>>>hidemodule PMOS_TRANSISTOR 
+>>>>>module NPN_TRANSISTOR(C B E); 
+>>>>>hidemodule NPN_TRANSISTOR 
+>>>>>module LED(CATHODE, ANODE); 
+>>>>>hidemodule LED 
+>>>>>simulator lang=acs 
+>>>>>`gedalib spice.v 
+>>>>>simulator language=verilog 
+>>>>>module SPICE-VC-switch(1 2 3 4); 
+>>>>>parameter ron=1; 
+>>>>>parameter roff=1e12; 
+>>>>>parameter vt=0; 
+>>>>>parameter vh=1; 
+>>>>>paramset sss sw; 
+>>>>>hidemodule SPICE-VC-switch 
+>>>>>simulator lang=spice 
+>>>>>.options noinsensitive 
+>>>>>.subckt SPICE-vcvs(1 2 3 4); 
+>>>>>.parameter value=1 
+>>>>>.parameter ac=1 
+>>>>>.subckt vsin 1 2 
+>>>>>.parameter amplitude=1 
+>>>>>.parameter frequency=5e6 
+>>>>>.parameter ac=1 
+>>>>>.simulator lang=acs 
+>>>>>hidemodule SPICE-vcvs 
+>>>>>hidemodule vsin 
+>>>>>verilog 
+>>>>>geda "osc.sch" module device="myosc" 
+reading file osc.sch
+>pi>
+>pi2>v 20130925 2 
+>pi>v 20130925 2 
+>pi2>C 40000 40000 0 0 0 title-B.sym 
+>pi>T 50100 40700 9 10 1 0 0 0 1 
+>pi2>T 50100 40700 9 10 1 0 0 0 1 
+>pi>T 50100 40700 9 10 1 0 0 0 1 
+>pi2>simple oscillator 
+>pi>simple oscillator 
+>pi2>C 42300 47200 1 270 0 voltage-3.sym 
+>dev>VOLTAGE_SOURCE
+>dev>VOLTAGE_SOURCE
+>inst>} 
+>dev>VOLTAGE_SOURCE
+>pi>} 
+>pi2>} 
+>inst>} 
+>pi>} 
+>pi2>} 
+>inst>} 
+>pi>} 
+>pi2>N 42500 45000 42500 46300 4 
+>inst>N 42500 45000 42500 46300 4 
+>pi>N 42500 48000 42500 47200 4 
+>pi2>N 42500 48000 42500 47200 4 
+>inst>N 42500 48000 42500 47200 4 
+>pi>N 42500 48000 42500 47200 4 
+>pi2>N 42500 48000 42500 47200 4 
+>inst>N 42500 48000 42500 47200 4 
+>pi>T 53900 40400 9 10 1 0 0 0 1 
+>pi2>T 53900 40400 9 10 1 0 0 0 1 
+>inst>T 53900 40400 9 10 1 0 0 0 1 
+>pi>T 53900 40400 9 10 1 0 0 0 1 
+>pi2>T 53900 40400 9 10 1 0 0 0 1 
+>pi>T 53900 40400 9 10 1 0 0 0 1 
+>pi2>0 
+>pi>0 
+>pi2>T 53900 40100 9 10 1 0 0 0 1 
+>pi>T 53900 40100 9 10 1 0 0 0 1 
+>pi2>Felix 
+>pi>Felix 
+>pi2>C 42400 44700 1 0 0 gnd-1.sym 
+>dev>rail
+>inst>C 48200 45600 1 90 0 capacitor-1.sym 
+>dev>rail
+>pi>C 48200 45600 1 90 0 capacitor-1.sym 
+>pi2>C 48200 45600 1 90 0 capacitor-1.sym 
+>dev>CAPACITOR
+>dev>CAPACITOR
+>inst>} 
+>dev>CAPACITOR
+>pi>} 
+>pi2>} 
+>inst>} 
+>pi>} 
+>pi2>} 
+>inst>} 
+>pi>} 
+>pi2>C 47900 44700 1 0 0 gnd-1.sym 
+>dev>rail
+>inst>N 48000 45000 48000 45600 4 
+>dev>rail
+>pi>N 48000 45000 48000 45600 4 
+>pi2>N 48000 45000 48000 45600 4 
+>inst>N 48000 45000 48000 45600 4 
+>pi>N 48000 45000 48000 45600 4 
+>pi2>N 48000 45000 48000 45600 4 
+>inst>N 48000 45000 48000 45600 4 
+>pi>N 48000 46500 48000 48000 4 
+>pi2>N 48000 46500 48000 48000 4 
+>inst>N 48000 46500 48000 48000 4 
+>pi>C 44800 46100 1 0 0 spice-vc-switch-1.sym 
+>pi2>C 44800 46100 1 0 0 spice-vc-switch-1.sym 
+>inst>C 44800 46100 1 0 0 spice-vc-switch-1.sym 
+>pi>C 44800 46100 1 0 0 spice-vc-switch-1.sym 
+>pi2>C 44800 46100 1 0 0 spice-vc-switch-1.sym 
+>dev>SPICE-VC-switch
+>dev>SPICE-VC-switch
+>inst>} 
+>dev>SPICE-VC-switch
+>pi>} 
+>pi2>} 
+>inst>} 
+>pi>} 
+>pi2>} 
+>inst>} 
+>pi>} 
+>pi2>} 
+>inst>} 
+>pi>} 
+>pi2>} 
+>inst>} 
+>pi>} 
+>pi2>N 45000 47100 44500 47100 4 
+>inst>N 45000 47100 44500 47100 4 
+>pi>N 44500 47100 44500 48000 4 
+>pi2>N 44500 47100 44500 48000 4 
+>inst>N 44500 47100 44500 48000 4 
+>pi>N 44500 47100 44500 48000 4 
+>pi2>N 44500 47100 44500 48000 4 
+>inst>N 44500 47100 44500 48000 4 
+>pi>N 43900 48000 48000 48000 4 
+>pi2>N 43900 48000 48000 48000 4 
+>inst>N 43900 48000 48000 48000 4 
+>pi>N 43900 48000 48000 48000 4 
+>pi2>N 43900 48000 48000 48000 4 
+>inst>N 43900 48000 48000 48000 4 
+>pi>C 44400 44700 1 0 0 gnd-1.sym 
+>pi2>C 44400 44700 1 0 0 gnd-1.sym 
+>inst>C 44400 44700 1 0 0 gnd-1.sym 
+>pi>C 44400 44700 1 0 0 gnd-1.sym 
+>pi2>C 44400 44700 1 0 0 gnd-1.sym 
+>inst>C 44400 44700 1 0 0 gnd-1.sym 
+>pi>C 44400 44700 1 0 0 gnd-1.sym 
+>pi2>C 44400 44700 1 0 0 gnd-1.sym 
+>dev>rail
+>inst>N 44500 45000 44500 46500 4 
+>dev>rail
+>pi>N 44500 45000 44500 46500 4 
+>pi2>N 44500 45000 44500 46500 4 
+>inst>N 44500 45000 44500 46500 4 
+>pi>N 44500 45000 44500 46500 4 
+>pi2>N 44500 45000 44500 46500 4 
+>inst>N 44500 45000 44500 46500 4 
+>pi>N 44500 46500 45000 46500 4 
+>pi2>N 44500 46500 45000 46500 4 
+>inst>N 44500 46500 45000 46500 4 
+>pi>N 44500 46500 45000 46500 4 
+>pi2>N 44500 46500 45000 46500 4 
+>inst>N 44500 46500 45000 46500 4 
+>pi>N 46500 47100 48000 47100 4 
+>pi2>N 46500 47100 48000 47100 4 
+>inst>N 46500 47100 48000 47100 4 
+>pi>C 43000 47900 1 0 0 resistor-2.sym 
+>pi2>C 43000 47900 1 0 0 resistor-2.sym 
+>inst>C 43000 47900 1 0 0 resistor-2.sym 
+>pi>C 43000 47900 1 0 0 resistor-2.sym 
+>pi2>C 43000 47900 1 0 0 resistor-2.sym 
+>inst>C 43000 47900 1 0 0 resistor-2.sym 
+>pi>C 43000 47900 1 0 0 resistor-2.sym 
+>pi2>C 43000 47900 1 0 0 resistor-2.sym 
+>dev>RESISTOR
+>dev>RESISTOR
+>inst>} 
+>dev>RESISTOR
+>pi>} 
+>pi2>} 
+>inst>} 
+>pi>} 
+>pi2>N 42500 48000 43000 48000 4 
+>inst>N 42500 48000 43000 48000 4 
+>pi>N 46500 46500 47000 46500 4 
+>pi2>N 46500 46500 47000 46500 4 
+>inst>N 46500 46500 47000 46500 4 
+>pi>N 47000 46500 47000 45000 4 
+>pi2>N 47000 46500 47000 45000 4 
+>inst>N 47000 46500 47000 45000 4 
+>pi>N 47000 46500 47000 45000 4 
+>pi2>N 47000 46500 47000 45000 4 
+>inst>N 47000 46500 47000 45000 4 
+>pi>C 46900 44700 1 0 0 gnd-1.sym 
+>pi2>C 46900 44700 1 0 0 gnd-1.sym 
+>inst>C 46900 44700 1 0 0 gnd-1.sym 
+>pi>C 46900 44700 1 0 0 gnd-1.sym 
+>pi2>C 46900 44700 1 0 0 gnd-1.sym 
+>dev>rail
+>inst>C 42100 46000 1 180 0 spice-subcircuit-IO-1.sym 
+>dev>rail
+>pi>C 42100 46000 1 180 0 spice-subcircuit-IO-1.sym 
+>pi2>C 42100 46000 1 180 0 spice-subcircuit-IO-1.sym 
+>dev>spice-IO
+>dev>spice-IO
+>inst>} 
+>dev>spice-IO
+>pi>} 
+>pi2>} 
+>inst>} 
+>pi>} 
+>pi2>C 48800 46800 1 0 0 spice-subcircuit-IO-1.sym 
+>dev>spice-IO
+>dev>spice-IO
+>inst>} 
+>dev>spice-IO
+>pi>} 
+>pi2>} 
+>inst>} 
+>pi>} 
+>pi2>N 41900 45700 42500 45700 4 
+>inst>N 41900 45700 42500 45700 4 
+>pi>N 48000 47100 49000 47100 4 
+>pi2>N 48000 47100 49000 47100 4 
+>inst>N 48000 47100 49000 47100 4 
+>pi>N 48000 47100 49000 47100 4 
+>pi2>N 48000 47100 49000 47100 4 
+>inst>N 48000 47100 49000 47100 4 
+>pi>N 48000 47100 49000 47100 4 
+>pi2>N 48000 47100 49000 47100 4 
+>inst>N 48000 47100 49000 47100 4 
+>pi>N 48000 47100 49000 47100 4 
+>pi2>N 48000 47100 49000 47100 4 
+>inst>N 48000 47100 49000 47100 4 
+>pi>N 48000 47100 49000 47100 4 
+>>>>>list 
+// This File is part of gnucap-geda 
+// (C) 2012 Felix Salfelder 
+// GPLv3 or later 
+// mapping geda-symbols to actual devices 
+// "analog" section 
+module BC547 (1,2,3,4);
+// nothing yet 
+endmodule // BC547
+
+// This File is part of gnucap-geda 
+// (C) 2012 Felix Salfelder 
+// GPLv3 or later 
+// mapping geda-symbols to actual devices 
+// "spice" section 
+// .. so it does not show up in netlist 
+//* are the defaults correct? 
+module myosc (ngnd,nout);
+//v 20130925 2 
+//comment (incomplete) title-B.sym
+//T 50100 40700 9 10 1 0 0 0 1 
+//simple oscillator 
+VOLTAGE_SOURCE #(.basename(voltage-3.sym),.value(vdd)) Vdd (.1(x_cn_0),.2(x_cn_1));
+place #(.x(42500),.y(47200)) 42500:47200 (.port(x_cn_0));
+place #(.x(42500),.y(46300)) 42500:46300 (.port(x_cn_1));
+net #() net0 (.p(x_nn_2),.n(x_cn_1));
+place #(.x(42500),.y(45000)) 42500:45000 (.port(x_nn_2));
+net #() net1 (.p(x_nn_3),.n(x_cn_0));
+place #(.x(42500),.y(48000)) 42500:48000 (.port(x_nn_3));
+//T 53900 40400 9 10 1 0 0 0 1 
+//0 
+//T 53900 40100 9 10 1 0 0 0 1 
+//Felix 
+rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_nn_2),.rail(GND:1));
+CAPACITOR #(.basename(capacitor-1.sym),.description(capacitor),.numslots(0),.symversion(0.1),.value(10u)) C1 (.1(x_cn_4),.2(x_cn_5));
+place #(.x(48000),.y(45600)) 48000:45600 (.port(x_cn_4));
+place #(.x(48000),.y(46500)) 48000:46500 (.port(x_cn_5));
+rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_cn_6),.rail(GND:1));
+place #(.x(48000),.y(45000)) 48000:45000 (.port(x_cn_6));
+net #() net2 (.p(x_cn_6),.n(x_cn_4));
+net #() net3 (.p(x_cn_5),.n(x_nn_7));
+place #(.x(48000),.y(48000)) 48000:48000 (.port(x_nn_7));
+SPICE-VC-switch #(.basename(spice-vc-switch-1.sym),.model-name(swmod),.vh(.5),.vt(1)) S1 (.1(x_cn_8),.2(x_cn_9),.3(x_cn_10),.4(x_cn_11));
+place #(.x(46500),.y(47100)) 46500:47100 (.port(x_cn_8));
+place #(.x(46500),.y(46500)) 46500:46500 (.port(x_cn_9));
+place #(.x(45000),.y(47100)) 45000:47100 (.port(x_cn_10));
+place #(.x(45000),.y(46500)) 45000:46500 (.port(x_cn_11));
+net #() net4 (.p(x_cn_10),.n(x_nn_12));
+place #(.x(44500),.y(47100)) 44500:47100 (.port(x_nn_12));
+net #() net5 (.p(x_nn_12),.n(x_nn_13));
+place #(.x(44500),.y(48000)) 44500:48000 (.port(x_nn_13));
+net #() net6 (.p(x_nn_14),.n(x_nn_7));
+place #(.x(43900),.y(48000)) 43900:48000 (.port(x_nn_14));
+net #() extranet7 (.p(x_nn_14),.n(x_nn_13));
+rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_cn_15),.rail(GND:1));
+place #(.x(44500),.y(45000)) 44500:45000 (.port(x_cn_15));
+net #() net8 (.p(x_cn_15),.n(x_nn_16));
+place #(.x(44500),.y(46500)) 44500:46500 (.port(x_nn_16));
+net #() net9 (.p(x_nn_16),.n(x_cn_11));
+net #() net10 (.p(x_cn_8),.n(x_nn_17));
+place #(.x(48000),.y(47100)) 48000:47100 (.port(x_nn_17));
+net #() extranet11 (.p(x_nn_17),.n(x_cn_5));
+RESISTOR #(.basename(resistor-2.sym),.value(1k)) R1 (.1(x_cn_18),.2(x_nn_14));
+place #(.x(43000),.y(48000)) 43000:48000 (.port(x_cn_18));
+net #() net12 (.p(x_nn_3),.n(x_cn_18));
+net #() net13 (.p(x_cn_9),.n(x_nn_19));
+place #(.x(47000),.y(46500)) 47000:46500 (.port(x_nn_19));
+net #() net14 (.p(x_nn_19),.n(x_nn_20));
+place #(.x(47000),.y(45000)) 47000:45000 (.port(x_nn_20));
+rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_nn_20),.rail(GND:1));
+port #(.basename(spice-subcircuit-IO-1.sym),.pinseq(1),.pinlabel(ngnd)) ngnd (.int(x_cn_21),.ext(ngnd));
+place #(.x(41900),.y(45700)) 41900:45700 (.port(x_cn_21));
+port #(.basename(spice-subcircuit-IO-1.sym),.pinseq(2),.pinlabel(nout)) nout (.int(x_cn_22),.ext(nout));
+place #(.x(49000),.y(47100)) 49000:47100 (.port(x_cn_22));
+net #() net15 (.p(x_cn_21),.n(x_nn_23));
+place #(.x(42500),.y(45700)) 42500:45700 (.port(x_nn_23));
+net #() extranet16 (.p(x_nn_23),.n(x_nn_2));
+net #() net17 (.p(x_nn_17),.n(x_cn_22));
+net #() extranet18 (.p(x_nn_17),.n(x_cn_5));
+endmodule // myosc
+
+myosc #(.vdd(5)) osc (.ngnd(0),.nout(1));
+>>>>>print tran v(nodes) vin(osc.S1.s) 
+collapse osc: x_nn_2 (3), x_cn_1(2)
+collapse osc: x_nn_3 (4), x_cn_0(1)
+collapse osc: x_nn_2 (3), GND:1(5)
+collapse osc: x_cn_6 (8), GND:1(5)
+collapse osc: x_cn_6 (8), x_cn_4(6)
+collapse osc: x_cn_5 (7), x_nn_7(9)
+collapse osc: x_cn_10 (12), x_nn_12(14)
+collapse osc: x_nn_12 (14), x_nn_13(15)
+collapse osc: x_nn_14 (16), x_nn_7(9)
+collapse osc: x_nn_14 (16), x_nn_13(15)
+collapse osc: x_cn_15 (17), GND:1(5)
+collapse osc: x_cn_15 (17), x_nn_16(18)
+collapse osc: x_nn_16 (18), x_cn_11(13)
+collapse osc: x_cn_8 (10), x_nn_17(19)
+collapse osc: x_nn_17 (19), x_cn_5(7)
+collapse osc: x_nn_3 (4), x_cn_18(20)
+collapse osc: x_cn_9 (11), x_nn_19(21)
+collapse osc: x_nn_19 (21), x_nn_20(22)
+collapse osc: x_nn_20 (22), GND:1(5)
+collapse osc: x_cn_21 (23), ngnd(24)
+collapse osc: x_cn_22 (25), nout(26)
+collapse osc: x_cn_21 (23), x_nn_23(27)
+collapse osc: x_nn_23 (27), x_nn_2(3)
+collapse osc: x_nn_17 (19), x_cn_22(25)
+collapse osc: x_nn_17 (19), x_cn_5(7)
+osc: map_subckt_nodes net: 2 sckt: 27
+osc: map_subckt_nodes connected components 3
+collapse osc: x_nn_2 (3), x_cn_1(2)
+collapse osc: x_nn_3 (4), x_cn_0(1)
+collapse osc: x_nn_2 (3), GND:1(5)
+collapse osc: x_cn_6 (8), GND:1(5)
+collapse osc: x_cn_6 (8), x_cn_4(6)
+collapse osc: x_cn_5 (7), x_nn_7(9)
+collapse osc: x_cn_10 (12), x_nn_12(14)
+collapse osc: x_nn_12 (14), x_nn_13(15)
+collapse osc: x_nn_14 (16), x_nn_7(9)
+collapse osc: x_nn_14 (16), x_nn_13(15)
+collapse osc: x_cn_15 (17), GND:1(5)
+collapse osc: x_cn_15 (17), x_nn_16(18)
+collapse osc: x_nn_16 (18), x_cn_11(13)
+collapse osc: x_cn_8 (10), x_nn_17(19)
+collapse osc: x_nn_17 (19), x_cn_5(7)
+collapse osc: x_nn_3 (4), x_cn_18(20)
+collapse osc: x_cn_9 (11), x_nn_19(21)
+collapse osc: x_nn_19 (21), x_nn_20(22)
+collapse osc: x_nn_20 (22), GND:1(5)
+collapse osc: x_cn_21 (23), ngnd(24)
+collapse osc: x_cn_22 (25), nout(26)
+collapse osc: x_cn_21 (23), x_nn_23(27)
+collapse osc: x_nn_23 (27), x_nn_2(3)
+collapse osc: x_nn_17 (19), x_cn_22(25)
+collapse osc: x_nn_17 (19), x_cn_5(7)
+parameter voltage-3.sym not specified, using default
+parameter voltage-3.sym value is "NOT_INPUT"
+osc.Vdd: map_subckt_nodes net: 2 sckt: 2
+osc.Vdd: map_subckt_nodes connected components 2
+parameter capacitor-1.sym not specified, using default
+parameter capacitor-1.sym value is "NOT_INPUT"
+parameter capacitor not specified, using default
+parameter capacitor value is "NOT_INPUT"
+osc.C1: map_subckt_nodes net: 2 sckt: 2
+osc.C1: map_subckt_nodes connected components 2
+parameter spice-vc-switch-1.sym not specified, using default
+parameter spice-vc-switch-1.sym value is "NOT_INPUT"
+parameter swmod not specified, using default
+parameter swmod value is "NOT_INPUT"
+osc.S1: map_subckt_nodes net: 4 sckt: 4
+osc.S1: map_subckt_nodes connected components 4
+parameter resistor-2.sym not specified, using default
+parameter resistor-2.sym value is "NOT_INPUT"
+osc.R1: map_subckt_nodes net: 2 sckt: 2
+osc.R1: map_subckt_nodes connected components 2
+>>>>>tran 0 10m uic > tr.out 
+parameter voltage-3.sym not specified, using default
+parameter voltage-3.sym value is "NOT_INPUT"
+collapse osc: x_nn_2 (3), x_cn_1(2)
+collapse osc: x_nn_3 (4), x_cn_0(1)
+collapse osc: x_nn_2 (3), GND:1(5)
+parameter capacitor-1.sym not specified, using default
+parameter capacitor-1.sym value is "NOT_INPUT"
+parameter capacitor not specified, using default
+parameter capacitor value is "NOT_INPUT"
+collapse osc: x_cn_6 (8), GND:1(5)
+collapse osc: x_cn_6 (8), x_cn_4(6)
+collapse osc: x_cn_5 (7), x_nn_7(9)
+parameter spice-vc-switch-1.sym not specified, using default
+parameter spice-vc-switch-1.sym value is "NOT_INPUT"
+parameter swmod not specified, using default
+parameter swmod value is "NOT_INPUT"
+collapse osc: x_cn_10 (12), x_nn_12(14)
+collapse osc: x_nn_12 (14), x_nn_13(15)
+collapse osc: x_nn_14 (16), x_nn_7(9)
+collapse osc: x_nn_14 (16), x_nn_13(15)
+collapse osc: x_cn_15 (17), GND:1(5)
+collapse osc: x_cn_15 (17), x_nn_16(18)
+collapse osc: x_nn_16 (18), x_cn_11(13)
+collapse osc: x_cn_8 (10), x_nn_17(19)
+collapse osc: x_nn_17 (19), x_cn_5(7)
+parameter resistor-2.sym not specified, using default
+parameter resistor-2.sym value is "NOT_INPUT"
+collapse osc: x_nn_3 (4), x_cn_18(20)
+collapse osc: x_cn_9 (11), x_nn_19(21)
+collapse osc: x_nn_19 (21), x_nn_20(22)
+collapse osc: x_nn_20 (22), GND:1(5)
+collapse osc: x_cn_21 (23), ngnd(24)
+collapse osc: x_cn_22 (25), nout(26)
+collapse osc: x_cn_21 (23), x_nn_23(27)
+collapse osc: x_nn_23 (27), x_nn_2(3)
+collapse osc: x_nn_17 (19), x_cn_22(25)
+collapse osc: x_nn_17 (19), x_cn_5(7)
+parameter voltage-3.sym not specified, using default
+parameter voltage-3.sym value is "NOT_INPUT"
+parameter voltage-3.sym not specified, using default
+parameter voltage-3.sym value is "NOT_INPUT"
+parameter capacitor-1.sym not specified, using default
+parameter capacitor-1.sym value is "NOT_INPUT"
+parameter capacitor not specified, using default
+parameter capacitor value is "NOT_INPUT"
+parameter capacitor-1.sym not specified, using default
+parameter capacitor-1.sym value is "NOT_INPUT"
+parameter capacitor not specified, using default
+parameter capacitor value is "NOT_INPUT"
+parameter spice-vc-switch-1.sym not specified, using default
+parameter spice-vc-switch-1.sym value is "NOT_INPUT"
+parameter swmod not specified, using default
+parameter swmod value is "NOT_INPUT"
+parameter spice-vc-switch-1.sym not specified, using default
+parameter spice-vc-switch-1.sym value is "NOT_INPUT"
+parameter swmod not specified, using default
+parameter swmod value is "NOT_INPUT"
+parameter resistor-2.sym not specified, using default
+parameter resistor-2.sym value is "NOT_INPUT"
+parameter resistor-2.sym not specified, using default
+parameter resistor-2.sym value is "NOT_INPUT"
+new max = 5, new limit = 5.5
+initial step rejected:osc.C1.c
+new=8.4e-06  old=0.0001  required=5e-05
+backwards time step
+newtime=8.333333e-06  rejectedtime=1.000000e-04  oldtime=0.000000e+00
+initial step rejected:osc.C1.c
+new=7e-07  old=8.33333e-06  required=4.16667e-06
+backwards time step
+newtime=6.944444e-07  rejectedtime=8.333333e-06  oldtime=0.000000e+00
+initial step rejected:osc.C1.c
+new=5.83333e-08  old=6.94444e-07  required=3.47222e-07
+backwards time step
+newtime=5.787037e-08  rejectedtime=6.944444e-07  oldtime=0.000000e+00
+initial step rejected:osc.C1.c
+new=4.86111e-09  old=5.78704e-08  required=2.89352e-08
+backwards time step
+newtime=4.822531e-09  rejectedtime=5.787037e-08  oldtime=0.000000e+00
+initial step rejected:osc.C1.c
+new=4.05093e-10  old=4.82253e-09  required=2.41127e-09
+backwards time step
+newtime=4.018776e-10  rejectedtime=4.822531e-09  oldtime=0.000000e+00
+initial step rejected:osc.C1.c
+new=1.68e-10  old=4.01878e-10  required=2.00939e-10
+backwards time step
+newtime=1.339592e-10  rejectedtime=4.018776e-10  oldtime=0.000000e+00
+>>>>>end 
+#Time       v(1)       vin(osc.S1.s)
+ 0.         0.         0.        
+ 134.E-12   66.98E-9   66.98E-9  
+ 267.9E-12  133.96E-9  133.96E-9 
+ 1.8331E-6  916.47E-6  916.47E-6 
+ 14.177E-6  0.0070832  0.0070832 
+ 448.34E-6  0.21925    0.21925   
+ 0.0018129  0.82993    0.82993   
+ 0.0033101  1.4108     1.4108    
+ 0.00354    1.4924     1.4924    
+ 0.0035615  1.4999     1.4999    
+ 0.0035617  1.5        1.5       
+ 0.0035617  1.5        1.5       
+ 0.0035617  1.5        1.5       
+ 0.0035617  1.5        1.5       
+ 0.0035617  1.4998     1.4998    
+ 0.0035617  1.4994     1.4994    
+ 0.0035618  1.4975     1.4975    
+ 0.0035658  0.99399    0.99399   
+ 0.0035698  0.66561    0.66561   
+ 0.0035718  0.54507    0.54507   
+ 0.0035725  0.50599    0.50599   
+ 0.0035727  0.50026    0.50026   
+ 0.0035727  0.5        0.5       
+ 0.0035727  0.5        0.5       
+ 0.0035727  0.5        0.5       
+ 0.0035727  0.5        0.5       
+ 0.0035727  0.5        0.5       
+ 0.0035727  0.5        0.5       
+ 0.0035727  0.5        0.5       
+ 0.0036186  0.52062    0.52062   
+ 0.0052139  1.1824     1.1824    
+ 0.0059794  1.4639     1.4639    
+ 0.0060776  1.4984     1.4984    
+ 0.006082   1.5        1.5       
+ 0.006082   1.5        1.5       
+ 0.006082   1.5        1.5       
+ 0.006082   1.5        1.5       
+ 0.006082   1.499      1.499     
+ 0.0060821  1.4984     1.4984    
+ 0.0060821  1.4945     1.4945    
+ 0.0060861  0.99946    0.99946   
+ 0.0060901  0.66649    0.66649   
+ 0.0060921  0.54563    0.54563   
+ 0.0060928  0.50609    0.50609   
+ 0.006093   0.50027    0.50027   
+ 0.006093   0.5        0.5       
+ 0.006093   0.5        0.5       
+ 0.006093   0.5        0.5       
+ 0.006093   0.5        0.5       
+ 0.006093   0.5        0.5       
+ 0.006093   0.5        0.5       
+ 0.006093   0.5        0.5       
+ 0.0061406  0.52139    0.52139   
+ 0.0074271  1.0627     1.0627    
+ 0.0084662  1.4517     1.4517    
+ 0.0085954  1.4972     1.4972    
+ 0.0086033  1.5        1.5       
+ 0.0086034  1.5        1.5       
+ 0.0086034  1.5        1.5       
+ 0.0086034  1.5        1.5       
+ 0.0086034  1.5        1.5       
+ 0.0086034  1.4999     1.4999    
+ 0.0086034  1.4995     1.4995    
+ 0.0086034  1.4982     1.4982    
+ 0.0086075  0.99137    0.99137   
+ 0.0086115  0.66509    0.66509   
+ 0.0086135  0.54478    0.54478   
+ 0.0086142  0.50594    0.50594   
+ 0.0086143  0.50025    0.50025   
+ 0.0086143  0.5        0.5       
+ 0.0086143  0.5        0.5       
+ 0.0086143  0.5        0.5       
+ 0.0086143  0.5        0.5       
+ 0.0086143  0.5        0.5       
+ 0.0086143  0.5        0.5       
+ 0.0086143  0.5        0.5       
+ 0.0086605  0.52074    0.52074   
+ 0.01       1.0831     1.0831    

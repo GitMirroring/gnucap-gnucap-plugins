@@ -1,0 +1,558 @@
+// GPLv3 or later 
+// mapping geda-symbols to actual devices 
+// "analog" section 
+module BC547 (1,2,3,4);
+// nothing yet 
+endmodule // BC547
+
+// This File is part of gnucap-geda 
+// (C) 2012 Felix Salfelder 
+// GPLv3 or later 
+// mapping geda-symbols to actual devices 
+// "spice" section 
+// .. so it does not show up in netlist 
+//* are the defaults correct? 
+// This File is part of gnucap-geda 
+// (C) 2015 Felix Salfelder 
+// GPLv3 or later 
+// mapping geda-symbols to actual devices 
+// "diode" section 
+// what are useful defaults here? 
+module LEDseries (1,2);
+// incomplete 
+endmodule // LEDseries
+
+module mytrig (ngnd,nout);
+//v 20130925 2 
+//comment (incomplete) title-B.sym
+//T 50100 40700 9 10 1 0 0 0 1 
+//a trigger built from spice-style-opamp 
+net #() net0 (.p(x_nn_0),.n(x_nn_1));
+place #(.x(42500),.y(44500)) 42500:44500 (.port(x_nn_0));
+place #(.x(42500),.y(46300)) 42500:46300 (.port(x_nn_1));
+net #() net1 (.p(x_nn_2),.n(x_nn_3));
+place #(.x(42500),.y(48500)) 42500:48500 (.port(x_nn_2));
+place #(.x(42500),.y(47500)) 42500:47500 (.port(x_nn_3));
+//T 53900 40400 9 10 1 0 0 0 1 
+//0 
+//T 53900 40100 9 10 1 0 0 0 1 
+//Felix 
+rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_nn_0),.rail(GND:1));
+net #() net2 (.p(x_nn_4),.n(x_nn_5));
+place #(.x(45000),.y(47100)) 45000:47100 (.port(x_nn_4));
+place #(.x(44500),.y(47100)) 44500:47100 (.port(x_nn_5));
+net #() net3 (.p(x_nn_5),.n(x_nn_6));
+place #(.x(44500),.y(48500)) 44500:48500 (.port(x_nn_6));
+net #() net4 (.p(x_nn_7),.n(x_nn_8));
+place #(.x(43900),.y(48500)) 43900:48500 (.port(x_nn_7));
+place #(.x(45400),.y(48500)) 45400:48500 (.port(x_nn_8));
+net #() extranet5 (.p(x_nn_7),.n(x_nn_6));
+net #() net6 (.p(x_nn_9),.n(x_nn_10));
+place #(.x(44500),.y(44500)) 44500:44500 (.port(x_nn_9));
+place #(.x(44500),.y(46500)) 44500:46500 (.port(x_nn_10));
+net #() net7 (.p(x_nn_10),.n(x_nn_11));
+place #(.x(45000),.y(46500)) 45000:46500 (.port(x_nn_11));
+net #() net8 (.p(x_nn_12),.n(x_nn_13));
+place #(.x(47800),.y(47100)) 47800:47100 (.port(x_nn_12));
+place #(.x(51400),.y(47100)) 51400:47100 (.port(x_nn_13));
+RESISTOR #(.basename(resistor-2.sym),.value(1k)) R1 (.1(x_cn_14),.2(x_nn_7));
+place #(.x(43000),.y(48500)) 43000:48500 (.port(x_cn_14));
+net #() net9 (.p(x_nn_2),.n(x_cn_14));
+net #() net10 (.p(x_nn_15),.n(x_nn_16));
+place #(.x(46500),.y(46500)) 46500:46500 (.port(x_nn_15));
+place #(.x(47000),.y(46500)) 47000:46500 (.port(x_nn_16));
+net #() net11 (.p(x_nn_16),.n(x_nn_17));
+place #(.x(47000),.y(45500)) 47000:45500 (.port(x_nn_17));
+rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_nn_17),.rail(GND:1));
+port #(.basename(spice-subcircuit-IO-1.sym),.pinseq(1),.pinlabel(ngnd)) ngnd (.int(x_cn_18),.ext(ngnd));
+place #(.x(41900),.y(45700)) 41900:45700 (.port(x_cn_18));
+port #(.basename(spice-subcircuit-IO-1.sym),.pinseq(2),.pinlabel(nout)) nout (.int(x_nn_13),.ext(nout));
+net #() net12 (.p(x_cn_18),.n(x_nn_19));
+place #(.x(42500),.y(45700)) 42500:45700 (.port(x_nn_19));
+net #() extranet13 (.p(x_nn_19),.n(x_nn_0));
+SPICE-vcvs #(.basename(vcvs-1.sym),.description(voltage),.documentation(http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/sec3.html#3.2.2),.numslots(0),.symversion(0.1),.value(100)) vcvs1 (.1(x_cn_20),.2(x_nn_15),.3(x_nn_4),.4(x_nn_11));
+place #(.x(46500),.y(47100)) 46500:47100 (.port(x_cn_20));
+vsin #(.amplitude(1),.basename(vsin-1.sym),.comment(syntax:),.description(sinusoidal),.footprint(none),.frequency(1e6),.numslots(0),.value(sin)) V1 (.1(x_nn_3),.2(x_nn_1));
+RESISTOR #(.basename(resistor-2.sym),.value(1k)) R2 (.1(x_nn_8),.2(x_cn_21));
+place #(.x(46300),.y(48500)) 46300:48500 (.port(x_cn_21));
+net #() net14 (.p(x_cn_21),.n(x_nn_22));
+place #(.x(50500),.y(48500)) 50500:48500 (.port(x_nn_22));
+net #() net15 (.p(x_nn_22),.n(x_nn_23));
+place #(.x(50500),.y(47100)) 50500:47100 (.port(x_nn_23));
+net #() extranet16 (.p(x_nn_23),.n(x_nn_12));
+DIODE #(.basename(diode-1.sym)) D1 (.1(x_cn_24),.2(x_cn_25));
+place #(.x(49000),.y(46900)) 49000:46900 (.port(x_cn_24));
+place #(.x(49000),.y(46000)) 49000:46000 (.port(x_cn_25));
+DIODE #(.basename(diode-1.sym)) D2 (.1(x_cn_26),.2(x_cn_27));
+place #(.x(48500),.y(46000)) 48500:46000 (.port(x_cn_26));
+place #(.x(48500),.y(46900)) 48500:46900 (.port(x_cn_27));
+net #() net17 (.p(x_cn_27),.n(x_nn_28));
+place #(.x(48500),.y(47100)) 48500:47100 (.port(x_nn_28));
+net #() extranet18 (.p(x_nn_28),.n(x_nn_12));
+net #() extranet19 (.p(x_nn_28),.n(x_nn_23));
+net #() net20 (.p(x_cn_24),.n(x_nn_29));
+place #(.x(49000),.y(47100)) 49000:47100 (.port(x_nn_29));
+net #() extranet21 (.p(x_nn_29),.n(x_nn_12));
+net #() extranet22 (.p(x_nn_29),.n(x_nn_23));
+net #() extranet23 (.p(x_nn_29),.n(x_nn_28));
+RESISTOR #(.basename(resistor-2.sym),.value(1)) Rout (.1(x_cn_30),.2(x_nn_12));
+place #(.x(46900),.y(47100)) 46900:47100 (.port(x_cn_30));
+net #() net24 (.p(x_cn_30),.n(x_cn_20));
+rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_cn_31),.rail(GND:1));
+place #(.x(48500),.y(45500)) 48500:45500 (.port(x_cn_31));
+net #() net25 (.p(x_cn_31),.n(x_cn_26));
+rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_cn_32),.rail(GND:1));
+place #(.x(49000),.y(45500)) 49000:45500 (.port(x_cn_32));
+net #() net26 (.p(x_cn_32),.n(x_cn_25));
+CAPACITOR #(.basename(capacitor-1.sym),.description(capacitor),.numslots(0),.symversion(0.1),.value(1n)) C1 (.1(x_cn_33),.2(x_cn_34));
+place #(.x(50500),.y(45100)) 50500:45100 (.port(x_cn_33));
+place #(.x(50500),.y(46000)) 50500:46000 (.port(x_cn_34));
+net #() net27 (.p(x_nn_23),.n(x_cn_34));
+net #() extranet28 (.p(x_nn_23),.n(x_nn_12));
+net #() net29 (.p(x_cn_33),.n(x_nn_35));
+place #(.x(50500),.y(44500)) 50500:44500 (.port(x_nn_35));
+rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_nn_35),.rail(GND:1));
+rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_nn_9),.rail(GND:1));
+//B 44700 45000 4900 2800 3 0 0 0 -1 -1 0 -1 -1 -1 -1 -1 
+endmodule // mytrig
+
+mytrig #(.vdd(5)) trig (.ngnd(0),.nout(1));
+parameter resistor-2.sym not specified, using default
+parameter resistor-2.sym value is "NOT_INPUT"
+parameter vcvs-1.sym not specified, using default
+parameter vcvs-1.sym value is "NOT_INPUT"
+parameter voltage not specified, using default
+parameter voltage value is "NOT_INPUT"
+parameter http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/sec3.html#3.2.2 not specified, using default
+parameter http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/sec3.html#3.2.2 value is "NOT_INPUT"
+parameter vsin-1.sym not specified, using default
+parameter vsin-1.sym value is "NOT_INPUT"
+parameter syntax: not specified, using default
+parameter syntax: value is "NOT_INPUT"
+parameter sinusoidal not specified, using default
+parameter sinusoidal value is "NOT_INPUT"
+parameter none not specified, using default
+parameter none value is "NOT_INPUT"
+parameter sin not specified, using default
+parameter sin value is "NOT_INPUT"
+parameter resistor-2.sym not specified, using default
+parameter resistor-2.sym value is "NOT_INPUT"
+parameter diode-1.sym not specified, using default
+parameter diode-1.sym value is "NOT_INPUT"
+parameter diode-1.sym not specified, using default
+parameter diode-1.sym value is "NOT_INPUT"
+parameter resistor-2.sym not specified, using default
+parameter resistor-2.sym value is "NOT_INPUT"
+parameter capacitor-1.sym not specified, using default
+parameter capacitor-1.sym value is "NOT_INPUT"
+parameter capacitor not specified, using default
+parameter capacitor value is "NOT_INPUT"
+parameter resistor-2.sym not specified, using default
+parameter resistor-2.sym value is "NOT_INPUT"
+parameter vcvs-1.sym not specified, using default
+parameter vcvs-1.sym value is "NOT_INPUT"
+parameter voltage not specified, using default
+parameter voltage value is "NOT_INPUT"
+parameter http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/sec3.html#3.2.2 not specified, using default
+parameter http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/sec3.html#3.2.2 value is "NOT_INPUT"
+parameter vsin-1.sym not specified, using default
+parameter vsin-1.sym value is "NOT_INPUT"
+parameter syntax: not specified, using default
+parameter syntax: value is "NOT_INPUT"
+parameter sinusoidal not specified, using default
+parameter sinusoidal value is "NOT_INPUT"
+parameter none not specified, using default
+parameter none value is "NOT_INPUT"
+parameter sin not specified, using default
+parameter sin value is "NOT_INPUT"
+parameter resistor-2.sym not specified, using default
+parameter resistor-2.sym value is "NOT_INPUT"
+parameter diode-1.sym not specified, using default
+parameter diode-1.sym value is "NOT_INPUT"
+parameter diode-1.sym not specified, using default
+parameter diode-1.sym value is "NOT_INPUT"
+parameter resistor-2.sym not specified, using default
+parameter resistor-2.sym value is "NOT_INPUT"
+parameter capacitor-1.sym not specified, using default
+parameter capacitor-1.sym value is "NOT_INPUT"
+parameter capacitor not specified, using default
+parameter capacitor value is "NOT_INPUT"
+parameter resistor-2.sym not specified, using default
+parameter resistor-2.sym value is "NOT_INPUT"
+parameter resistor-2.sym not specified, using default
+parameter resistor-2.sym value is "NOT_INPUT"
+parameter vcvs-1.sym not specified, using default
+parameter vcvs-1.sym value is "NOT_INPUT"
+parameter voltage not specified, using default
+parameter voltage value is "NOT_INPUT"
+parameter http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/sec3.html#3.2.2 not specified, using default
+parameter http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/sec3.html#3.2.2 value is "NOT_INPUT"
+parameter vcvs-1.sym not specified, using default
+parameter vcvs-1.sym value is "NOT_INPUT"
+parameter voltage not specified, using default
+parameter voltage value is "NOT_INPUT"
+parameter http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/sec3.html#3.2.2 not specified, using default
+parameter http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/sec3.html#3.2.2 value is "NOT_INPUT"
+parameter vsin-1.sym not specified, using default
+parameter vsin-1.sym value is "NOT_INPUT"
+parameter syntax: not specified, using default
+parameter syntax: value is "NOT_INPUT"
+parameter sinusoidal not specified, using default
+parameter sinusoidal value is "NOT_INPUT"
+parameter none not specified, using default
+parameter none value is "NOT_INPUT"
+parameter sin not specified, using default
+parameter sin value is "NOT_INPUT"
+parameter vsin-1.sym not specified, using default
+parameter vsin-1.sym value is "NOT_INPUT"
+parameter syntax: not specified, using default
+parameter syntax: value is "NOT_INPUT"
+parameter sinusoidal not specified, using default
+parameter sinusoidal value is "NOT_INPUT"
+parameter none not specified, using default
+parameter none value is "NOT_INPUT"
+parameter sin not specified, using default
+parameter sin value is "NOT_INPUT"
+parameter resistor-2.sym not specified, using default
+parameter resistor-2.sym value is "NOT_INPUT"
+parameter resistor-2.sym not specified, using default
+parameter resistor-2.sym value is "NOT_INPUT"
+parameter diode-1.sym not specified, using default
+parameter diode-1.sym value is "NOT_INPUT"
+parameter diode-1.sym not specified, using default
+parameter diode-1.sym value is "NOT_INPUT"
+parameter diode-1.sym not specified, using default
+parameter diode-1.sym value is "NOT_INPUT"
+parameter diode-1.sym not specified, using default
+parameter diode-1.sym value is "NOT_INPUT"
+parameter resistor-2.sym not specified, using default
+parameter resistor-2.sym value is "NOT_INPUT"
+parameter resistor-2.sym not specified, using default
+parameter resistor-2.sym value is "NOT_INPUT"
+parameter capacitor-1.sym not specified, using default
+parameter capacitor-1.sym value is "NOT_INPUT"
+parameter capacitor not specified, using default
+parameter capacitor value is "NOT_INPUT"
+parameter capacitor-1.sym not specified, using default
+parameter capacitor-1.sym value is "NOT_INPUT"
+parameter capacitor not specified, using default
+parameter capacitor value is "NOT_INPUT"
+#Time       v(1)       v(trig.V1.V1) vout(trig.vcvs1.E1)
+ 0.         0.         0.         0.        
+ 138.9E-12 -0.0010442  872.66E-6 -0.0085788 
+ 277.8E-12 -0.0018706  0.0017453 -0.0062616 
+ 416.7E-12 -0.0028788  0.002618  -0.01304   
+ 555.6E-12 -0.0035533  0.0034907 -0.0031302 
+ 664.8E-12 -0.0047007  0.0041771 -0.026179  
+ 774.1E-12 -0.0044192  0.0048635  0.022213  
+ 856.7E-12 -0.0076214  0.0053826 -0.11194   
+ 874.5E-12 -0.010825   0.0054946 -0.2665    
+ 904.4E-12 -0.038726   0.0056826 -1.6521    
+ 921.4E-12 -0.085524   0.0057894 -3.9867    
+ 938.4E-12 -0.19879    0.0058963 -9.6445    
+ 951.7E-12 -0.38391    0.0059797 -18.896    
+ 965.E-12  -0.74632    0.006063  -37.013    
+ 978.2E-12 -0.93655    0.0061464 -46.52     
+ 986.3E-12 -0.92885    0.0061971 -46.132    
+ 994.4E-12 -0.93479    0.0062477 -46.427    
+ 1.0024E-9 -0.93069    0.0062984 -46.219    
+ 1.0105E-9 -0.93372    0.006349  -46.368    
+ 1.0186E-9 -0.93146    0.0063997 -46.253    
+ 1.0266E-9 -0.93315    0.0064504 -46.334    
+ 1.0347E-9 -0.93189    0.006501  -46.269    
+ 1.0427E-9 -0.93282    0.0065517 -46.313    
+ 1.0508E-9 -0.93213    0.0066023 -46.276    
+ 1.0589E-9 -0.93264    0.006653  -46.299    
+ 1.0711E-9 -0.93224    0.0067297 -46.275    
+ 1.0833E-9 -0.93257    0.0068065 -46.288    
+ 1.0955E-9 -0.93229    0.0068832 -46.27     
+ 1.1163E-9 -0.93252    0.007014  -46.275    
+ 1.1371E-9 -0.93231    0.0071447 -46.258    
+ 1.1687E-9 -0.93249    0.0073434 -46.257    
+ 1.2004E-9 -0.93231    0.007542  -46.238    
+ 1.255E-9  -0.93247    0.0078855 -46.229    
+ 1.3097E-9 -0.9323     0.0082291 -46.203    
+ 1.4016E-9 -0.93244    0.0088065 -46.181    
+ 1.4935E-9 -0.93227    0.0093839 -46.144    
+ 1.6544E-9 -0.93239    0.010394  -46.099    
+ 1.8152E-9 -0.93221    0.011405  -46.04     
+ 2.0947E-9 -0.9323     0.013161  -45.957    
+ 2.3741E-9 -0.93211    0.014916  -45.859    
+ 2.8654E-9 -0.93216    0.018003  -45.707    
+ 3.3567E-9 -0.93192    0.021089  -45.541    
+ 4.2181E-9 -0.93191    0.0265    -45.27     
+ 5.0795E-9 -0.9316     0.03191   -44.984    
+ 6.5919E-9 -0.93145    0.041406  -44.502    
+ 8.1043E-9 -0.93102    0.050899  -44.005    
+ 10.75E-9  -0.93065    0.067491  -43.157    
+ 13.395E-9 -0.92997    0.084063  -42.295    
+ 17.994E-9 -0.92918    0.11282   -40.818    
+ 22.592E-9 -0.92804    0.14147   -39.328    
+ 30.502E-9 -0.92644    0.19048   -36.798    
+ 38.411E-9 -0.92437    0.23901   -34.268    
+ 51.665E-9 -0.92113    0.31895   -30.108    
+ 64.919E-9 -0.917      0.39668   -26.015    
+ 86.42E-9  -0.90973    0.5167    -19.651    
+ 107.92E-9 -0.89925    0.62731   -13.597    
+ 129.42E-9 -0.8846     0.72648   -7.9062    
+ 146.12E-9 -0.83221    0.79446   -1.8876    
+ 147.17E-9 -0.83006    0.79843   -1.5814    
+ 147.2E-9  -0.8241     0.79856   -1.2772    
+ 147.24E-9 -0.80983    0.79869   -0.55703   
+ 147.27E-9 -0.56463    0.79883    11.71     
+ 147.28E-9 -0.53783    0.79884    13.05     
+ 147.28E-9 -0.52251    0.79885    13.817    
+ 147.28E-9 -0.50633    0.79885    14.626    
+ 147.28E-9 -0.48926    0.79885    15.479    
+ 147.28E-9 -0.47125    0.79886    16.38     
+ 147.28E-9 -0.45225    0.79886    17.331    
+ 147.28E-9 -0.42112    0.79887    18.887    
+ 147.29E-9 -0.38732    0.79887    20.577    
+ 147.29E-9 -0.36368    0.79888    21.76     
+ 147.29E-9 -0.33872    0.79888    23.008    
+ 147.29E-9 -0.31238    0.79889    24.325    
+ 147.29E-9 -0.28459    0.79889    25.715    
+ 147.29E-9 -0.25526    0.7989     27.181    
+ 147.29E-9 -0.22431    0.7989     28.729    
+ 147.29E-9 -0.19165    0.7989     30.363    
+ 147.29E-9 -0.15718    0.79891    32.086    
+ 147.3E-9  -0.1208     0.79891    33.905    
+ 147.3E-9  -0.082415   0.79892    35.825    
+ 147.3E-9  -0.041906   0.79892    37.85     
+ 147.3E-9   842.43E-6  0.79892    39.988    
+ 147.3E-9   0.045954   0.79893    42.244    
+ 147.3E-9   0.14543    0.79894    47.218    
+ 147.3E-9   0.2564     0.79895    52.767    
+ 147.31E-9  0.38019    0.79895    58.956    
+ 147.31E-9  0.51826    0.79896    65.86     
+ 147.31E-9  0.67226    0.79897    73.561    
+ 147.31E-9  0.84239    0.79898    82.067    
+ 147.32E-9  0.94538    0.79899    87.218    
+ 147.32E-9  0.95098    0.799      87.498    
+ 147.32E-9  0.94818    0.799      87.359    
+ 147.32E-9  0.94967    0.79901    87.433    
+ 147.33E-9  0.94871    0.79903    87.386    
+ 147.33E-9  0.94937    0.79904    87.419    
+ 147.33E-9  0.94894    0.79905    87.399    
+ 147.34E-9  0.94923    0.79907    87.414    
+ 147.34E-9  0.94901    0.79908    87.404    
+ 147.34E-9  0.94918    0.7991     87.413    
+ 147.35E-9  0.94905    0.79913    87.408    
+ 147.36E-9  0.94916    0.79916    87.415    
+ 147.37E-9  0.94906    0.79921    87.413    
+ 147.39E-9  0.94916    0.79926    87.42     
+ 147.41E-9  0.94907    0.79936    87.421    
+ 147.44E-9  0.94916    0.79946    87.43     
+ 147.49E-9  0.94908    0.79964    87.435    
+ 147.54E-9  0.94916    0.79982    87.448    
+ 147.63E-9  0.94909    0.80018    87.462    
+ 147.72E-9  0.94917    0.80053    87.484    
+ 147.91E-9  0.9491     0.80121    87.515    
+ 148.09E-9  0.94919    0.8019     87.553    
+ 148.44E-9  0.94913    0.80322    87.617    
+ 148.8E-9   0.94923    0.80455    87.688    
+ 149.49E-9  0.94919    0.80712    87.815    
+ 150.18E-9  0.94931    0.80967    87.948    
+ 151.53E-9  0.94931    0.81463    88.196    
+ 152.88E-9  0.94945    0.81953    88.448    
+ 155.53E-9  0.94952    0.82894    88.922    
+ 158.18E-9  0.94973    0.83813    89.392    
+ 163.36E-9  0.94991    0.85546    90.268    
+ 168.55E-9  0.95023    0.87189    91.105    
+ 178.78E-9  0.95058    0.90155    92.606    
+ 189.01E-9  0.95102    0.92748    93.924    
+ 209.14E-9  0.95151    0.96722    95.935    
+ 229.26E-9  0.95191    0.99152    97.17     
+ 269.5E-9   0.95185    0.9925     97.217    
+ 309.75E-9  0.95106    0.93036    94.07     
+ 386.58E-9  0.94676    0.65385    80.03     
+ 463.41E-9  0.93856    0.2279     58.323    
+ 591.46E-9  0.90728   -0.54353    18.187    
+ 623.47E-9  0.88973   -0.70027    9.4731    
+ 639.11E-9  0.78838   -0.76694    1.0719    
+ 645.53E-9  0.81699   -0.79219    1.2399    
+ 645.55E-9  0.81172   -0.79229    0.97166   
+ 645.59E-9  0.79029   -0.79241   -0.10616   
+ 645.61E-9  0.72269   -0.79251   -3.4908    
+ 645.64E-9  0.42574   -0.79261   -18.343    
+ 645.64E-9  0.38545   -0.79262   -20.358    
+ 645.64E-9  0.36205   -0.79262   -21.528    
+ 645.64E-9  0.33735   -0.79262   -22.763    
+ 645.64E-9  0.31129   -0.79263   -24.066    
+ 645.65E-9  0.28379   -0.79263   -25.442    
+ 645.65E-9  0.25477   -0.79264   -26.893    
+ 645.65E-9  0.22415   -0.79264   -28.424    
+ 645.65E-9  0.19183   -0.79265   -30.041    
+ 645.65E-9  0.15772   -0.79265   -31.746    
+ 645.65E-9  0.12173   -0.79265   -33.546    
+ 645.65E-9  0.08375   -0.79266   -35.445    
+ 645.65E-9  0.043668  -0.79266   -37.449    
+ 645.65E-9  0.0013699 -0.79267   -39.564    
+ 645.66E-9 -0.043267  -0.79267   -41.796    
+ 645.66E-9 -0.14011   -0.79268   -46.639    
+ 645.66E-9 -0.24797   -0.79269   -52.032    
+ 645.66E-9 -0.36808   -0.7927    -58.038    
+ 645.66E-9 -0.50183   -0.79271   -64.726    
+ 645.67E-9 -0.65077   -0.79271   -72.173    
+ 645.67E-9 -0.81602   -0.79272   -80.436    
+ 645.67E-9 -0.93744   -0.79273   -86.507    
+ 645.67E-9 -0.95352   -0.79274   -87.312    
+ 645.67E-9 -0.94601   -0.79275   -86.937    
+ 645.68E-9 -0.95088   -0.79276   -87.181    
+ 645.68E-9 -0.94805   -0.79276   -87.04     
+ 645.68E-9 -0.94959   -0.79277   -87.117    
+ 645.68E-9 -0.9487    -0.79278   -87.073    
+ 645.69E-9 -0.94919   -0.79279   -87.098    
+ 645.69E-9 -0.94891   -0.7928    -87.085    
+ 645.69E-9 -0.94908   -0.79281   -87.094    
+ 645.69E-9 -0.94896   -0.79282   -87.089    
+ 645.7E-9  -0.94905   -0.79284   -87.094    
+ 645.71E-9 -0.94898   -0.79287   -87.092    
+ 645.72E-9 -0.94904   -0.79291   -87.097    
+ 645.73E-9 -0.94899   -0.79295   -87.096    
+ 645.75E-9 -0.94904   -0.79303   -87.102    
+ 645.77E-9 -0.949     -0.7931    -87.104    
+ 645.81E-9 -0.94904   -0.79327   -87.115    
+ 645.86E-9 -0.949     -0.79344   -87.121    
+ 645.95E-9 -0.94905   -0.7938    -87.141    
+ 646.04E-9 -0.94901   -0.79415   -87.157    
+ 646.24E-9 -0.94907   -0.79492   -87.198    
+ 646.44E-9 -0.94904   -0.79568   -87.235    
+ 646.88E-9 -0.9491    -0.79732   -87.32     
+ 647.31E-9 -0.94909   -0.79896   -87.401    
+ 648.24E-9 -0.94918   -0.80248   -87.582    
+ 649.18E-9 -0.94919   -0.80597   -87.757    
+ 651.2E-9  -0.94935   -0.81342   -88.138    
+ 653.22E-9 -0.94942   -0.82075   -88.507    
+ 657.61E-9 -0.94969   -0.83618   -89.292    
+ 662.E-9   -0.94987   -0.85098   -90.041    
+ 671.55E-9 -0.95034   -0.88096   -91.564    
+ 681.11E-9 -0.95069   -0.90777   -92.922    
+ 702.04E-9 -0.95139   -0.95495   -95.316    
+ 722.98E-9 -0.95178   -0.98562   -96.869    
+ 768.59E-9 -0.95191   -0.99319   -97.254    
+ 814.19E-9 -0.95086   -0.91975   -93.53     
+ 913.01E-9 -0.94449   -0.51975   -73.212    
+ 1.0118E-6 -0.93032    0.074255  -42.803    
+ 1.1106E-6 -0.89813    0.64055   -12.879    
+ 1.1292E-6 -0.7418     0.72541   -0.81985   
+ 1.1459E-6 -0.82212    0.79369   -1.4214    
+ 1.146E-6  -0.81919    0.79381   -1.2687    
+ 1.146E-6  -0.81212    0.79394   -0.90864   
+ 1.146E-6  -0.79286    0.79405    0.059719  
+ 1.146E-6  -0.69662    0.79416    4.8772    
+ 1.1461E-6 -0.13467    0.79427    32.98     
+ 1.1461E-6 -0.06778    0.79428    36.325    
+ 1.1461E-6 -0.026724   0.79428    38.378    
+ 1.1461E-6  0.016602   0.79429    40.544    
+ 1.1461E-6  0.062324   0.79429    42.83     
+ 1.1461E-6  0.17431    0.7943     48.43     
+ 1.1461E-6  0.30066    0.79431    54.748    
+ 1.1461E-6  0.44322    0.79432    61.876    
+ 1.1461E-6  0.60405    0.79433    69.918    
+ 1.1461E-6  0.78529    0.79434    78.981    
+ 1.1461E-6  0.93193    0.79435    86.313    
+ 1.1461E-6  0.95501    0.79436    87.468    
+ 1.1461E-6  0.94455    0.79437    86.945    
+ 1.1461E-6  0.95136    0.79438    87.286    
+ 1.1461E-6  0.94783    0.79439    87.11     
+ 1.1461E-6  0.94981    0.7944     87.209    
+ 1.1461E-6  0.94859    0.79441    87.149    
+ 1.1461E-6  0.94932    0.79442    87.186    
+ 1.1461E-6  0.94887    0.79443    87.164    
+ 1.1461E-6  0.94914    0.79443    87.178    
+ 1.1461E-6  0.94896    0.79445    87.17     
+ 1.1461E-6  0.94909    0.79447    87.177    
+ 1.1461E-6  0.94899    0.79449    87.173    
+ 1.1461E-6  0.94908    0.79451    87.179    
+ 1.1461E-6  0.94901    0.79456    87.177    
+ 1.1462E-6  0.94907    0.7946     87.183    
+ 1.1462E-6  0.94901    0.79469    87.184    
+ 1.1462E-6  0.94907    0.79478    87.192    
+ 1.1463E-6  0.94902    0.79496    87.198    
+ 1.1463E-6  0.94907    0.79514    87.21     
+ 1.1464E-6  0.94903    0.79552    87.226    
+ 1.1465E-6  0.94909    0.79589    87.248    
+ 1.1467E-6  0.94905    0.79666    87.285    
+ 1.1469E-6  0.94911    0.79743    87.326    
+ 1.1473E-6  0.94908    0.79904    87.405    
+ 1.1478E-6  0.94916    0.80064    87.489    
+ 1.1486E-6  0.94916    0.80397    87.655    
+ 1.1495E-6  0.94926    0.80727    87.826    
+ 1.1514E-6  0.94931    0.8141     88.17     
+ 1.1532E-6  0.94946    0.82082    88.513    
+ 1.1571E-6  0.94962    0.83458    89.209    
+ 1.161E-6   0.94986    0.84783    89.884    
+ 1.1692E-6  0.9502     0.87385    91.201    
+ 1.1773E-6  0.95058    0.89758    92.407    
+ 1.1945E-6  0.95114    0.93976    94.544    
+ 1.2116E-6  0.95162    0.97106    96.133    
+ 1.2475E-6  0.95197    0.99987    97.591    
+ 1.2833E-6  0.95171    0.97821    96.495    
+ 1.355E-6   0.94895    0.79032    86.963    
+ 1.4625E-6  0.93867    0.23366    58.616    
+ 1.57E-6    0.91541   -0.42562    24.489    
+ 1.6237E-6  0.71417   -0.70142    0.63734   
+ 1.6372E-6  0.77897   -0.75903    0.99702   
+ 1.6439E-6  0.80746   -0.78583    1.0814    
+ 1.6455E-6  0.82544   -0.7922     1.6621    
+ 1.6472E-6  0.83145   -0.79856    1.6444    
+ 1.6473E-6  0.77845   -0.79876   -1.0154    
+ 1.6473E-6  0.65354   -0.79886   -7.2659    
+ 1.6473E-6  0.51741   -0.7989    -14.075    
+ 1.6473E-6  0.48828   -0.79891   -15.531    
+ 1.6473E-6  0.46664   -0.79892   -16.614    
+ 1.6473E-6  0.44356   -0.79892   -17.768    
+ 1.6473E-6  0.41896   -0.79893   -18.998    
+ 1.6473E-6  0.39273   -0.79893   -20.31     
+ 1.6473E-6  0.36476   -0.79894   -21.709    
+ 1.6473E-6  0.33493   -0.79894   -23.2      
+ 1.6473E-6  0.30313   -0.79895   -24.79     
+ 1.6473E-6  0.26923   -0.79895   -26.486    
+ 1.6473E-6  0.23308   -0.79896   -28.294    
+ 1.6473E-6  0.19453   -0.79896   -30.221    
+ 1.6473E-6  0.15344   -0.79897   -32.276    
+ 1.6473E-6  0.10962   -0.79897   -34.467    
+ 1.6473E-6  0.062897  -0.79898   -36.804    
+ 1.6473E-6  0.013082  -0.79898   -39.295    
+ 1.6473E-6 -0.040032  -0.79899   -41.95     
+ 1.6473E-6 -0.096662  -0.79899   -44.782    
+ 1.6473E-6 -0.25856   -0.799     -52.878    
+ 1.6473E-6 -0.39774   -0.79901   -59.837    
+ 1.6473E-6 -0.55494   -0.79902   -67.697    
+ 1.6473E-6 -0.73246   -0.79903   -76.574    
+ 1.6473E-6 -0.90888   -0.79904   -85.395    
+ 1.6473E-6 -0.95664   -0.79905   -87.784    
+ 1.6473E-6 -0.94301   -0.79906   -87.102    
+ 1.6473E-6 -0.95212   -0.79907   -87.559    
+ 1.6473E-6 -0.94742   -0.79908   -87.324    
+ 1.6473E-6 -0.95006   -0.79908   -87.456    
+ 1.6473E-6 -0.94867   -0.79909   -87.387    
+ 1.6473E-6 -0.94934   -0.7991    -87.421    
+ 1.6473E-6 -0.949     -0.7991    -87.404    
+ 1.6473E-6 -0.94917   -0.79911   -87.413    
+ 1.6474E-6 -0.94907   -0.79912   -87.409    
+ 1.6474E-6 -0.94913   -0.79913   -87.413    
+ 1.6474E-6 -0.94909   -0.79915   -87.411    
+ 1.6474E-6 -0.94913   -0.79917   -87.414    
+ 1.6474E-6 -0.9491    -0.79922   -87.415    
+ 1.6474E-6 -0.94912   -0.79926   -87.418    
+ 1.6474E-6 -0.9491    -0.79935   -87.422    
+ 1.6474E-6 -0.94913   -0.7995    -87.43     
+ 1.6475E-6 -0.94911   -0.79973   -87.441    
+ 1.6476E-6 -0.94914   -0.80011   -87.461    
+ 1.6478E-6 -0.94912   -0.80077   -87.494    
+ 1.6481E-6 -0.94916   -0.80184   -87.549    
+ 1.6485E-6 -0.94917   -0.80361   -87.638    
+ 1.6493E-6 -0.94923   -0.80656   -87.789    
+ 1.6507E-6 -0.94928   -0.81145   -88.036    
+ 1.6529E-6 -0.94943   -0.81944   -88.442    
+ 1.6565E-6 -0.9496    -0.83238   -89.098    
+ 1.6626E-6 -0.94993   -0.85312   -90.151    
+ 1.6729E-6 -0.95037   -0.88485   -91.76     
+ 1.6901E-6 -0.95103   -0.92997   -94.049    
+ 1.7183E-6 -0.95171   -0.98018   -96.594    
+ 1.7652E-6 -0.95194   -0.99543   -97.368    
+ 1.8435E-6 -0.9496    -0.83242   -89.1      
+ 1.9217E-6 -0.9436    -0.47215   -70.787    
+ 2.E-6     -0.9326    -4.663E-9  -46.629    
