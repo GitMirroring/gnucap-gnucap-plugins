@@ -1316,7 +1316,6 @@ GEDA_SYMBOL* LANG_GEDA::parse_C(CS& cmd)const
  */
 std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 {
-	error(bTRACE, ">ftis>" + cmd.fullstring() + "\n");
 	trace5("LANG_GEDA::find_type_in_string", cmd.tail(), (_C),
 			_placeq.size(), _netq.size(), _mode);
 	size_t here = cmd.cursor(); //store cursor position to reset back later
