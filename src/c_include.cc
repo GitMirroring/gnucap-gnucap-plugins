@@ -36,7 +36,7 @@ std::string directory = GNUCAP_GEDA_PKGINCLUDEDIR;
 /*--------------------------------------------------------------------------*/
 class CMD_SYMBOLPATH : public CMD {
 public:
-  void do_it(CS& cmd, CARD_LIST* Scope) { untested();
+  void do_it(CS& cmd, CARD_LIST* Scope) {
     cmd >> directory;
   }
 }p1;
@@ -45,14 +45,14 @@ DISPATCHER<CMD>::INSTALL d1(&command_dispatcher, "set_includepath", &p1);
 class CMD_INCLUDE : public CMD {
 public:
   void do_it(CS& cmd, CARD_LIST* Scope)
-  { untested();
+  {
     unsigned here = cmd.cursor();
-    try { untested();
+    try {
       std::string file_name;
       cmd >> file_name;
       CS file(CS::_INC_FILE, directory + "/" + file_name);
-      for (;;) { untested();
-	if (OPT::language) { untested();
+      for (;;) {
+	if (OPT::language) {
 	  OPT::language->parse_top_item(file, Scope);
 	}else{untested();
 	  CMD::cmdproc(file.get_line(""), Scope);
@@ -60,7 +60,7 @@ public:
       }
     }catch (Exception_File_Open& e) { untested();
       cmd.warn(bDANGER, here, e.message() + '\n');
-    }catch (Exception_End_Of_Input& e) { untested();
+    }catch (Exception_End_Of_Input& e) {
       // done
     }
   }

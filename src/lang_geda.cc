@@ -235,22 +235,22 @@ static void parse_type(CS& cmd, CARD* x)
 }
 /*--------------------------------------------------------------------------*/
 std::string* LANG_GEDA::parse_pin(CS& cmd, COMPONENT* x, int index, bool ismodel)const
-{
+{ untested();
 	//assert(x); can parse NULL also
 	trace0("Got into parse_pin");
 	assert( find_type_in_string(cmd) =="pin");
 	std::string dump;
 	cmd>>"P";
 	std::string* coord = new std::string[3];
-	if (!ismodel){
+	if (!ismodel){ untested();
 		std::string pinattributes[7];
-		for(int i=0;i<7;i++){
+		for(int i=0;i<7;i++){ untested();
 			cmd>>" ">>pinattributes[i];
 		}
-		if (pinattributes[6]=="1"){
+		if (pinattributes[6]=="1"){ untested();
 			coord[0]=pinattributes[2];
 			coord[1]=pinattributes[3];
-		}else if (pinattributes[6]=="0"){
+		}else if (pinattributes[6]=="0"){ untested();
 			coord[0]=pinattributes[0];
 			coord[1]=pinattributes[1];
 		}
@@ -260,26 +260,26 @@ std::string* LANG_GEDA::parse_pin(CS& cmd, COMPONENT* x, int index, bool ismodel
 	}
 	std::string    _portvalue="_";
 	static unsigned number;
-	try{
+	try{ untested();
 		cmd.get_line("");
 	}catch(Exception_End_Of_Input&){untested();
 		return NULL;
 	}
 	std::string temp=(cmd.fullstring()).substr(0,1);
-	if(cmd.match1('{')){
+	if(cmd.match1('{')){ untested();
 		cmd>>"{";
-		for(;;){
+		for(;;){ untested();
 			cmd.get_line("");
-			if(cmd>>"}"){
+			if(cmd>>"}"){ untested();
 				break;
-			}else if (cmd>>"T"){
+			}else if (cmd>>"T"){ untested();
 				cmd>>dump;
-			}else{
+			}else{ untested();
 				std::string _pname=cmd.ctos("=","",""),_pvalue;
 				cmd>>"=">>_pvalue;
-				if(_pname=="pinlabel"){
+				if(_pname=="pinlabel"){ untested();
 					_portvalue=_pvalue+_portvalue;
-				}else if (_pname=="pintype"){
+				}else if (_pname=="pintype"){ untested();
 					_portvalue=_portvalue+_pvalue;
 				}
 			}
@@ -289,7 +289,7 @@ std::string* LANG_GEDA::parse_pin(CS& cmd, COMPONENT* x, int index, bool ismodel
 		std::string portname = "np_" + _portvalue+::to_string(number++);
 		x->set_port_by_index(index, portname);
 		return NULL;
-	}else{
+	}else{ untested();
 		return coord;
 	}
 }
@@ -368,7 +368,7 @@ void LANG_GEDA::parse_symbol_file(CARD* x, CS& cmd) const
 					cmd >> pvalue;
 					if(pvalue!=""){
 						s->_attribs[pname] = pvalue;
-					}else{
+					}else{ untested();
 					}
 				}else{
 				}
@@ -383,10 +383,10 @@ void LANG_GEDA::parse_symbol_file(CARD* x, CS& cmd) const
 #else
 	//Now parse the sym_cmd which will get lines
 	int index=0;
-	while(true){
-		try{
+	while(true){ untested();
+		try{ untested();
 			if (!_gotline_sym) sym_cmd.get_line("");
-		}catch (Exception_End_Of_Input&){
+		}catch (Exception_End_Of_Input&){ untested();
 			break;
 		}
 		std::string linetype = find_type_in_string(sym_cmd);
@@ -395,12 +395,12 @@ void LANG_GEDA::parse_symbol_file(CARD* x, CS& cmd) const
 #if 0
 		if (x && x->short_label()==DUMMY_PREFIX+basename){untested();
 			ismodel=true;
-		}else{
+		}else{ untested();
 		}
 #endif
-		if (linetype=="dev_comment"){
+		if (linetype=="dev_comment"){ untested();
 			// nop
-		}else if (linetype=="pin" && (c || !x)){
+		}else if (linetype=="pin" && (c || !x)){ untested();
 			// trace2("parse_symbol_file parsing pin", basename, sym_cmd.fullstring());
 			parse_pin(sym_cmd,c,index++,ismodel);
 			// coord.push_back();
@@ -427,35 +427,35 @@ void LANG_GEDA::parse_symbol_file(CARD* x, CS& cmd) const
 				d->set(d->s() + " " + dump);
 			}else{ untested();
 			}
-		}else if(m && linetype=="refdes"){
+		}else if(m && linetype=="refdes"){ untested();
 			// skip
-		}else if(c && linetype=="refdes"){
+		}else if(c && linetype=="refdes"){ untested();
 			sym_cmd >> "refdes=";
 			sym_cmd >> dump;
 			x->set_label(dump);
-		}else if(linetype=="device"){
+		}else if(linetype=="device"){ untested();
 			sym_cmd>>"device=";
 			sym_cmd>>dump;
 			DEV_DOT* d = dynamic_cast<DEV_DOT*>(x);
 			if(d){untested();
 				d->set(dump);
-			}else if( (c = dynamic_cast<COMPONENT*>(x) )){
+			}else if( (c = dynamic_cast<COMPONENT*>(x) )){ untested();
 				// c->set_label(dump);
 			}else{untested();
 				incomplete();
 			}
-		}else if(c && linetype != "" ){
+		}else if(c && linetype != "" ){ untested();
 			sym_cmd >> linetype;
 			size_t here = sym_cmd.cursor();
 			sym_cmd >> "=";
-			if(!sym_cmd.stuck(&here)) {
-				try {
+			if(!sym_cmd.stuck(&here)) { untested();
+				try { untested();
 					sym_cmd >> dump;
 					x->set_param_by_name(linetype, dump);
-				} catch (Exception_No_Match&) {
+				} catch (Exception_No_Match&) { untested();
 				} catch (Exception_Too_Many&) { untested();
 				}
-			}else{
+			}else{ untested();
 			}
 		} else {untested();
 			sym_cmd>>dump;
@@ -1500,13 +1500,13 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 	} else if (cmd >> "B "){
 		reset = false;
 		type = "dev_comment";
-	} else if (cmd >> "V "){
+	} else if (cmd >> "V "){ untested();
 		reset = false;
 		type = "dev_comment";
 	} else if (cmd >> "A "){
 		reset = false;
 		type = "dev_comment";
-	} else if (cmd >> "H "){
+	} else if (cmd >> "H "){ untested();
 		reset = false;
 		type = "dev_comment";
 	} else if (cmd >> "T "){
@@ -1521,10 +1521,10 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 		}
 	}else if(cmd >> "N "){
 		return "net";
-	}else if(cmd >> "U "){
+	}else if(cmd >> "U "){ untested();
 		type = "bus";
 		reset = true;
-	}else if(cmd >> "P "){
+	}else if(cmd >> "P "){ untested();
 		type = "pin";
 		reset = true;
 	}else if(cmd >> "place "){untested();
@@ -1885,7 +1885,7 @@ void LANG_GEDA::print_module(OMSTREAM& o, const MODEL_SUBCKT* x)
 	//o<<x->short_label();
 	//o<<"\n";
 	assert(x->subckt());
-	if(x->short_label().find(DUMMY_PREFIX)!=std::string::npos){
+	if(x->short_label().find(DUMMY_PREFIX)!=std::string::npos){ untested();
 		trace0("Got a placeholding model");
 	}else{
      // a bit of a hack.
@@ -2171,7 +2171,7 @@ GEDA_SYMBOL* make_GEDA_SYMBOL(std::string basename)
 	}else{
 	}
 #else
-	{
+	{ untested();
 	}
 #endif
 	if(filename==""){ untested();
