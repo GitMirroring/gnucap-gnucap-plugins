@@ -41,22 +41,21 @@ extern "C"{ //
 
 #include "e_subckt.h"
 
-enum angle_t { //
+enum angle_t {
 	a_invalid = -1,
 	a_0 = 0,
 	a_90 = 90,
 	a_180 = 180,
 	a_270 = 270
 };
-
-enum mirror_t { //
+/*--------------------------------------------------------------------------*/
+enum mirror_t {
 	m_invalid = -1,
 	m_0 = 0,
 	m_r = 1
 };
-
-// should be std::map<std::string, morethanstring>?
-class GEDA_PIN : public COMPONENT, public std::map<std::string, std::string>{ //
+/*--------------------------------------------------------------------------*/
+class GEDA_PIN : public COMPONENT, public std::map<std::string, std::string>{
 	public:
 		GEDA_PIN() : COMPONENT() {
 			operator[]("pinlabel") = "unknown";
@@ -66,10 +65,6 @@ class GEDA_PIN : public COMPONENT, public std::map<std::string, std::string>{ //
 		CARD* clone()const override{return new GEDA_PIN(*this);}
 		typedef std::map<std::string, std::string> parent;
 		typedef parent::const_iterator const_iterator;
-	private:
-		std::pair<int,int> _xy;
-		unsigned _color;
-		bool _bus; //"type of pin"
 	private: // CARD
 		std::string dev_type()const{
 			return "geda_pin";
@@ -82,6 +77,44 @@ class GEDA_PIN : public COMPONENT, public std::map<std::string, std::string>{ //
 		}
 		bool print_type_in_spice()const{untested();
 			return false;
+		}
+		void set_param_by_name(std::string n, std::string v) override{ untested();
+			if(n=="pinseq"){
+				_pinseq = atoi(v.c_str());
+			}else{
+			}
+
+			operator[](n) = v; // BUG
+		}
+		int param_count() const override{
+			return COMPONENT::param_count() + 4;
+		}
+		std::string param_name(int I) const override{
+			switch (GEDA_PIN::param_count() - 1 - I) {
+			  case 0:  return "$xposition";
+			  case 1:  return "$yposition";
+			  case 2:  return "color";
+			  case 3:  return "pinseq";
+			  default: return COMPONENT::param_name(I);
+			}
+		}
+		std::string param_value(int I) const override{
+			switch (GEDA_PIN::param_count() - 1 - I) {
+			  case 0:  return std::to_string(_xy.first);
+			  case 1:  return std::to_string(_xy.second);
+			  case 2:  return std::to_string(_color);
+			  case 3:  return std::to_string(_pinseq);
+			  default: return COMPONENT::param_value(I);
+			}
+		}
+		bool param_is_printable(int I) const override{
+			switch (GEDA_PIN::param_count() - 1 - I) {
+			  case 0:  return true;
+			  case 1:  return true;
+			  case 2:  return true;
+			  case 3:  return true;
+			  default: return COMPONENT::param_is_printable(I);
+			}
 		}
 	public:
 		int& x0(){return _xy.first;}
@@ -101,8 +134,10 @@ class GEDA_PIN : public COMPONENT, public std::map<std::string, std::string>{ //
 	public:
 		unsigned pinseq()const{
 			// the manual says pinseq is mandatory.
-			assert(find("pinseq") != end()); // for now.
-			return atoi(find("pinseq")->second.c_str());
+			assert(_pinseq!=-1u);
+			return _pinseq;
+			// assert(find("pinseq") != end()); // for now.
+			// return atoi(find("pinseq")->second.c_str());
 		}
 		std::string label()const{
 			if(find("pinlabel") == end()){
@@ -112,6 +147,12 @@ class GEDA_PIN : public COMPONENT, public std::map<std::string, std::string>{ //
 			}
 			return find("pinlabel")->second.c_str();
 		}
+	private:
+		std::pair<int,int> _xy;
+		unsigned _color;
+		bool _bus; //"type of pin"
+		unsigned _pinseq{-1u};
+		std::string _pinlabel; // label?
 };
 /*--------------------------------------------------------------------------*/
 class GEDA_SYMBOL : public BASE_SUBCKT {
@@ -186,7 +227,7 @@ private:
 			const_iterator it = _attribs.find( key );
 			return (it != _attribs.end());
 		}
-		unsigned pincount()const {return _pins.size();}
+		int ext_nodes()const {return _pins.size();}
 		const std::string operator[](const std::string& x)const{
 			const_iterator it = _attribs.find( x );
 			if (it != _attribs.end()) return it->second;
@@ -200,9 +241,16 @@ private:
 	public: // abuse for symbol instances
 		int x;
 		int y;
-		void push_back(const GEDA_PIN& x) {_pins.insert(x);}
-		std::set<GEDA_PIN>::const_iterator pinbegin()const {return _pins.begin();}
-		std::set<GEDA_PIN>::const_iterator pinend()const {return _pins.end();}
+		void push_back(const GEDA_PIN& x) {
+			_pins.insert(x);
+		}
+		std::set<GEDA_PIN>::const_iterator pinbegin()const {
+			assert(ext_nodes()==_pins.size());
+			return _pins.begin();
+		}
+		std::set<GEDA_PIN>::const_iterator pinend()const {
+			return _pins.end();
+		}
 		COMPONENT* operator>>(COMPONENT*) const;
 		GEDA_PIN const* pin(std::string x){return _pins_by_name[x];}
 		GEDA_PIN const* pin(unsigned x){assert(x); return _pins_by_seq[x-1];}
@@ -214,13 +262,12 @@ private:
 	private:
 		bool _mirror;
 		angle_t _angle;
-};
-
+}; // GEDA_SYMBOL
 /*--------------------------------------------------------------------------*/
 /*--------------------------------------------------------------------------*/
 GEDA_SYMBOL* make_GEDA_SYMBOL(std::string); // TODO
 /*--------------------------------------------------------------------------*/
-// sort of dynamic dispatcher ...
+// sort of dynamic dispatcher ... (obsolete)
 class GEDA_SYMBOL_MAP{ //
 	public:
 		typedef std::map<std::string, GEDA_SYMBOL*> parent;

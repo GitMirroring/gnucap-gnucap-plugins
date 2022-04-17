@@ -30,6 +30,7 @@ DISPATCHER<CARD>::INSTALL d2(&device_dispatcher, "geda_pin", &p2);
 // BUG: lang.
 GEDA_PIN::GEDA_PIN( CS& cmd )
 {
+	COMPONENT* c = this;
 	x0() = cmd.ctoi();
 	y0() = cmd.ctoi();
 	int x = cmd.ctoi();
@@ -40,6 +41,7 @@ GEDA_PIN::GEDA_PIN( CS& cmd )
 	if (swap){
 		x0() = x;
 		y0() = y;
+	}else{
 	}
 	std::string    _portvalue="_";
 	try{
@@ -68,7 +70,7 @@ GEDA_PIN::GEDA_PIN( CS& cmd )
 					cmd >> "=";
 					if(!cmd.stuck(&here)){
 						cmd >> value;
-						operator[](pname) = value;
+						c->set_param_by_name(pname, value);
 					} else {untested();
 						untested();
 					}

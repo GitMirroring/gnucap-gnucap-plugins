@@ -333,6 +333,9 @@ void LANG_GEDA::parse_symbol_file(CARD* x, CS& cmd) const
 			if (cmd.umatch("P ")){
 				// waah unclever...
 				GEDA_PIN p(cmd);
+
+				p.set_label(p.label());
+
 				if(!p.has_key("pinseq")) { untested();
 					std::string basename = "TODO_basename"; // ask sym_cmd?
 					error(bWARNING, "pin without pinseq in %s\n", basename.c_str());
@@ -931,10 +934,11 @@ void LANG_GEDA::parse_component(CS& cmd, COMPONENT* x)
 		std::string /*const&*/ portname(connect_place(x, newx, newy));
 		// port_by_name?!
 		try{
-			std::string p=i->label();
+			std::string p = i->label();
 			trace3("LANG_GEDA::parse_component setting port", p, portname, (x));
+			trace2("LANG_GEDA::parse_component setting port", i->label(), i->short_label());
+			assert(i->label() == i->short_label());
 			x->set_port_by_name(p, portname); // bug? nonconst portname...
-			assert(p==i->label());
 		}catch(Exception_No_Match const&){
 			try{
 				trace2("LANG_GEDA::parse_component by index", i->pinseq(), portname);
@@ -1031,7 +1035,7 @@ DEV_DOT* LANG_GEDA::parse_command(CS& cmd, DEV_DOT* x)
 		//std::vector<std::string*> coord = parse_symbol_file( x, basename );
 		incomplete();
 		parse_symbol_file( x, *_C );
-		graphical = !_C->pincount();
+		graphical = !_C->ext_nodes();
 	}else{ untested();
 		cmd.reset();
 		CMD::cmdproc(cmd, scope);
@@ -1228,7 +1232,7 @@ COMPONENT* LANG_GEDA::parse_componmod(CS& cmd, COMPONENT* x)
 	// too late
 	// cmd>>"C";
 	// cmd>>component_x>>" ">>component_y>>" ">>dump>>" ">>angle>>" ">>mirror>>" ">>basename;
-	if(!_C->pincount()) return 0;
+	if(!_C->ext_nodes()) return 0;
 	int c_x = _C->x;
 	int c_y = _C->y;
 	bool mirror = _C->mirror();
@@ -1410,10 +1414,10 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 		assert(_C);
 		trace3("find_type_in_string C", (_C), (*D)["device"], (*D)["basename"]);
 
-		if (D->pincount()){
+		if (D->ext_nodes()){
 			// nets and devices.. see below
 		}else if (!D->has_key("device") ){
-			trace2("have no pins", _C->pincount(), (*D)["basename"]);
+			trace2("have no pins", _C->ext_nodes(), (*D)["basename"]);
 //			delete _C;
 //			_C = 0;
 			return "dev_comment";
@@ -1425,7 +1429,7 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 				return "dev_comment";
 			}
 		}
-		trace1("have pins", _C->pincount());
+		trace1("have pins", _C->ext_nodes());
 
 		if (D->has_key("device") && (*D)["device"]!=""){
 			std::string dev=(*D)["device"];
@@ -1440,21 +1444,21 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 			}
 			if (CARD* c = device_dispatcher[dev]){
 				COMPONENT* d = prechecked_cast<COMPONENT*>(c);
-				if ( unsigned(d->max_nodes()) >= (*D).pincount()
-						&& unsigned(d->min_nodes()) <= (*D).pincount()){
+				if ( unsigned(d->max_nodes()) >= (*D).ext_nodes()
+						&& unsigned(d->min_nodes()) <= (*D).ext_nodes()){
 					type = dev;
 				}
 			}else if (modelcard) {
 				if (const COMPONENT* d = prechecked_cast<const COMPONENT*>(modelcard)){
-					if(unsigned(d->max_nodes()) >= D->pincount()
-							&& unsigned(d->min_nodes()) <= D->pincount()){
+					if(unsigned(d->max_nodes()) >= D->ext_nodes()
+							&& unsigned(d->min_nodes()) <= D->ext_nodes()){
 						type = dev;
 					}
 				}else if(const MODEL_SUBCKT* d=
 						prechecked_cast<const MODEL_SUBCKT*>(modelcard)){ untested();
 					/// eek
-					if(unsigned(d->max_nodes()) >= D->pincount()
-							&& unsigned(d->min_nodes()) <= D->pincount()){ untested();
+					if(unsigned(d->max_nodes()) >= D->ext_nodes()
+							&& unsigned(d->min_nodes()) <= D->ext_nodes()){ untested();
 						type = dev;
 					}
 				}else{ untested();
@@ -1477,8 +1481,8 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 			trace2("found rail", (*D)["net"], cmd.fullstring() );
 			if (CARD* c = device_dispatcher["rail"]){
 				COMPONENT* d = prechecked_cast<COMPONENT*>(c);
-				if(unsigned(d->max_nodes()) >= D->pincount()
-						&& unsigned(d->min_nodes()) <= D->pincount()){
+				if(unsigned(d->max_nodes()) >= D->ext_nodes()
+						&& unsigned(d->min_nodes()) <= D->ext_nodes()){
 					type = "rail";
 					(*_C)["device"] = type;
 				}
@@ -1750,11 +1754,11 @@ void LANG_GEDA::print_component(OMSTREAM& o, const COMPONENT* x)
 
 	trace2("LANG_GEDA::print_component", x->long_label(), basename);
 	GEDA_SYMBOL* sym = _symbol[basename];
-	for( std::set<GEDA_PIN>::const_iterator p = sym->pinbegin();
-			p!=sym->pinend(); ++p){
-		trace3("LANG_GEDA::print_component", p->label(), p->x0(), p->y0());
-	}
-	unsigned howmany = sym->pincount();
+//	for( std::set<GEDA_PIN>::const_iterator p = sym->pinbegin();
+//			p!=sym->pinend(); ++p){
+//		trace3("LANG_GEDA::print_component", p->label(), p->x0(), p->y0());
+//	}
+	unsigned howmany = sym->ext_nodes();
 
 	std::vector<const std::pair<int,int>*> coordinates;
 	coordinates.resize(howmany);
@@ -1977,8 +1981,8 @@ class CMD_GEDA : public CMD { //
 				//GEDA_SYMBOL* sym = lang_geda._symbol[filename]->clone();
 				GEDA_SYMBOL* sym = make_GEDA_SYMBOL(filename);
 
-				trace3("symbol", sym->pincount(), filename, lang_geda._symbol[filename]->pincount());
-				assert(sym->pincount());
+				trace3("symbol", sym->ext_nodes(), filename, lang_geda._symbol[filename]->ext_nodes());
+				assert(sym->ext_nodes());
 				if(source!=""){
 					(*sym)["source"] = source;
 				}else{
