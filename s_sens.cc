@@ -36,16 +36,13 @@ bool _senshack;
 /*--------------------------------------------------------------------------*/
 namespace {
 
-inline NODE* node(CARD_LIST& c, std::string s){
+inline NODE* node(CARD_LIST& c, std::string s)
+{
   trace1("CARD_LIST::node", s);
 
   NODE_MAP* NM = c.nodes();
-  auto f=NM->find(s);
-  if(f==NM->end()){
-    return NULL;
-  }else{
-    return(f->second);
-  }
+  auto f = (*NM)[s];
+  return f;
 }
 
 /*--------------------------------------------------------------------------*/
@@ -216,7 +213,7 @@ void SENS::setup(CS& Cmd)
   bool newprobes = true;
   PROBE_BASE const* p=NULL;
 
-  unsigned here = Cmd.cursor();
+  size_t here = Cmd.cursor();
   do{
     // FIXME: can we use the probe parser?!
     if( Cmd >> "v" ){

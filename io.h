@@ -1,4 +1,7 @@
 
+#ifndef IO_MISC_H_
+#define IO_MISC_H_
+
 inline OMSTREAM& operator<<(OMSTREAM& o, COMPLEX c)
 {
 	o << c.real();
@@ -9,3 +12,5 @@ inline OMSTREAM& operator<<(OMSTREAM& o, COMPLEX c)
 	}
 	return  o	<< "* i";
 }
+
+#endif

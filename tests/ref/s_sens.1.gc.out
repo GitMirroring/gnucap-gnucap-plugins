@@ -1,3 +1,21 @@
+Y: already installed, replacing
+stashing as Y:0
+admittance: already installed, replacing
+stashing as admittance:0
+G: already installed, replacing
+stashing as G:0
+vccs: already installed, replacing
+stashing as vccs:0
+I: already installed, replacing
+stashing as I:0
+csource: already installed, replacing
+stashing as csource:0
+isource: already installed, replacing
+stashing as isource:0
+R: already installed, replacing
+stashing as R:0
+resistor: already installed, replacing
+stashing as resistor:0
 store: already installed, replacing
 stashing as store:0
 alarm: already installed, replacing
@@ -12,24 +30,6 @@ print: already installed, replacing
 stashing as print:0
 probe: already installed, replacing
 stashing as probe:0
-R: already installed, replacing
-stashing as R:0
-resistor: already installed, replacing
-stashing as resistor:0
-I: already installed, replacing
-stashing as I:0
-csource: already installed, replacing
-stashing as csource:0
-isource: already installed, replacing
-stashing as isource:0
-Y: already installed, replacing
-stashing as Y:0
-admittance: already installed, replacing
-stashing as admittance:0
-G: already installed, replacing
-stashing as G:0
-vccs: already installed, replacing
-stashing as vccs:0
 #           i(I1)      v(ndd)     v(nout)    i(Rlo)    
  1.999      1.999      2.         3.998      1.999     
  2.         2.         2.         4.         2.        

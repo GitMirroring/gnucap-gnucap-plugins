@@ -218,7 +218,7 @@ void SPARAM::setup(CS& Cmd)
 //
   std::string output;
 
-  unsigned here = Cmd.cursor();
+  size_t here = Cmd.cursor();
   do{ untested();
     if (Cmd.match1("'\"({") || Cmd.is_float()) { untested();
       Cmd >> _start;

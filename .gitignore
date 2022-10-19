@@ -1,0 +1,4 @@
+*.o
+*.so
+tests/*.out
+tests/*.log

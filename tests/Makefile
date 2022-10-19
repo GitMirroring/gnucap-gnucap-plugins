@@ -18,7 +18,7 @@ check: ${LOGS}
 ${OUTS}: %.out: %
 	${GCENV} ${GNUCAP} < $< | sed -e '1,/^default\ plugins/d' > $@
 
-${LOGS}: %.log: %.out %.ref
-	diff $*.out $*.ref > $@
+${LOGS}: %.log: %.out ref/%.out
+	diff $*.out ref/$*.out > $@
 
 .PHONY: ${OUTS}
