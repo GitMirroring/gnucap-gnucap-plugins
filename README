@@ -17,7 +17,8 @@ these express extra semantics of instances found in geda schematics.
 
 ## prerequisites
 
-apt install libgeda-dev geda-symbols gnucap
+apt install geda-symbols gnucap
+NB: the develop branch may require gnucap/develop
 
 ## basic use
 
