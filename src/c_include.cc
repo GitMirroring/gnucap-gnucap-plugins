@@ -36,7 +36,7 @@ std::string directory = GNUCAP_GEDA_PKGINCLUDEDIR;
 /*--------------------------------------------------------------------------*/
 class CMD_SYMBOLPATH : public CMD {
 public:
-  void do_it(CS& cmd, CARD_LIST* Scope) {
+  void do_it(CS& cmd, CARD_LIST* Scope) { untested();
     cmd >> directory;
   }
 }p1;

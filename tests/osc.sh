@@ -5,6 +5,7 @@ what=osc
 export LD_LIBRARY_PATH=${PWD}/../src/.libs:${LD_LIBARY_PATH}
 
 cp -r $srcdir/../examples/$what .
+(cd $what; ln -s ../$srcdir/symbols)
 chmod -R ug+w $what
 cp -r $srcdir/../include/analog.v $what
 cp -r $srcdir/../include/spice.v $what

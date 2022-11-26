@@ -1,6 +1,8 @@
 load lang_geda.so
 * options trtol=1
 
+set_symbolpath .:symbols
+
 * components for gEDA "analog" symbols
 include analog.v
 

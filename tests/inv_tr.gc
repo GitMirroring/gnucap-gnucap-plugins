@@ -50,7 +50,7 @@ Vck clk 0 pulse iv=0 pv=vdd rise=.01 fall=.01 width=.09 delay=.1 period=.2
 .list
 
 .print op v(nodes) vg(myinv.P1.m)
-+ ev(v1)
++ ev(V1)
 + vs(myinv.P1.m)
 + vd(myinv.P1.m)
 + v(myinv.vddrail)

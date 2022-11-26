@@ -1,5 +1,7 @@
 load lang_geda.so
 
+set_symbolpath .:symbols
+
 options numdgt=2
 options trtol=4
 

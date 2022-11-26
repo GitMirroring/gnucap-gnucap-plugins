@@ -1,5 +1,7 @@
 options debug
 load lang_geda.so
+set_symbolpath .:symbols
+set_includepath .
 
 // load from installation, usually $prefix/include/gnucap-geda/
 `gedalib analog.v
@@ -14,6 +16,6 @@ geda "trigger.sch" module device="mytrig"
 mytrig #(.vdd(5)) trig(.ngnd(0), .nout(1));
 list
 
-print tran v(1) v(trig.V1.v1) vout(trig.vcvs1.E1)
+print tran v(1) v(trig.V1.V1_) vout(trig.vcvs1.E1)
 tran 0 2u basic > tr.out
 end

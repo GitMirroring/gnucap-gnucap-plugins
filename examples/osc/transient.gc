@@ -1,6 +1,8 @@
 options trace
 load lang_geda.so
 
+set_symbolpath .:symbols
+
 // load from installation, usually $prefix/include/gnucap-geda/
 `gedalib analog.v
 `gedalib spice.v

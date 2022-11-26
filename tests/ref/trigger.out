@@ -1,3 +1,5 @@
+// This File is part of gnucap-geda 
+// (C) 2012 Felix Salfelder 
 // GPLv3 or later 
 // mapping geda-symbols to actual devices 
 // "analog" section 
@@ -55,7 +57,7 @@ place #(.x(45000),.y(46500)) 45000:46500 (.port(x_nn_11));
 net #() net8 (.p(x_nn_12),.n(x_nn_13));
 place #(.x(47800),.y(47100)) 47800:47100 (.port(x_nn_12));
 place #(.x(51400),.y(47100)) 51400:47100 (.port(x_nn_13));
-RESISTOR #(.basename(resistor-2.sym),.value(1k)) R1 (.1(x_cn_14),.2(x_nn_7));
+RESISTOR #(.basename(resistor-2.sym),.footprint(ACY500.fp),.symversion(0.1),.value(1k)) R1 (.1(x_cn_14),.2(x_nn_7));
 place #(.x(43000),.y(48500)) 43000:48500 (.port(x_cn_14));
 net #() net9 (.p(x_nn_2),.n(x_cn_14));
 net #() net10 (.p(x_nn_15),.n(x_nn_16));
@@ -72,8 +74,8 @@ place #(.x(42500),.y(45700)) 42500:45700 (.port(x_nn_19));
 net #() extranet13 (.p(x_nn_19),.n(x_nn_0));
 SPICE-vcvs #(.basename(vcvs-1.sym),.description(voltage),.documentation(http://newton.ex.ac.uk/teaching/CDHW/Electronics2/userguide/sec3.html#3.2.2),.numslots(0),.symversion(0.1),.value(100)) vcvs1 (.1(x_cn_20),.2(x_nn_15),.3(x_nn_4),.4(x_nn_11));
 place #(.x(46500),.y(47100)) 46500:47100 (.port(x_cn_20));
-vsin #(.amplitude(1),.basename(vsin-1.sym),.comment(syntax:),.description(sinusoidal),.footprint(none),.frequency(1e6),.numslots(0),.value(sin)) V1 (.1(x_nn_3),.2(x_nn_1));
-RESISTOR #(.basename(resistor-2.sym),.value(1k)) R2 (.1(x_nn_8),.2(x_cn_21));
+vsin #(.amplitude(1),.basename(vsin-1.sym),.comment(syntax:),.description(sinusoidal),.footprint(none),.frequency(1e6),.numslots(0),.value(sin)) V1_ (.1(x_nn_3),.2(x_nn_1));
+RESISTOR #(.basename(resistor-2.sym),.footprint(ACY500.fp),.symversion(0.1),.value(1k)) R2 (.1(x_nn_8),.2(x_cn_21));
 place #(.x(46300),.y(48500)) 46300:48500 (.port(x_cn_21));
 net #() net14 (.p(x_cn_21),.n(x_nn_22));
 place #(.x(50500),.y(48500)) 50500:48500 (.port(x_nn_22));
@@ -95,7 +97,7 @@ place #(.x(49000),.y(47100)) 49000:47100 (.port(x_nn_29));
 net #() extranet21 (.p(x_nn_29),.n(x_nn_12));
 net #() extranet22 (.p(x_nn_29),.n(x_nn_23));
 net #() extranet23 (.p(x_nn_29),.n(x_nn_28));
-RESISTOR #(.basename(resistor-2.sym),.value(1)) Rout (.1(x_cn_30),.2(x_nn_12));
+RESISTOR #(.basename(resistor-2.sym),.footprint(ACY500.fp),.symversion(0.1),.value(1)) Rout (.1(x_cn_30),.2(x_nn_12));
 place #(.x(46900),.y(47100)) 46900:47100 (.port(x_cn_30));
 net #() net24 (.p(x_cn_30),.n(x_cn_20));
 rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_cn_31),.rail(GND:1));
@@ -104,7 +106,7 @@ net #() net25 (.p(x_cn_31),.n(x_cn_26));
 rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_cn_32),.rail(GND:1));
 place #(.x(49000),.y(45500)) 49000:45500 (.port(x_cn_32));
 net #() net26 (.p(x_cn_32),.n(x_cn_25));
-CAPACITOR #(.basename(capacitor-1.sym),.description(capacitor),.numslots(0),.symversion(0.1),.value(1n)) C1 (.1(x_cn_33),.2(x_cn_34));
+CAPACITOR #(.basename(capacitor-1.sym),.description(capacitor),.footprint(RCY100.fp),.numslots(0),.symversion(0.1),.value(1n)) C1 (.1(x_cn_33),.2(x_cn_34));
 place #(.x(50500),.y(45100)) 50500:45100 (.port(x_cn_33));
 place #(.x(50500),.y(46000)) 50500:46000 (.port(x_cn_34));
 net #() net27 (.p(x_nn_23),.n(x_cn_34));
@@ -119,6 +121,8 @@ endmodule // mytrig
 mytrig #(.vdd(5)) trig (.ngnd(0),.nout(1));
 parameter resistor-2.sym not specified, using default
 parameter resistor-2.sym value is "NOT_INPUT"
+parameter ACY500.fp not specified, using default
+parameter ACY500.fp value is "NOT_INPUT"
 parameter vcvs-1.sym not specified, using default
 parameter vcvs-1.sym value is "NOT_INPUT"
 parameter voltage not specified, using default
@@ -137,18 +141,26 @@ parameter sin not specified, using default
 parameter sin value is "NOT_INPUT"
 parameter resistor-2.sym not specified, using default
 parameter resistor-2.sym value is "NOT_INPUT"
+parameter ACY500.fp not specified, using default
+parameter ACY500.fp value is "NOT_INPUT"
 parameter diode-1.sym not specified, using default
 parameter diode-1.sym value is "NOT_INPUT"
 parameter diode-1.sym not specified, using default
 parameter diode-1.sym value is "NOT_INPUT"
 parameter resistor-2.sym not specified, using default
 parameter resistor-2.sym value is "NOT_INPUT"
+parameter ACY500.fp not specified, using default
+parameter ACY500.fp value is "NOT_INPUT"
 parameter capacitor-1.sym not specified, using default
 parameter capacitor-1.sym value is "NOT_INPUT"
 parameter capacitor not specified, using default
 parameter capacitor value is "NOT_INPUT"
+parameter RCY100.fp not specified, using default
+parameter RCY100.fp value is "NOT_INPUT"
 parameter resistor-2.sym not specified, using default
 parameter resistor-2.sym value is "NOT_INPUT"
+parameter ACY500.fp not specified, using default
+parameter ACY500.fp value is "NOT_INPUT"
 parameter vcvs-1.sym not specified, using default
 parameter vcvs-1.sym value is "NOT_INPUT"
 parameter voltage not specified, using default
@@ -167,20 +179,30 @@ parameter sin not specified, using default
 parameter sin value is "NOT_INPUT"
 parameter resistor-2.sym not specified, using default
 parameter resistor-2.sym value is "NOT_INPUT"
+parameter ACY500.fp not specified, using default
+parameter ACY500.fp value is "NOT_INPUT"
 parameter diode-1.sym not specified, using default
 parameter diode-1.sym value is "NOT_INPUT"
 parameter diode-1.sym not specified, using default
 parameter diode-1.sym value is "NOT_INPUT"
 parameter resistor-2.sym not specified, using default
 parameter resistor-2.sym value is "NOT_INPUT"
+parameter ACY500.fp not specified, using default
+parameter ACY500.fp value is "NOT_INPUT"
 parameter capacitor-1.sym not specified, using default
 parameter capacitor-1.sym value is "NOT_INPUT"
 parameter capacitor not specified, using default
 parameter capacitor value is "NOT_INPUT"
+parameter RCY100.fp not specified, using default
+parameter RCY100.fp value is "NOT_INPUT"
 parameter resistor-2.sym not specified, using default
 parameter resistor-2.sym value is "NOT_INPUT"
+parameter ACY500.fp not specified, using default
+parameter ACY500.fp value is "NOT_INPUT"
 parameter resistor-2.sym not specified, using default
 parameter resistor-2.sym value is "NOT_INPUT"
+parameter ACY500.fp not specified, using default
+parameter ACY500.fp value is "NOT_INPUT"
 parameter vcvs-1.sym not specified, using default
 parameter vcvs-1.sym value is "NOT_INPUT"
 parameter voltage not specified, using default
@@ -215,8 +237,12 @@ parameter sin not specified, using default
 parameter sin value is "NOT_INPUT"
 parameter resistor-2.sym not specified, using default
 parameter resistor-2.sym value is "NOT_INPUT"
+parameter ACY500.fp not specified, using default
+parameter ACY500.fp value is "NOT_INPUT"
 parameter resistor-2.sym not specified, using default
 parameter resistor-2.sym value is "NOT_INPUT"
+parameter ACY500.fp not specified, using default
+parameter ACY500.fp value is "NOT_INPUT"
 parameter diode-1.sym not specified, using default
 parameter diode-1.sym value is "NOT_INPUT"
 parameter diode-1.sym not specified, using default
@@ -227,17 +253,25 @@ parameter diode-1.sym not specified, using default
 parameter diode-1.sym value is "NOT_INPUT"
 parameter resistor-2.sym not specified, using default
 parameter resistor-2.sym value is "NOT_INPUT"
+parameter ACY500.fp not specified, using default
+parameter ACY500.fp value is "NOT_INPUT"
 parameter resistor-2.sym not specified, using default
 parameter resistor-2.sym value is "NOT_INPUT"
+parameter ACY500.fp not specified, using default
+parameter ACY500.fp value is "NOT_INPUT"
 parameter capacitor-1.sym not specified, using default
 parameter capacitor-1.sym value is "NOT_INPUT"
 parameter capacitor not specified, using default
 parameter capacitor value is "NOT_INPUT"
+parameter RCY100.fp not specified, using default
+parameter RCY100.fp value is "NOT_INPUT"
 parameter capacitor-1.sym not specified, using default
 parameter capacitor-1.sym value is "NOT_INPUT"
 parameter capacitor not specified, using default
 parameter capacitor value is "NOT_INPUT"
-#Time       v(1)       v(trig.V1.V1) vout(trig.vcvs1.E1)
+parameter RCY100.fp not specified, using default
+parameter RCY100.fp value is "NOT_INPUT"
+#Time       v(1)       v(trig.V1_.V1) vout(trig.vcvs1.E1)
  0.         0.         0.         0.        
  138.9E-12 -0.0010442  872.66E-6 -0.0085788 
  277.8E-12 -0.0018706  0.0017453 -0.0062616 

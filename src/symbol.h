@@ -245,7 +245,7 @@ private:
 			_pins.insert(x);
 		}
 		std::set<GEDA_PIN>::const_iterator pinbegin()const {
-			assert(ext_nodes()==_pins.size());
+			assert(ext_nodes()==int(_pins.size()));
 			return _pins.begin();
 		}
 		std::set<GEDA_PIN>::const_iterator pinend()const {

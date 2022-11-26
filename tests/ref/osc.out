@@ -1,3 +1,4 @@
+>>>>>`gedalib analog.v 
 >>>>>simulator language=verilog 
 >>>>>module CAPACITOR(1 2); 
 >>>>>parameter value=1; 
@@ -283,7 +284,7 @@ module myosc (ngnd,nout);
 //comment (incomplete) title-B.sym
 //T 50100 40700 9 10 1 0 0 0 1 
 //simple oscillator 
-VOLTAGE_SOURCE #(.basename(voltage-3.sym),.value(vdd)) Vdd (.1(x_cn_0),.2(x_cn_1));
+VOLTAGE_SOURCE #(.basename(voltage-3.sym),.symversion(0.1),.value(vdd)) Vdd (.1(x_cn_0),.2(x_cn_1));
 place #(.x(42500),.y(47200)) 42500:47200 (.port(x_cn_0));
 place #(.x(42500),.y(46300)) 42500:46300 (.port(x_cn_1));
 net #() net0 (.p(x_nn_2),.n(x_cn_1));
@@ -295,7 +296,7 @@ place #(.x(42500),.y(48000)) 42500:48000 (.port(x_nn_3));
 //T 53900 40100 9 10 1 0 0 0 1 
 //Felix 
 rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_nn_2),.rail(GND:1));
-CAPACITOR #(.basename(capacitor-1.sym),.description(capacitor),.numslots(0),.symversion(0.1),.value(10u)) C1 (.1(x_cn_4),.2(x_cn_5));
+CAPACITOR #(.basename(capacitor-1.sym),.description(capacitor),.footprint(RCY100.fp),.numslots(0),.symversion(0.1),.value(10u)) C1 (.1(x_cn_4),.2(x_cn_5));
 place #(.x(48000),.y(45600)) 48000:45600 (.port(x_cn_4));
 place #(.x(48000),.y(46500)) 48000:46500 (.port(x_cn_5));
 rail #(.basename(gnd-1.sym),.net(GND:1)) GND:1 (.pin(x_cn_6),.rail(GND:1));
@@ -323,7 +324,7 @@ net #() net9 (.p(x_nn_16),.n(x_cn_11));
 net #() net10 (.p(x_cn_8),.n(x_nn_17));
 place #(.x(48000),.y(47100)) 48000:47100 (.port(x_nn_17));
 net #() extranet11 (.p(x_nn_17),.n(x_cn_5));
-RESISTOR #(.basename(resistor-2.sym),.value(1k)) R1 (.1(x_cn_18),.2(x_nn_14));
+RESISTOR #(.basename(resistor-2.sym),.footprint(ACY500.fp),.symversion(0.1),.value(1k)) R1 (.1(x_cn_18),.2(x_nn_14));
 place #(.x(43000),.y(48000)) 43000:48000 (.port(x_cn_18));
 net #() net12 (.p(x_nn_3),.n(x_cn_18));
 net #() net13 (.p(x_cn_9),.n(x_nn_19));
@@ -404,6 +405,8 @@ parameter capacitor-1.sym not specified, using default
 parameter capacitor-1.sym value is "NOT_INPUT"
 parameter capacitor not specified, using default
 parameter capacitor value is "NOT_INPUT"
+parameter RCY100.fp not specified, using default
+parameter RCY100.fp value is "NOT_INPUT"
 osc.C1: map_subckt_nodes net: 2 sckt: 2
 osc.C1: map_subckt_nodes connected components 2
 parameter spice-vc-switch-1.sym not specified, using default
@@ -414,6 +417,8 @@ osc.S1: map_subckt_nodes net: 4 sckt: 4
 osc.S1: map_subckt_nodes connected components 4
 parameter resistor-2.sym not specified, using default
 parameter resistor-2.sym value is "NOT_INPUT"
+parameter ACY500.fp not specified, using default
+parameter ACY500.fp value is "NOT_INPUT"
 osc.R1: map_subckt_nodes net: 2 sckt: 2
 osc.R1: map_subckt_nodes connected components 2
 >>>>>tran 0 10m uic > tr.out 
@@ -426,6 +431,8 @@ parameter capacitor-1.sym not specified, using default
 parameter capacitor-1.sym value is "NOT_INPUT"
 parameter capacitor not specified, using default
 parameter capacitor value is "NOT_INPUT"
+parameter RCY100.fp not specified, using default
+parameter RCY100.fp value is "NOT_INPUT"
 collapse osc: x_cn_6 (8), GND:1(5)
 collapse osc: x_cn_6 (8), x_cn_4(6)
 collapse osc: x_cn_5 (7), x_nn_7(9)
@@ -444,6 +451,8 @@ collapse osc: x_cn_8 (10), x_nn_17(19)
 collapse osc: x_nn_17 (19), x_cn_5(7)
 parameter resistor-2.sym not specified, using default
 parameter resistor-2.sym value is "NOT_INPUT"
+parameter ACY500.fp not specified, using default
+parameter ACY500.fp value is "NOT_INPUT"
 collapse osc: x_nn_3 (4), x_cn_18(20)
 collapse osc: x_cn_9 (11), x_nn_19(21)
 collapse osc: x_nn_19 (21), x_nn_20(22)
@@ -462,10 +471,14 @@ parameter capacitor-1.sym not specified, using default
 parameter capacitor-1.sym value is "NOT_INPUT"
 parameter capacitor not specified, using default
 parameter capacitor value is "NOT_INPUT"
+parameter RCY100.fp not specified, using default
+parameter RCY100.fp value is "NOT_INPUT"
 parameter capacitor-1.sym not specified, using default
 parameter capacitor-1.sym value is "NOT_INPUT"
 parameter capacitor not specified, using default
 parameter capacitor value is "NOT_INPUT"
+parameter RCY100.fp not specified, using default
+parameter RCY100.fp value is "NOT_INPUT"
 parameter spice-vc-switch-1.sym not specified, using default
 parameter spice-vc-switch-1.sym value is "NOT_INPUT"
 parameter swmod not specified, using default
@@ -476,8 +489,12 @@ parameter swmod not specified, using default
 parameter swmod value is "NOT_INPUT"
 parameter resistor-2.sym not specified, using default
 parameter resistor-2.sym value is "NOT_INPUT"
+parameter ACY500.fp not specified, using default
+parameter ACY500.fp value is "NOT_INPUT"
 parameter resistor-2.sym not specified, using default
 parameter resistor-2.sym value is "NOT_INPUT"
+parameter ACY500.fp not specified, using default
+parameter ACY500.fp value is "NOT_INPUT"
 new max = 5, new limit = 5.5
 initial step rejected:osc.C1.c
 new=8.4e-06  old=0.0001  required=5e-05

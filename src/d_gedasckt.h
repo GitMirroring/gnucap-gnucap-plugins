@@ -143,7 +143,7 @@ private: // no-ops for prototype
   void do_ac(){}
   void ac_load(){}
   bool do_tr(){return true;}
-  bool tr_needs_eval()const{untested(); return false;}
+  bool tr_needs_eval()const{ return false;}
   void tr_queue_eval(){}
   std::string port_name(uint_t)const {return "";} // hmm why ""?
 private:

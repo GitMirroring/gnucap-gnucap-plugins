@@ -180,6 +180,7 @@ d(&language_dispatcher, lang_geda.name(), &lang_geda);
 /*----------------------------------------------------------------------*/
 GEDA_SYMBOL const* LANG_GEDA::find_symbol(std::string const& name) const
 {
+	trace1("find_symbol", name);
 	CARD* c = device_dispatcher[name];
 	if(auto s = dynamic_cast<GEDA_SYMBOL const*>(c)){ untested();
 		return s;
@@ -361,6 +362,8 @@ void LANG_GEDA::parse_symbol_file(CARD* x, CS& cmd) const
 				s->_pins_by_seq[p.pinseq()-1] = P;
 				cl->push_back(p.clone());
 				continue; // line has been read
+			}else{
+				incomplete();
 			}
 			{
 				std::string pname = cmd.ctos("=","","");
@@ -1304,9 +1307,9 @@ static void trim_tail(std::string& s)
 GEDA_SYMBOL* LANG_GEDA::parse_C(CS& cmd)const
 {
 	trace2("LANG_GEDA::parse_C", cmd.fullstring(), cmd.tail());
-	if (_C){
+	if (_C){ untested();
 		return _C;
-	}else{
+	}else{ untested();
 	}
 
 	int c_x, c_y, c_a;
@@ -1323,7 +1326,7 @@ GEDA_SYMBOL* LANG_GEDA::parse_C(CS& cmd)const
 	assert( -1 < c_a && c_a < 271 );
 	trace1("more1", basename);
 	GEDA_SYMBOL const* sym;
-	try{
+	try{ untested();
 		sym = find_symbol(basename);
 	}catch(...){ untested();
 		cmd.warn(0, 0, "cannot find " + basename);
@@ -1444,21 +1447,21 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 			}
 			if (CARD* c = device_dispatcher[dev]){
 				COMPONENT* d = prechecked_cast<COMPONENT*>(c);
-				if ( unsigned(d->max_nodes()) >= (*D).ext_nodes()
-						&& unsigned(d->min_nodes()) <= (*D).ext_nodes()){
+				if ( d->max_nodes() >= (*D).ext_nodes()
+						&& d->min_nodes() <= (*D).ext_nodes()){
 					type = dev;
 				}
 			}else if (modelcard) {
 				if (const COMPONENT* d = prechecked_cast<const COMPONENT*>(modelcard)){
-					if(unsigned(d->max_nodes()) >= D->ext_nodes()
-							&& unsigned(d->min_nodes()) <= D->ext_nodes()){
+					if(d->max_nodes() >= D->ext_nodes()
+							&& d->min_nodes() <= D->ext_nodes()){
 						type = dev;
 					}
 				}else if(const MODEL_SUBCKT* d=
 						prechecked_cast<const MODEL_SUBCKT*>(modelcard)){ untested();
 					/// eek
-					if(unsigned(d->max_nodes()) >= D->ext_nodes()
-							&& unsigned(d->min_nodes()) <= D->ext_nodes()){ untested();
+					if(int(d->max_nodes()) >= D->ext_nodes()
+							&& d->min_nodes() <= D->ext_nodes()){ untested();
 						type = dev;
 					}
 				}else{ untested();
@@ -1481,8 +1484,8 @@ std::string LANG_GEDA::find_type_in_string(CS& cmd)const
 			trace2("found rail", (*D)["net"], cmd.fullstring() );
 			if (CARD* c = device_dispatcher["rail"]){
 				COMPONENT* d = prechecked_cast<COMPONENT*>(c);
-				if(unsigned(d->max_nodes()) >= D->ext_nodes()
-						&& unsigned(d->min_nodes()) <= D->ext_nodes()){
+				if(d->max_nodes() >= D->ext_nodes()
+						&& d->min_nodes() <= D->ext_nodes()){
 					type = "rail";
 					(*_C)["device"] = type;
 				}
@@ -1927,7 +1930,7 @@ void LANG_GEDA::print_command(OMSTREAM& o, const DEV_DOT* x)
 }
 /*----------------------------------------------------------------------*/
 /*----------------------------------------------------------------------*/
-class CMD_GEDA : public CMD { //
+class CMD_GEDA : public CMD {
 	public:
 		void do_it(CS& cmd, CARD_LIST* Scope)
 		{
@@ -1976,7 +1979,7 @@ class CMD_GEDA : public CMD { //
 			// hmm could take from "subckt" comment block?
 			std::string label = (device=="")? filename : device;
 
-			if(symbol){
+			if(symbol){ untested();
 				// BUG: deduplicate
 				//GEDA_SYMBOL* sym = lang_geda._symbol[filename]->clone();
 				GEDA_SYMBOL* sym = make_GEDA_SYMBOL(filename);
@@ -2092,7 +2095,7 @@ void LANG_GEDA::read_file(std::string f, CARD_LIST* Scope, MODEL_SUBCKT* model)
 	///
 }
 /*----------------------------------------------------------------------*/
-class CMD_C : public CMD { //
+class CMD_C : public CMD {
 	void do_it(CS& cmd, CARD_LIST* Scope)
 	{
 		trace1("CMD_C::do_it", (Scope));
@@ -2160,8 +2163,8 @@ DISPATCHER<CMD>::INSTALL d1(&command_dispatcher, "set_symbolpath", &p1);
 // transition..
 GEDA_SYMBOL* make_GEDA_SYMBOL(std::string basename)
 {
-	trace1( "GEDA_SYMBOL::GEDA_SYMBOL", basename);
 	std::string filename = findfile(basename, geda::symbolpath, R_OK);
+	trace3( "GEDA_SYMBOL::GEDA_SYMBOL", basename, filename, geda::symbolpath);
 
 #ifdef HAVE_LIBGEDA_LIBGEDA_H
 	if(filename==""){
@@ -2179,7 +2182,7 @@ GEDA_SYMBOL* make_GEDA_SYMBOL(std::string basename)
 	}
 #endif
 	if(filename==""){ untested();
-		throw(Exception_Cant_Find("parsing gedanetlist", filename));
+		throw(Exception_Cant_Find("parsing gedanetlist", basename));
 	}else{
 	}
 	trace1("...", filename);

@@ -1,3 +1,34 @@
+>>>>>spice 
+>>>>>.verilog 
+>>>>>geda short.sch module 
+reading file short.sch
+>pi>
+>pi2>v 20110115 2 
+>pi>v 20110115 2 
+>pi2>C 40000 40000 0 0 0 title-B.sym 
+>pi>C 48500 44500 1 0 0 passive-1.sym 
+>pi2>C 48500 44500 1 0 0 passive-1.sym 
+>dev>none
+>dev>none
+>inst>} 
+>dev>none
+>pi>} 
+>pi2>} 
+>inst>} 
+>pi>} 
+>pi2>C 48100 44700 1 180 0 passive-1.sym 
+>dev>none
+>dev>none
+>inst>} 
+>dev>none
+>pi>} 
+>pi2>} 
+>inst>} 
+>pi>} 
+>pi2>N 48500 44600 48100 44600 4 
+>inst>N 48500 44600 48100 44600 4 
+>pi>N 48500 44600 48100 44600 4 
+>>>>>list 
 resistor #(.r( 1.)) R1 (.p(n2),.n(0));
 vsource #(.dc(3.)) V1 (.p(n1),.n(0));
 module short.sch (a,b);
@@ -10,5 +41,15 @@ net #() net0 (.p(x_cn_0),.n(x_cn_1));
 endmodule // short.sch
 
 short.sch #() s1 (.a(n1),.b(n2));
+>>>>>spice 
+>>>>>.print dc v(nodes) 
+collapse s1: x_cn_0 (1), a(2)
+collapse s1: x_cn_1 (3), b(4)
+collapse s1: x_cn_0 (1), x_cn_1(3)
+s1: map_subckt_nodes net: 2 sckt: 4
+something went wrong in map_sckt_nodes s1
 s1: cannot connect ports "a" and "b"
-s1: cannot connect ports "a" and "b"
+>>>>>.dc 
+collapse s1: x_cn_0 (1), a(2)
+collapse s1: x_cn_1 (3), b(4)
+collapse s1: x_cn_0 (1), x_cn_1(3)

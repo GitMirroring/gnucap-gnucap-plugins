@@ -1,4 +1,5 @@
 options numdgt 2
+options trace
 spice
 R1 n2 0 1
 
