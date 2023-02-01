@@ -178,7 +178,7 @@ void SPARAM::do_it(CS& Cmd, CARD_LIST* Scope)
   reset_timers();
   ::status.ac.reset().start();
 
-  _sim->init();
+  _sim->init(Scope);
   _sim->alloc_vectors();
   _sim->_acx.reallocate();
   _sim->_acx.set_min_pivot(OPT::pivtol);

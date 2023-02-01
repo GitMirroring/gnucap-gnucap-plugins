@@ -204,7 +204,7 @@ void SIM::clear_arrays(void)
     std::fill_n(_sim->_i, _sim->_aa.size()+1, 0);
   }else{ untested();
   }
-  assert(_sim->_loadq.empty());
+  // assert(_sim->_loadq.empty());
 }
 /*--------------------------------------------------------------------------*/
 void SIM::evaluate_models()

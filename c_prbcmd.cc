@@ -29,7 +29,7 @@
 /*--------------------------------------------------------------------------*/
 namespace {
 /*--------------------------------------------------------------------------*/
-void do_probe(CS& cmd, PROBELIST *probes)
+void do_probe(CS& cmd, PROBELIST *probes, CARD_LIST *scope)
 {
   assert(probes);
 
@@ -76,7 +76,7 @@ void do_probe(CS& cmd, PROBELIST *probes)
     }else if (cmd.umatch("clear ")) {untested();/* clear */
       probes[simtype].clear();
     }else{					/* add/remove */
-      CKT_BASE::_sim->init();
+      CKT_BASE::_sim->init(scope);
       if (cmd.match1('-')) {itested();		/* setup cases like: */
 	action = aDELETE;			/* .probe ac + ....  */
 	cmd.skip();
@@ -102,7 +102,7 @@ void do_probe(CS& cmd, PROBELIST *probes)
 	if (action == aDELETE) {
 	  probes[simtype].remove_list(cmd);
 	}else{
-	  probes[simtype].add_list(cmd);
+	  probes[simtype].add_list(cmd, scope);
 	}
       }
     }
@@ -111,46 +111,46 @@ void do_probe(CS& cmd, PROBELIST *probes)
 /*--------------------------------------------------------------------------*/
 class CMD_STORE : public CMD {
 public:
-  void do_it(CS& cmd, CARD_LIST*)
+  void do_it(CS& cmd, CARD_LIST* scope)
   {
     assert(_probe_lists);
     assert(_probe_lists->store);
-    do_probe(cmd,_probe_lists->store);
+    do_probe(cmd,_probe_lists->store, scope);
   }
 } p0;
 DISPATCHER<CMD>::INSTALL d0(&command_dispatcher, "store", &p0);
 /*--------------------------------------------------------------------------*/
 class CMD_ALARM : public CMD {
 public:
-  void do_it(CS& cmd, CARD_LIST*)
+  void do_it(CS& cmd, CARD_LIST* scope)
   {
     assert(_probe_lists);
     assert(_probe_lists->alarm);
-    do_probe(cmd,_probe_lists->alarm);
+    do_probe(cmd,_probe_lists->alarm, scope);
   }
 } p1;
 DISPATCHER<CMD>::INSTALL d1(&command_dispatcher, "alarm", &p1);
 /*--------------------------------------------------------------------------*/
 class CMD_PLOT : public CMD {
 public:
-  void do_it(CS& cmd, CARD_LIST*)
+  void do_it(CS& cmd, CARD_LIST* scope)
   {
     IO::plotset = true;
     assert(_probe_lists);
     assert(_probe_lists->plot);
-    do_probe(cmd,_probe_lists->plot);
+    do_probe(cmd,_probe_lists->plot, scope);
   }
 } p2;
 DISPATCHER<CMD>::INSTALL d2(&command_dispatcher, "iplot|plot", &p2);
 /*--------------------------------------------------------------------------*/
 class CMD_PRINT : public CMD {
 public:
-  void do_it(CS& cmd, CARD_LIST*)
+  void do_it(CS& cmd, CARD_LIST* scope)
   {
     IO::plotset = false;
     assert(_probe_lists);
     assert(_probe_lists->print);
-    do_probe(cmd,_probe_lists->print);
+    do_probe(cmd,_probe_lists->print, scope);
   }
 } p3;
 DISPATCHER<CMD>::INSTALL d3(&command_dispatcher, "iprint|print|probe", &p3);

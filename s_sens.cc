@@ -170,7 +170,7 @@ void SENS::do_it(CS& Cmd, CARD_LIST* Scope)
   reset_timers();
   ::status.ac.reset().start();
 
-  _sim->init();
+  _sim->init(Scope);
   _sim->alloc_vectors();
 
   _sens = new COMPLEX[_sim->_total_nodes+1];

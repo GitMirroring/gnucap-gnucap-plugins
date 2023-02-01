@@ -30,13 +30,17 @@
 void SIM::command_base(CS& cmd)
 {  
   assert(_sim);
+  assert(_scope);
+  if (_scope == &CARD_LIST::card_list) {
+  }else{untested();
+  }
   reset_timers();
   _sim->reset_iteration_counter(_sim->_mode);
   _sim->reset_iteration_counter(iPRINTSTEP);
 
   try {
     setup(cmd);
-    _sim->init();
+    _sim->init(_scope);
     CARD_LIST::card_list.precalc_last();
 
     _sim->alloc_vectors();
