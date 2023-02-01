@@ -1,4 +1,5 @@
 
+#include "m_matrixhack.h"
 #include "s_tr.cc"
 #include "s_tr_swp.cc"
 #include "s_tr_set.cc"

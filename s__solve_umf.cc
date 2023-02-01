@@ -266,7 +266,34 @@ void SIM::solve_equations()
 #else
   size_t size(_sim->_aa.size());
   UmfpackMatrix M(size);
+  BSMATRIX<double> const& in = _sim->_aa;
   for(int i=0; i<size; ++i){ itested();
+
+    double t = in.d(i+1, i+1);
+    if(t){ itested();
+      M.add_transpose(i, i, t);
+    }else{ itested();
+    }
+
+    for(int j=in.lownode(i+1)-1; j<i; ++j){ itested();
+      // _lownode[r] <= c
+      double t = in.l(i+1, j+1);
+      if(t){ itested();
+	M.add_transpose(j, i, t);
+      }else{ itested();
+      }
+
+    }
+    for(int j=in.lownode(i+1)-1; j<i; ++j){ itested();
+      double t = in.u(j+1, i+1);
+      if(t){ itested();
+	M.add_transpose(i, j, t);
+      }else{ itested();
+      }
+    }
+
+
+#if 0
     for(int j=0; j<size; ++j){ itested();
       double t=_sim->_aa.s(i+1,j+1);
       if(t){ itested();
@@ -274,6 +301,7 @@ void SIM::solve_equations()
       }else{ itested();
       }
     }
+#endif
   }
 #endif
   ::status.lud.stop();
