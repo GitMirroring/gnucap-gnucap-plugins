@@ -313,7 +313,14 @@ void SIM::solve_equations()
 //  _v0 = M^{-1} _i
   double* v=&_sim->_v0[1];
   double* i=&_sim->_i[1];
-  umfpackSolve(M, v, i);
+  try{
+    umfpackSolve(M, v, i);
+  }catch (UmfpackError const& e){ itested();
+    error(bWARNING, "Umfpack exception: " + std::string(e.what()) + "\n");
+    incomplete(); // what to expect?
+    _sim->mark_inc_mode_bad();
+    converged = false;
+  }
 #endif
   ::status.back.stop();
   

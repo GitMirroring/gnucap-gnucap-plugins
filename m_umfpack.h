@@ -9,7 +9,7 @@ struct UmfpackError : public std::exception {
     : e_( e )
   {}
 
-  virtual const char* what() const throw()
+  const char* what() const noexcept override
   { untested();
     switch( e_ )
       { untested();
