@@ -518,7 +518,7 @@ const place::DEV_PLACE* LANG_GEDA::find_place(const CARD* x, int xco, int yco)co
 	const CARD_LIST* scope;
 	if(x->owner()){
 		scope = x->owner()->scope();
-	}else{
+	}else{ untested();
 		scope = x->scope();
 	}
 	for (CARD_LIST::const_iterator ci = scope->begin(); ci != scope->end(); ++ci) {
@@ -580,7 +580,7 @@ void LANG_GEDA::connect(int x0, int y0, int x1, int y1,
 		// connect a pin to the interior of a net
 		if( on_line(x0, y0, n1x, n1y, n2x, n2y)){
 			_netq.push( netinfo( x0, y0, n1x, n1y, 4 ));
-		}else{
+		}else{ untested();
 		}
 	}else if( (n2y-n1y)*(x1-x0) == (y1-y0)*(n2x-n1x) ) {
 		// same angle, don't do anything
@@ -627,7 +627,7 @@ void LANG_GEDA::connect_to_net(const CARD *place, int x0, int y0)const
 	for(CARD_LIST::const_iterator ci = scope->begin(); ci != scope->end(); ++ci) {
 		if(const DEV_NET* net=dynamic_cast<DEV_NET*>(*ci)){
 			// connect end points of place hitting other nets
-			if((*ci)->net_nodes()<2){
+			if((*ci)->net_nodes()<2){ untested();
 				// not necessary, as there is a place adjacent to the port.
 				continue;
 			}else if((net->port_value(0)+"AA").substr(0, INT_PREFIX.length()) != INT_PREFIX) { untested();
@@ -670,7 +670,7 @@ void LANG_GEDA::connect_net(CARD *netcard, int x0, int y0, int x1, int y1)const
 	for(CARD_LIST::const_iterator ci = scope->begin(); ci != scope->end(); ++ci) {
 		if(const DEV_NET* net=dynamic_cast<DEV_NET*>(*ci)){
 			// connect end points of netcard hitting other nets
-			if((*ci)->net_nodes()<2){
+			if((*ci)->net_nodes()<2){ untested();
 				// not necessary, as there is a place adjacent to the port.
 				continue;
 			}else if((net->port_value(0)+"AA").substr(0, INT_PREFIX.length()) != INT_PREFIX) { untested();
@@ -720,7 +720,7 @@ void LANG_GEDA::connect_net(CARD *netcard, int x0, int y0, int x1, int y1)const
 // Need to specify a name for a card?
 void LANG_GEDA::parse_net(CS& cmd, COMPONENT* x)const
 {
-	trace0("parse_net");
+	trace1("parse_net", x->long_label());
 	assert(x);
 	// assert(lang_geda.find_type_in_string(cmd)=="net"); // no. at end of body...
 	bool parse_net_body=0; // rearrange later!
@@ -737,7 +737,7 @@ void LANG_GEDA::parse_net(CS& cmd, COMPONENT* x)const
 	}else{
 		// parse
 		parse_net_body=1;
-		if (cmd.fullstring().c_str()[0] != 'N'){
+		if (cmd.fullstring().c_str()[0] != 'N'){ untested();
 			throw Exception_CS("expecting net declaration", cmd);
 		}
 		unsigned here=cmd.cursor();
@@ -755,7 +755,11 @@ void LANG_GEDA::parse_net(CS& cmd, COMPONENT* x)const
 			}
 			++i;
 		}
-		x->set_param_by_name("color", parsedvalue[4]);
+		try{
+			x->set_param_by_name("color", parsedvalue[4]);
+		}catch(Exception_No_Match const&){ untested();
+			cmd.warn(bDANGER, here, x->long_label() +": color rejected");
+		}
 		x->set_label("net" + ::to_string(_netnumber++));
 	}
 
@@ -806,10 +810,10 @@ void LANG_GEDA::parse_net(CS& cmd, COMPONENT* x)const
 					cmd >> "=" >> paramvalue;
 					if (paramname=="netname" && paramvalue!="?"){
 						x->set_label(paramvalue);
-					}else{
-						try{
+					}else{ untested();
+						try{ untested();
 							x->set_param_by_name(paramname, paramvalue);
-						}catch(Exception_No_Match const&){
+						}catch(Exception_No_Match const&){ untested();
 						}
 					}
 				}
@@ -1133,7 +1137,7 @@ CARD_LIST::const_iterator LANG_GEDA::find_card(
 	CARD_LIST::const_iterator i = Scope->find_(name);
 	if(nondevice){
 		while (i!=Scope->end()) {
-			if((*i)->is_device()){
+			if((*i)->is_device()){ untested();
 				trace1("skip", (*i)->long_label());
 				i = Scope->find_again(name, ++i); // skip
 			} else {
@@ -1179,23 +1183,23 @@ MODEL_SUBCKT* LANG_GEDA::parse_module(CS& cmd, MODEL_SUBCKT* x)
 	}
 
 	x->set_label((*_C)["device"]);
-	if(_C->has_key("source")){
+	if(_C->has_key("source")){ untested();
 		GEDA_SYMBOL* tmp=_C;
 		_C = NULL;
-		if(MODEL_GEDA_SUBCKT* X = dynamic_cast<MODEL_GEDA_SUBCKT*>(x)){
+		if(MODEL_GEDA_SUBCKT* X = dynamic_cast<MODEL_GEDA_SUBCKT*>(x)){ untested();
 			trace1("found a source thing", _defconn);
 			X->set_defconn(_defconn);
 		}
 		read_file( (*tmp)["source"], scope, x);
 		_C = tmp;
-	}else if(_C->has_key("file") ){
+	}else if(_C->has_key("file") ){ untested();
 		trace1("spice-sdb hack", (*_C)["file"] );
 		// file must be a spice deck defining device.
 		// just source it and check...
 		// then rewire
 		read_spice((*_C)["file"], scope, x);
 		const CARD* modelcard;
-		try{
+		try{ untested();
 			modelcard = *find_nondevice( (*_C)["device"], x->subckt());
 		} catch(Exception_Cant_Find const&){ untested();
 			error(bDANGER,"spice-sdb compat: no %s in %s\n",
@@ -1203,7 +1207,7 @@ MODEL_SUBCKT* LANG_GEDA::parse_module(CS& cmd, MODEL_SUBCKT* x)
 			modelcard = NULL;
 		}
 
-		if (modelcard) {
+		if (modelcard) { untested();
 			COMPONENT* a=prechecked_cast<COMPONENT*>(modelcard->clone_instance());
 			assert(a);
 			CMD::command("options lang=spice", scope); // still case problems...
@@ -1307,9 +1311,9 @@ static void trim_tail(std::string& s)
 GEDA_SYMBOL* LANG_GEDA::parse_C(CS& cmd)const
 {
 	trace2("LANG_GEDA::parse_C", cmd.fullstring(), cmd.tail());
-	if (_C){ untested();
+	if (_C){
 		return _C;
-	}else{ untested();
+	}else{
 	}
 
 	int c_x, c_y, c_a;
@@ -1326,7 +1330,7 @@ GEDA_SYMBOL* LANG_GEDA::parse_C(CS& cmd)const
 	assert( -1 < c_a && c_a < 271 );
 	trace1("more1", basename);
 	GEDA_SYMBOL const* sym;
-	try{ untested();
+	try{
 		sym = find_symbol(basename);
 	}catch(...){ untested();
 		cmd.warn(0, 0, "cannot find " + basename);
@@ -1365,7 +1369,7 @@ GEDA_SYMBOL* LANG_GEDA::parse_C(CS& cmd)const
 			trace2("C w/o body", cmd.fullstring(), (*_C)["basename"]);
 			_gotline = 1; // dont read another time.
 		}
-	}catch(Exception_End_Of_Input&){
+	}catch(Exception_End_Of_Input&){ untested();
 		trace1("something went wrong", basename);
 		_gotline = 0; // try again in main loop (and fail)
 	}
@@ -1572,7 +1576,7 @@ void LANG_GEDA::parse_item_(CS& cmd, CARD* owner, CARD_LIST* scope)const
 	// - component needs to be instanciated after sckt declaration.
 	// - parser found nonbrace when trying to parse body
 	trace4("LANG_GEDA::parse_item_", _gotline, _placeq.size(), _netq.size(), (_C));
-	if(_C && !_gotline){
+	if(_C && !_gotline){ untested();
 		_C = NULL;
 		throw(Exception_CS("something wrong", cmd));
 	}else if(_C){
@@ -1734,11 +1738,12 @@ static void print_net(OMSTREAM& o, const COMPONENT* x)
 	//o<< node1x << node2x
 	print_node_xy(o,x,0);
 	print_node_xy(o,x,1);
-	if(x->value().string()=="NA( 0.)"){
-		o << "4\n"; // HACK
-	}else if(x->value().string()!=""){untested();
-		o  << x->value().string()<<"\n"; //The color
-	}else{untested();
+	// if(x->value().string()=="NA( 0.)"){ untested();
+	// 	o << "4\n"; // HACK
+	// }else if(x->value().string()!=""){untested();
+	// 	o  << x->value().string()<<"\n"; //The color
+	// }else
+	{
 		o << "4\n";
 	}
 }
@@ -1758,7 +1763,7 @@ void LANG_GEDA::print_component(OMSTREAM& o, const COMPONENT* x)
 	trace2("LANG_GEDA::print_component", x->long_label(), basename);
 	GEDA_SYMBOL* sym = _symbol[basename];
 //	for( std::set<GEDA_PIN>::const_iterator p = sym->pinbegin();
-//			p!=sym->pinend(); ++p){
+//			p!=sym->pinend(); ++p){ untested();
 //		trace3("LANG_GEDA::print_component", p->label(), p->x0(), p->y0());
 //	}
 	unsigned howmany = sym->ext_nodes();
@@ -1870,6 +1875,7 @@ void LANG_GEDA::print_component(OMSTREAM& o, const COMPONENT* x)
 				}else if(x->param_value(i)=="NA( NA)"){
 				}else if(x->param_value(i)=="NA( 27.)"){untested();
 				}else if(x->param_name(i)=="basename"){
+				}else if(!x->param_is_printable(i)){
 				}else{
 					o << "T "<< xy << " 5 10 0 1 0 0 1\n";
 					o << x->param_name(i) << "=" << x->param_value(i) << "\n";
@@ -1986,15 +1992,15 @@ class CMD_GEDA : public CMD {
 
 				trace3("symbol", sym->ext_nodes(), filename, lang_geda._symbol[filename]->ext_nodes());
 				assert(sym->ext_nodes());
-				if(source!=""){
+				if(source!=""){ untested();
 					(*sym)["source"] = source;
-				}else{
+				}else{ untested();
 					(*sym)["source"] = filename;
 				}
 				if((*sym)["source"]==""){untested();
 					OPT::language = oldlang;
 					throw Exception_CS("empty source", cmd);
-				}else{
+				}else{ untested();
 				}
 #if 0 // does not make sense...
 				model = new MODEL_GEDA_SUBCKT(); // BUG: ask dispatcher?
@@ -2023,7 +2029,7 @@ class CMD_GEDA : public CMD {
 				model->set_defconn(defconn);
 				try{
 					LANG_GEDA::read_file(filename, Scope, model);
-				}catch(...){
+				}catch(...){ untested();
 					delete (MODEL_GEDA_SUBCKT*) model;
 					throw;
 				}
@@ -2034,7 +2040,7 @@ class CMD_GEDA : public CMD {
 // 					trace3("", i, model->port_value(i), model->n_(i).e_());
 // 				}
 				Scope->push_back(model);
-			} else if(filename!=""){
+			} else if(filename!=""){ untested();
 				// BUG: deduplicate
 				command("options lang=gschem", Scope);
 				LANG_GEDA::read_file(filename, Scope);
@@ -2053,17 +2059,17 @@ d8(&command_dispatcher, "geda|v ", &p8);
 /*----------------------------------------------------------------------*/
 // fixme.
 void LANG_GEDA::read_spice(std::string f, CARD_LIST* Scope, MODEL_SUBCKT* owner)
-{
+{ untested();
 	CS cmd(CS::_INC_FILE, f);
 	CMD::command("options lang=spice", Scope);
 
-	try{
-		for(;;){
+	try{ untested();
+		for(;;){ untested();
 			cmd.get_line("spice-sdb>");
 			OPT::language->new__instance(cmd, owner, Scope);
 		}
 
-	}catch (Exception_End_Of_Input& e){
+	}catch (Exception_End_Of_Input& e){ untested();
 	}
 	CMD::command("options lang=gschem", Scope);
 }
@@ -2116,7 +2122,7 @@ class CMD_C : public CMD {
 		assert(new_compon->subckt()->is_empty());
 		// BUG?: new_compon doesnt know its scope!
 		// thats okay, symbols are global anyway.
-		if (lang_geda.parse_module(cmd, dynamic_cast<MODEL_SUBCKT*>(new_compon))) {
+		if (lang_geda.parse_module(cmd, dynamic_cast<MODEL_SUBCKT*>(new_compon))) { untested();
 
 			// Scope->push_back(new_compon);
 			// bug. what's the scope?!
@@ -2167,18 +2173,18 @@ GEDA_SYMBOL* make_GEDA_SYMBOL(std::string basename)
 	trace3( "GEDA_SYMBOL::GEDA_SYMBOL", basename, filename, geda::symbolpath);
 
 #ifdef HAVE_LIBGEDA_LIBGEDA_H
-	if(filename==""){
+	if(filename==""){ untested();
 		const CLibSymbol* symbol = s_clib_get_symbol_by_name(basename.c_str());
 		if(!symbol){ untested();
 			trace1("error fetching", basename);
 			throw(Exception_Cant_Find("parsing gedanetlist", basename));
-		}else{
+		}else{ untested();
 		}
 		filename = s_clib_symbol_get_filename(symbol);
-	}else{
+	}else{ untested();
 	}
 #else
-	{ untested();
+	{
 	}
 #endif
 	if(filename==""){ untested();

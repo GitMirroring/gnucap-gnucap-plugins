@@ -37,7 +37,8 @@ typedef int uint_t;
 /*--------------------------------------------------------------------------*/
 /*--------------------------------------------------------------------------*/
 class DEV_NET : public COMPONENT {
-
+  // PARAMETER<std::string> _color; later.
+  std::string _color;
 public:
   explicit DEV_NET() : COMPONENT() {
     _n=_nodes;
@@ -58,12 +59,19 @@ private:
   bool      param_is_printable(int)const {return false;}
 private:
   char      id_letter()const {return 'N';}
-  std::string value_name()const   {return "color";}
+  std::string value_name()const   {return "";}
   std::string dev_type()const { return "net";}
   uint_t    max_nodes()const {return 2;}
   uint_t    min_nodes()const {return 2;}
   uint_t    matrix_nodes()const {return _net_nodes;}
   uint_t    net_nodes()const {return 2;}
+  void set_param_by_name(std::string n, std::string v){
+    if(n=="color"){
+      _color = v;
+    }else{
+      COMPONENT::set_param_by_name(n, v);
+    }
+  }
 
   bool      has_iv_probe()const {return true;}
   CARD*     clone()const     {return new DEV_NET(*this);}

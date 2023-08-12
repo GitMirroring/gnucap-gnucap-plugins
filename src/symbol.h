@@ -78,7 +78,7 @@ class GEDA_PIN : public COMPONENT, public std::map<std::string, std::string>{
 		bool print_type_in_spice()const{untested();
 			return false;
 		}
-		void set_param_by_name(std::string n, std::string v) override{ untested();
+		void set_param_by_name(std::string n, std::string v) override{
 			if(n=="pinseq"){
 				_pinseq = atoi(v.c_str());
 			}else{

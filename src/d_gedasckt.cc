@@ -329,7 +329,7 @@ void DEV_GEDA_SUBCKT::map_subckt_nodes(const CARD* model)
 		trace3("port", i, usernumber, partno);
 
 		if(port[partno]!=(unsigned)INVALID_NODE) {
-			delete port;
+			delete[] port;
 			throw Exception(long_label() + ": cannot connect ports \"" +
 					_parent->n_(partno-1).n_()->short_label() + "\" and \"" +
 					_parent->n_(i-1).n_()->short_label() + "\"");

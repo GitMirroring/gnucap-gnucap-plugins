@@ -53,3 +53,10 @@ s1: cannot connect ports "a" and "b"
 collapse s1: x_cn_0 (1), a(2)
 collapse s1: x_cn_1 (3), b(4)
 collapse s1: x_cn_0 (1), x_cn_1(3)
+collapse s1: x_cn_0 (1), a(2)
+collapse s1: x_cn_1 (3), b(4)
+collapse s1: x_cn_0 (1), x_cn_1(3)
+s1: map_subckt_nodes net: 2 sckt: 4
+something went wrong in map_sckt_nodes s1
+s1: cannot connect ports "a" and "b"
+>>>>>.end 
